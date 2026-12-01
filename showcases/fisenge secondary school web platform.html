@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fisenge Secondary School | Luanshya, Copperbelt Province, Zambia</title>
+    <meta name="description" content="Official web platform for Fisenge Secondary School in Luanshya, Copperbelt, Zambia. Providing accessible ECZ secondary education, academic information, and community updates.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#152C46',
+                            900: '#10243A',
+                            950: '#0B1726',
+                        },
+                        forest: {
+                            700: '#1B5E49',
+                            800: '#174B3A',
+                            900: '#10362A',
+                        },
+                        gold: {
+                            400: '#D9B673',
+                            500: '#C9A45C',
+                            600: '#A8843D',
+                        },
+                        cream: '#F8F7F3',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .focus-visible-custom:focus-visible {
+            outline: 2px solid #C9A45C;
+            outline-offset: 3px;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(16, 36, 58, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-shadow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -3px rgba(16, 36, 58, 0.12);
+        }
+        .modal-backdrop {
+            background-color: rgba(11, 23, 38, 0.8);
+            backdrop-filter: blur(4px);
+        }
+        /* Prevent layout overflow */
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        /* Accessibility reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-gray-800 font-sans antialiased min-h-screen flex flex-col selection:bg-gold-500 selection:text-white max-w-full overflow-x-hidden">
+
+    <!-- ACCESSIBILITY: Skip to content -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-gold-500 focus:text-navy-950 focus:font-bold focus:shadow-lg">
+        Skip to main content
+    </a>
+
+    <!-- ARIA LIVE ANNOUNCER FOR DYNAMIC NAVIGATION -->
+    <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-navy-950 text-gray-200 text-xs sm:text-sm py-2.5 px-4 border-b border-navy-800 w-full overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0 max-w-full">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gold-500 text-navy-950 shrink-0">
+                    <i class="fa-solid fa-bullhorn text-xs" aria-hidden="true"></i> Notice
+                </span>
+                <span class="truncate text-xs sm:text-sm">Information Portal — Luanshya District</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs shrink-0">
+                <span class="hidden md:inline-flex items-center gap-1"><i class="fa-solid fa-location-dot text-gold-500" aria-hidden="true"></i> Luanshya, Copperbelt</span>
+                <button onclick="toggleAdminModal(true)" class="hover:text-gold-400 transition-colors flex items-center gap-1 focus-visible-custom text-gray-300">
+                    <i class="fa-solid fa-lock text-gold-500" aria-hidden="true"></i> Staff Portal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER & NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-md w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-2">
+                
+                <!-- BRANDING / LOGO -->
+                <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2 sm:gap-3 group focus-visible-custom shrink min-w-0" aria-label="Fisenge Secondary School Home">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-forest-800 border-2 border-gold-500 flex items-center justify-center font-serif text-gold-500 font-bold text-base sm:text-xl group-hover:scale-105 transition-transform shadow-inner shrink-0" aria-hidden="true">
+                        FS
+                    </div>
+                    <div class="min-w-0 truncate">
+                        <span class="font-serif text-base sm:text-xl font-bold tracking-wide block leading-none text-white truncate">FISENGE</span>
+                        <span class="text-[10px] sm:text-xs text-gold-400 tracking-widest uppercase font-medium block truncate">Secondary School</span>
+                    </div>
+                </a>
+
+                <!-- DESKTOP NAVIGATION -->
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium" aria-label="Main Navigation">
+                    <button onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-md hover:text-gold-400 hover:bg-navy-800 transition-colors focus-visible-custom" id="nav-home">Home</button>
+                    <button onclick="navigateTo('about')" class="nav-btn px-3 py-2 rounded-md hover:text-gold-400 hover:bg-navy-800 transition-colors focus-visible-custom" id="nav-about">About Us</button>
+                    <button onclick="navigateTo('academics')" class="nav-btn px-3 py-2 rounded-md hover:text-gold-400 hover:bg-navy-800 transition-colors focus-visible-custom" id="nav-academics">Academics</button>
+                    <button onclick="navigateTo('admissions')" class="nav-btn px-3 py-2 rounded-md hover:text-gold-400 hover:bg-navy-800 transition-colors focus-visible-custom" id="nav-admissions">Admissions</button>
+                    <button onclick="navigateTo('news')" class="nav-btn px-3 py-2 rounded-md hover:text-gold-400 hover:bg-navy-800 transition-colors focus-visible-custom" id="nav-news">News &amp; Events</button>
+                    <button onclick="navigateTo('gallery')" class="nav-btn px-3 py-2 rounded-md hover:text-gold-400 hover:bg-navy-800 transition-colors focus-visible-custom" id="nav-gallery">Gallery</button>
+                    <button onclick="navigateTo('contact')" class="nav-btn px-3 py-2 rounded-md hover:text-gold-400 hover:bg-navy-800 transition-colors focus-visible-custom" id="nav-contact">Contact</button>
+                </nav>
+
+                <!-- HEADER ACTIONS -->
+                <div class="hidden sm:flex items-center gap-3 shrink-0">
+                    <button onclick="toggleSearchModal(true)" class="p-2.5 rounded-full hover:bg-navy-800 text-gray-300 hover:text-gold-400 transition-colors focus-visible-custom" aria-label="Open Search Dialog">
+                        <i class="fa-solid fa-magnifying-glass text-lg" aria-hidden="true"></i>
+                    </button>
+                    <button onclick="navigateTo('admissions')" class="bg-gold-500 hover:bg-gold-600 text-navy-950 font-semibold px-4 py-2 rounded-md transition-all shadow hover:shadow-lg focus-visible-custom text-sm">
+                        Admissions Inquiry
+                    </button>
+                </div>
+
+                <!-- MOBILE MENU BUTTON -->
+                <div class="flex items-center gap-1 sm:gap-2 lg:hidden shrink-0">
+                    <button onclick="toggleSearchModal(true)" class="p-2 rounded-lg text-gray-300 hover:text-gold-400 focus-visible-custom" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass text-lg" aria-hidden="true"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-200 hover:bg-navy-800 focus-visible-custom" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-btn">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE DROPDOWN NAVIGATION -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-t border-navy-800 px-4 pt-3 pb-6 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block text-left w-full px-3 py-2.5 rounded-md hover:bg-navy-800 text-gray-200 font-medium">Home</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="block text-left w-full px-3 py-2.5 rounded-md hover:bg-navy-800 text-gray-200 font-medium">About Us</button>
+            <button onclick="navigateTo('academics'); toggleMobileMenu()" class="block text-left w-full px-3 py-2.5 rounded-md hover:bg-navy-800 text-gray-200 font-medium">Academics</button>
+            <button onclick="navigateTo('admissions'); toggleMobileMenu()" class="block text-left w-full px-3 py-2.5 rounded-md hover:bg-navy-800 text-gray-200 font-medium">Admissions</button>
+            <button onclick="navigateTo('news'); toggleMobileMenu()" class="block text-left w-full px-3 py-2.5 rounded-md hover:bg-navy-800 text-gray-200 font-medium">News &amp; Events</button>
+            <button onclick="navigateTo('gallery'); toggleMobileMenu()" class="block text-left w-full px-3 py-2.5 rounded-md hover:bg-navy-800 text-gray-200 font-medium">Gallery</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block text-left w-full px-3 py-2.5 rounded-md hover:bg-navy-800 text-gray-200 font-medium">Contact</button>
+            <div class="pt-4 border-t border-navy-800">
+                <button onclick="navigateTo('admissions'); toggleMobileMenu()" class="w-full bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold py-2.5 rounded-md text-center">
+                    Admissions Inquiry
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH MODAL -->
+    <div id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" class="fixed inset-0 z-50 modal-backdrop hidden flex items-start justify-center pt-20 px-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full p-6 text-gray-800 relative">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
+                <h3 id="search-modal-title" class="font-serif font-bold text-lg text-navy-900 flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-gold-500" aria-hidden="true"></i> Search Fisenge Secondary Site Content
+                </h3>
+                <button onclick="toggleSearchModal(false)" class="text-gray-400 hover:text-gray-600 p-1 rounded-lg focus-visible-custom" aria-label="Close Search Modal">
+                    <i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="relative mb-4">
+                <label for="search-input" class="sr-only">Search terms</label>
+                <input type="text" id="search-input" onkeyup="performSearch()" placeholder="Search subjects, news, admissions..." class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:outline-none text-base">
+            </div>
+            <div id="search-results" class="max-h-60 overflow-y-auto space-y-2 text-sm">
+                <p class="text-gray-500 italic text-center py-4">Type keywords above to search available page content...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main id="main-content" class="flex-grow w-full overflow-x-hidden">
+        
+        <!-- SECTION 1: HOME PAGE -->
+        <section id="page-home" class="page-view space-y-12 sm:space-y-16">
+            
+            <!-- HERO SECTION -->
+            <div class="relative bg-navy-900 text-white min-h-[500px] flex items-center overflow-hidden w-full">
+                <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-transparent z-10"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(#174B3A_1px,transparent_1px)] [background-size:20px_20px] opacity-25"></div>
+                
+                <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid lg:grid-cols-12 gap-8 items-center w-full">
+                    <div class="lg:col-span-8 space-y-6">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest-800/90 text-gold-400 border border-forest-700 max-w-full truncate">
+                            <i class="fa-solid fa-graduation-cap shrink-0" aria-hidden="true"></i> <span class="truncate">Luanshya District Public Education</span>
+                        </span>
+                        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                            Building Academic Excellence &amp; Character in Luanshya
+                        </h1>
+                        <p class="text-base sm:text-lg text-gray-300 max-w-2xl font-light leading-relaxed">
+                            Fisenge Secondary School provides public secondary education under the Ministry of Education in Copperbelt Province, Zambia. Preparing learners for national ECZ examinations and future leadership.
+                        </p>
+                        <div class="flex flex-wrap gap-3 sm:gap-4 pt-2">
+                            <button onclick="navigateTo('admissions')" class="bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold px-5 sm:px-6 py-3 rounded-lg transition-all shadow-lg hover:shadow-xl text-sm sm:text-base focus-visible-custom">
+                                Admissions Information
+                            </button>
+                            <button onclick="navigateTo('about')" class="border border-gray-400 hover:border-gold-400 text-white hover:text-gold-400 px-5 sm:px-6 py-3 rounded-lg transition-all text-sm sm:text-base font-medium focus-visible-custom">
+                                School Profile &amp; Mission
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KEY STATS / HIGHLIGHTS -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 bg-white p-4 sm:p-8 rounded-2xl shadow-xl border border-gray-100">
+                    <div class="text-center p-2 sm:p-3 border-r border-gray-100">
+                        <div class="text-gold-500 font-serif font-bold text-xl sm:text-4xl mb-1">Grade 8–12</div>
+                        <div class="text-[10px] sm:text-sm text-gray-600 font-medium uppercase tracking-wide">ECZ Curriculum</div>
+                    </div>
+                    <div class="text-center p-2 sm:p-3 md:border-r border-gray-100">
+                        <div class="text-forest-800 font-serif font-bold text-xl sm:text-4xl mb-1">Luanshya</div>
+                        <div class="text-[10px] sm:text-sm text-gray-600 font-medium uppercase tracking-wide">Copperbelt Province</div>
+                    </div>
+                    <div class="text-center p-2 sm:p-3 border-r border-gray-100">
+                        <div class="text-navy-900 font-serif font-bold text-xl sm:text-4xl mb-1">Junior / Senior</div>
+                        <div class="text-[10px] sm:text-sm text-gray-600 font-medium uppercase tracking-wide">Secondary Cycles</div>
+                    </div>
+                    <div class="text-center p-2 sm:p-3">
+                        <div class="text-gold-500 font-serif font-bold text-xl sm:text-4xl mb-1">Public School</div>
+                        <div class="text-[10px] sm:text-sm text-gray-600 font-medium uppercase tracking-wide">Ministry of Education</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WELCOME & VERIFIED SCHOOL OVERVIEW -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center">
+                    <div class="space-y-5">
+                        <div class="inline-block px-3 py-1 bg-gold-400/20 text-gold-600 font-semibold text-xs rounded-md uppercase tracking-wider">
+                            Institution Overview
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 leading-tight">
+                            Serving the Community of Fisenge &amp; Surrounding Areas
+                        </h2>
+                        <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
+                            Fisenge Secondary School is a government-funded educational institution located in the Fisenge area of Luanshya District. The school provides learning pathways leading to the Junior Secondary School Leaving Examination (Grade 9) and Senior Secondary School Certificate Examination (Grade 12).
+                        </p>
+                        <p class="text-gray-600 leading-relaxed text-sm sm:text-base">
+                            Our administration and teaching faculty focus on academic diligence, student welfare, and character formation within a disciplined environment.
+                        </p>
+                        <div class="pt-2">
+                            <button onclick="navigateTo('academics')" class="inline-flex items-center gap-2 text-forest-800 font-semibold hover:text-gold-600 transition-colors">
+                                Explore Curriculum Framework <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- GRAPHIC CARD OVERVIEW -->
+                    <div class="bg-navy-900 p-6 sm:p-8 rounded-2xl text-white relative overflow-hidden shadow-2xl border border-navy-800">
+                        <div class="space-y-6 relative z-10">
+                            <i class="fa-solid fa-quote-left text-gold-500 text-3xl sm:text-4xl" aria-hidden="true"></i>
+                            <p class="font-serif text-base sm:text-lg italic text-gray-200">
+                                "Fostering disciplined learners, academic dedication, and community responsibility across Luanshya District."
+                            </p>
+                            <div class="pt-4 border-t border-navy-800 flex items-center justify-between flex-wrap gap-2">
+                                <div>
+                                    <span class="block font-bold text-gold-400 text-sm sm:text-base">School Administration</span>
+                                    <span class="text-xs text-gray-400">Fisenge Secondary School</span>
+                                </div>
+                                <span class="text-xs bg-forest-800 text-gold-400 px-2.5 py-1 rounded border border-forest-700">Government School</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEATURE CARDS: ACADEMICS / ACTIVITIES / ADMISSIONS -->
+            <div class="bg-gray-100 py-12 sm:py-16 w-full">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12 w-full">
+                    <div class="text-center max-w-2xl mx-auto space-y-3">
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">Academic &amp; Student Life</h2>
+                        <p class="text-gray-600 text-sm sm:text-base">Core components of learning and student engagement at Fisenge Secondary.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 card-shadow space-y-4">
+                            <div class="w-12 h-12 bg-forest-800 text-gold-400 rounded-lg flex items-center justify-center text-xl font-bold">
+                                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy-900">ECZ Standards</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Curricula aligned with national Examinations Council of Zambia requirements covering core humanities, sciences, and practical options.
+                            </p>
+                            <button onclick="navigateTo('academics')" class="text-gold-600 font-semibold text-sm hover:underline inline-flex items-center gap-1">
+                                Curriculum details <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 card-shadow space-y-4">
+                            <div class="w-12 h-12 bg-navy-900 text-gold-400 rounded-lg flex items-center justify-center text-xl font-bold">
+                                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy-900">Clubs &amp; Student Activities</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Co-curricular participation opportunities including JETS Science Club, debate societies, and school athletics.
+                            </p>
+                            <button onclick="navigateTo('about')" class="text-gold-600 font-semibold text-sm hover:underline inline-flex items-center gap-1">
+                                About student life <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 card-shadow space-y-4">
+                            <div class="w-12 h-12 bg-gold-500 text-navy-950 rounded-lg flex items-center justify-center text-xl font-bold">
+                                <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy-900">Enrolment Guidance</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Admissions handled per Ministry of Education guidelines and DEBS placement criteria for Grade 8 and Grade 10 candidates.
+                            </p>
+                            <button onclick="navigateTo('admissions')" class="text-gold-600 font-semibold text-sm hover:underline inline-flex items-center gap-1">
+                                Admissions process <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEWS & EVENTS PREVIEW -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-forest-800 uppercase tracking-wider">Updates</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">Announcements &amp; News</h2>
+                    </div>
+                    <button onclick="navigateTo('news')" class="text-gold-600 font-semibold hover:text-gold-500 text-sm flex items-center gap-1">
+                        View All News &amp; Events <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 sm:gap-8" id="home-news-container">
+                    <!-- Dynamic client-safe rendering -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 2: ABOUT US PAGE -->
+        <section id="page-about" class="page-view hidden py-8 sm:py-12 space-y-8 sm:space-y-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full">
+                
+                <div class="border-b border-gray-200 pb-6">
+                    <span class="text-xs font-bold text-gold-600 uppercase tracking-wider">About Fisenge Secondary</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-1">Institutional Overview &amp; Verification Notice</h1>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2 space-y-6 text-gray-700 leading-relaxed text-sm sm:text-base">
+                        <h2 class="font-serif text-2xl font-bold text-navy-900">Background &amp; Location</h2>
+                        <p>
+                            Fisenge Secondary School is situated in Luanshya District, Copperbelt Province, Zambia. Serving both local learners from Fisenge and neighboring communities, the school offers public secondary education under the jurisdiction of the Ministry of Education.
+                        </p>
+
+                        <div class="p-4 bg-amber-50 border-l-4 border-gold-500 text-amber-900 text-sm rounded-r-lg">
+                            <p class="font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info text-gold-600" aria-hidden="true"></i> Administrative Notice:
+                            </p>
+                            <p class="text-xs mt-1 leading-relaxed">
+                                Historical specifics (founding year, precise campus size, and certified historical figures) require official documentation from school leadership. Authorized personnel can update verified statements via the local content manager.
+                            </p>
+                        </div>
+
+                        <h2 class="font-serif text-2xl font-bold text-navy-900 pt-4">Mission &amp; Vision Framework (Awaiting Final Approval)</h2>
+                        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                            <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
+                                <h3 class="font-bold text-forest-800 text-lg mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-compass text-gold-500" aria-hidden="true"></i> Proposed Vision
+                                </h3>
+                                <p class="text-sm text-gray-600">To be a recognized center of academic excellence and moral integrity in Copperbelt Province, developing self-reliant citizens.</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
+                                <h3 class="font-bold text-forest-800 text-lg mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-bullseye text-gold-500" aria-hidden="true"></i> Proposed Mission
+                                </h3>
+                                <p class="text-sm text-gray-600">To provide accessible, quality secondary education through comprehensive teaching, character development, and community collaboration.</p>
+                            </div>
+                        </div>
+
+                        <h2 class="font-serif text-2xl font-bold text-navy-900 pt-4">Core Operational Values</h2>
+                        <ul class="list-disc pl-5 space-y-2 text-sm">
+                            <li><strong>Integrity:</strong> Honesty and transparency across academic and administrative processes.</li>
+                            <li><strong>Diligence:</strong> Encouraging continuous effort and academic discipline.</li>
+                            <li><strong>Inclusivity:</strong> Ensuring public education access regardless of background.</li>
+                        </ul>
+                    </div>
+
+                    <!-- SIDEBAR INFO -->
+                    <div class="space-y-6">
+                        <div class="bg-navy-900 text-white p-6 rounded-xl space-y-4">
+                            <h3 class="font-serif font-bold text-xl text-gold-400">Institutional Summary</h3>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <span class="text-xs text-gray-400 block">District &amp; Province</span>
+                                    <span class="font-medium">Luanshya District, Copperbelt Province</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 block">Governance</span>
+                                    <span class="font-medium">Ministry of Education / DEBS Luanshya</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 block">Academic Levels</span>
+                                    <span class="font-medium">Secondary (Grade 8 through Grade 12)</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 block">Examination Body</span>
+                                    <span class="font-medium">Examinations Council of Zambia (ECZ)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: ACADEMICS PAGE -->
+        <section id="page-academics" class="page-view hidden py-8 sm:py-12 space-y-8 sm:space-y-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full">
+                <div class="border-b border-gray-200 pb-6">
+                    <span class="text-xs font-bold text-forest-800 uppercase tracking-wider">Academic Framework</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-1">Curriculum &amp; ECZ Examination Structure</h1>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4">
+                            <h2 class="font-serif text-xl font-bold text-navy-900">Junior Secondary Phase (Grades 8 &amp; 9)</h2>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                The junior secondary curriculum prepares learners for the Junior Secondary School Leaving Examination (JSSLE).
+                            </p>
+                            <div class="grid sm:grid-cols-2 gap-2 text-sm text-gray-700 font-medium pt-2">
+                                <div class="bg-cream p-2.5 rounded"><i class="fa-solid fa-check text-forest-800 mr-2" aria-hidden="true"></i> Mathematics</div>
+                                <div class="bg-cream p-2.5 rounded"><i class="fa-solid fa-check text-forest-800 mr-2" aria-hidden="true"></i> English Language</div>
+                                <div class="bg-cream p-2.5 rounded"><i class="fa-solid fa-check text-forest-800 mr-2" aria-hidden="true"></i> Integrated Science</div>
+                                <div class="bg-cream p-2.5 rounded"><i class="fa-solid fa-check text-forest-800 mr-2" aria-hidden="true"></i> Social Studies</div>
+                                <div class="bg-cream p-2.5 rounded"><i class="fa-solid fa-check text-forest-800 mr-2" aria-hidden="true"></i> Business Studies</div>
+                                <div class="bg-cream p-2.5 rounded"><i class="fa-solid fa-check text-forest-800 mr-2" aria-hidden="true"></i> Zambian Languages / RE</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4">
+                            <h2 class="font-serif text-xl font-bold text-navy-900">Senior Secondary Phase (Grades 10 – 12)</h2>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Senior secondary education prepares candidates for the Zambian School Certificate Examination with academic track specializations.
+                            </p>
+                            <div class="space-y-3 pt-2">
+                                <div class="p-3.5 bg-gray-50 rounded-lg border border-gray-100">
+                                    <h3 class="font-bold text-navy-900 text-sm">Sciences Track</h3>
+                                    <p class="text-xs text-gray-600 mt-0.5">Physics, Chemistry, Biology, Mathematics</p>
+                                </div>
+                                <div class="p-3.5 bg-gray-50 rounded-lg border border-gray-100">
+                                    <h3 class="font-bold text-navy-900 text-sm">Humanities Track</h3>
+                                    <p class="text-xs text-gray-600 mt-0.5">History, Geography, Civic Education, Religious Education</p>
+                                </div>
+                                <div class="p-3.5 bg-gray-50 rounded-lg border border-gray-100">
+                                    <h3 class="font-bold text-navy-900 text-sm">Commercial Track</h3>
+                                    <p class="text-xs text-gray-600 mt-0.5">Commerce, Principles of Accounts, Economics</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-forest-900 text-white p-6 rounded-xl space-y-3">
+                            <h3 class="font-serif font-bold text-lg text-gold-400">Examinations Council of Zambia</h3>
+                            <p class="text-xs text-gray-200 leading-relaxed">
+                                All national examinations follow official ECZ timetables and Ministry guidelines. Examination registration schedules are announced directly to enrolled students.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ADMISSIONS PAGE -->
+        <section id="page-admissions" class="page-view hidden py-8 sm:py-12 space-y-8 sm:space-y-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full">
+                <div class="border-b border-gray-200 pb-6">
+                    <span class="text-xs font-bold text-gold-600 uppercase tracking-wider">Admission Guidance</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-1">Enrollment &amp; Inquiry Process</h1>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 space-y-6 text-gray-700">
+                        <h2 class="font-serif text-2xl font-bold text-navy-900">Standard Enrolment Procedures</h2>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            Grade 8 enrolments are determined via Grade 7 national examination results and District Education Board Secretary (DEBS) selection lists. Grade 10 transfer and progression placements depend on Grade 9 result verification and seat availability.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-8 h-8 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center font-bold text-sm shrink-0">1</div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-base">Placement Verification</h3>
+                                    <p class="text-xs sm:text-sm text-gray-600">Confirm official DEBS selection for Fisenge Secondary School or present transfer credentials.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-8 h-8 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center font-bold text-sm shrink-0">2</div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-base">Documentation Collection</h3>
+                                    <p class="text-xs sm:text-sm text-gray-600">Obtain administrative enrollment forms, requirement lists, and student rules at the administration office.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-8 h-8 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center font-bold text-sm shrink-0">3</div>
+                                <div>
+                                    <h3 class="font-bold text-navy-900 text-base">Registration</h3>
+                                    <p class="text-xs sm:text-sm text-gray-600">Submit certified result slips, identification documents, and complete student registration.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-gray-100 rounded-lg text-xs text-gray-600">
+                            <strong>Official Fees Notice:</strong> Public secondary school fees follow current Ministry of Education directives. Fee schedules must be verified in person at the administration office.
+                        </div>
+                    </div>
+
+                    <!-- INQUIRY FORM -->
+                    <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 card-shadow">
+                        <h2 class="font-serif text-xl font-bold text-navy-900 mb-1">Admissions Inquiry Form</h2>
+                        <p class="text-xs text-gray-500 mb-4">Submit an inquiry regarding admissions guidelines.</p>
+
+                        <!-- STATUS DISCLOSURE BANNER -->
+                        <div class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900">
+                            <i class="fa-solid fa-circle-info mr-1 text-gold-600" aria-hidden="true"></i> 
+                            <strong>Note:</strong> This public website is not connected to a live database. Submitting will save your draft locally and prepare a mailto draft for school administration.
+                        </div>
+
+                        <form id="admissions-form" onsubmit="handleAdmissionsSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1" for="adm-name">Parent / Guardian Name *</label>
+                                <input type="text" id="adm-name" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1" for="adm-phone">Contact Phone Number *</label>
+                                <input type="tel" id="adm-phone" required placeholder="+260..." class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1" for="adm-grade">Target Grade Level *</label>
+                                <select id="adm-grade" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                                    <option value="">Select Grade...</option>
+                                    <option value="Grade 8">Grade 8</option>
+                                    <option value="Grade 9">Grade 9 (Transfer)</option>
+                                    <option value="Grade 10">Grade 10</option>
+                                    <option value="Grade 11">Grade 11 (Transfer)</option>
+                                    <option value="Grade 12">Grade 12 (Transfer)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1" for="adm-message">Inquiry Details *</label>
+                                <textarea id="adm-message" rows="3" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:outline-none" placeholder="Details regarding transfer or enrolment..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold py-2.5 rounded-lg transition-colors text-sm focus-visible-custom">
+                                Prepare &amp; Submit Inquiry
+                            </button>
+                            <div id="adm-status" class="hidden p-3 text-xs rounded-lg"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: NEWS & EVENTS PAGE -->
+        <section id="page-news" class="page-view hidden py-8 sm:py-12 space-y-8 sm:space-y-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full">
+                <div class="border-b border-gray-200 pb-6">
+                    <span class="text-xs font-bold text-forest-800 uppercase tracking-wider">Information Bulletin</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-1">Announcements &amp; Upcoming Events</h1>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- NEWS ARTICLES LIST -->
+                    <div class="lg:col-span-2 space-y-6" id="news-full-container">
+                        <!-- Dynamic content -->
+                    </div>
+
+                    <!-- EVENTS CALENDAR SIDEBAR -->
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4">
+                            <h2 class="font-serif text-xl font-bold text-navy-900 flex items-center gap-2">
+                                <i class="fa-regular fa-calendar-days text-gold-500" aria-hidden="true"></i> Upcoming Events
+                            </h2>
+                            <div class="space-y-3" id="events-container">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: GALLERY PAGE -->
+        <section id="page-gallery" class="page-view hidden py-8 sm:py-12 space-y-8 sm:space-y-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full">
+                <div class="border-b border-gray-200 pb-6">
+                    <span class="text-xs font-bold text-gold-600 uppercase tracking-wider">Campus Life</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-1">School Media &amp; Facilities</h1>
+                </div>
+
+                <!-- VERIFIED PHOTOGRAPHY NOTICE -->
+                <div class="p-4 bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-lg flex items-start gap-3">
+                    <i class="fa-solid fa-camera text-gold-600 text-base mt-0.5" aria-hidden="true"></i>
+                    <div>
+                        <strong>Photography Verification Policy:</strong> Unrelated stock photos are not passed off as Fisenge facilities or students. Below are structured graphic cards representing key campus facilities pending official photo approval.
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6" id="gallery-container">
+                    <!-- Dynamic rendering -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: CONTACT PAGE -->
+        <section id="page-contact" class="page-view hidden py-8 sm:py-12 space-y-8 sm:space-y-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full">
+                <div class="border-b border-gray-200 pb-6">
+                    <span class="text-xs font-bold text-forest-800 uppercase tracking-wider">Direct Contact</span>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-1">Contact Fisenge Secondary School</h1>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8 sm:gap-12">
+                    <div class="space-y-6">
+                        <h2 class="font-serif text-2xl font-bold text-navy-900">Location &amp; Administrative Hours</h2>
+                        
+                        <div class="space-y-4 text-sm text-gray-700">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-location-dot text-gold-500 text-lg mt-1" aria-hidden="true"></i>
+                                <div>
+                                    <strong class="block text-navy-900">Physical Location:</strong>
+                                    Fisenge Area, Luanshya District, Copperbelt Province, Zambia
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-building-columns text-gold-500 text-lg mt-1" aria-hidden="true"></i>
+                                <div>
+                                    <strong class="block text-navy-900">Educational Authority:</strong>
+                                    District Education Board Secretary (DEBS), Luanshya
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-clock text-gold-500 text-lg mt-1" aria-hidden="true"></i>
+                                <div>
+                                    <strong class="block text-navy-900">Administration Office Hours:</strong>
+                                    Monday – Friday: 07:30 – 16:00 (Except Public Holidays)
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-info text-gold-500 text-lg mt-1" aria-hidden="true"></i>
+                                <div>
+                                    <strong class="block text-navy-900">Official Contact Details:</strong>
+                                    <p class="text-xs text-gray-600 mt-0.5">Direct email address and phone lines are pending formal confirmation from the administration office.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GENERAL CONTACT FORM -->
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 card-shadow">
+                        <h2 class="font-serif text-xl font-bold text-navy-900 mb-1">Send a Communication</h2>
+                        <p class="text-xs text-gray-500 mb-4">Complete the message fields below.</p>
+
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1" for="cnt-name">Your Full Name *</label>
+                                <input type="text" id="cnt-name" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1" for="cnt-email">Email Address or Phone *</label>
+                                <input type="text" id="cnt-email" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1" for="cnt-subject">Subject *</label>
+                                <input type="text" id="cnt-subject" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1" for="cnt-message">Message Content *</label>
+                                <textarea id="cnt-message" rows="4" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:outline-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-forest-800 hover:bg-forest-900 text-white font-bold py-2.5 rounded-lg transition-colors text-sm focus-visible-custom">
+                                Submit Message
+                            </button>
+                            <div id="cnt-status" class="hidden p-3 text-xs rounded-lg"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ADMIN & CONTENT MANAGEMENT MODAL PORTAL -->
+    <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative text-gray-800">
+            
+            <div class="bg-navy-950 text-white px-6 py-4 flex justify-between items-center sticky top-0 z-10 border-b border-navy-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-gold-500" aria-hidden="true"></i>
+                    <h2 id="admin-modal-title" class="font-serif font-bold text-lg">Staff Content Editor (Local Demo)</h2>
+                </div>
+                <button onclick="toggleAdminModal(false)" class="text-gray-400 hover:text-white p-1 rounded-lg focus-visible-custom" aria-label="Close Staff Portal Modal">
+                    <i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <!-- DEMO DISCLAIMER BANNER -->
+                <div class="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
+                    <p class="font-bold flex items-center gap-1.5 text-sm text-navy-900">
+                        <i class="fa-solid fa-circle-exclamation text-gold-600" aria-hidden="true"></i> Local Content Management Demo
+                    </p>
+                    <p>
+                        Changes made here update news and announcements in your local browser session via <code>localStorage</code>. No hardcoded backend passwords are used.
+                    </p>
+                </div>
+
+                <!-- EDITOR DASHBOARD -->
+                <div class="space-y-6">
+                    <!-- TABS -->
+                    <div class="flex gap-2 border-b border-gray-200 text-sm">
+                        <button onclick="switchAdminTab('news')" class="admin-tab-btn border-b-2 border-gold-500 font-bold px-3 py-2 text-navy-900" id="tab-news">Manage News</button>
+                        <button onclick="switchAdminTab('audit')" class="admin-tab-btn border-b-2 border-transparent font-medium px-3 py-2 text-gray-500" id="tab-audit">Local Activity Log</button>
+                    </div>
+
+                    <!-- TAB 1: NEWS CRUD -->
+                    <div id="admin-tab-news-content" class="space-y-6">
+                        <div class="bg-cream p-4 rounded-xl border border-gray-200">
+                            <h3 class="font-bold text-sm text-navy-900 mb-3" id="crud-title">Create Announcement</h3>
+                            <form onsubmit="handleSaveNews(event)" class="space-y-3">
+                                <input type="hidden" id="news-edit-id">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1" for="news-title">Title *</label>
+                                    <input type="text" id="news-title" required class="w-full px-3 py-1.5 text-sm border border-gray-300 rounded">
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1" for="news-category">Category</label>
+                                        <select id="news-category" class="w-full px-3 py-1.5 text-sm border border-gray-300 rounded">
+                                            <option value="Academic">Academic</option>
+                                            <option value="Event">Event</option>
+                                            <option value="Notice">Notice</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-700 mb-1" for="news-date">Publication Date *</label>
+                                        <input type="date" id="news-date" required class="w-full px-3 py-1.5 text-sm border border-gray-300 rounded">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1" for="news-content">Content Summary *</label>
+                                    <textarea id="news-content" rows="3" required class="w-full px-3 py-1.5 text-sm border border-gray-300 rounded"></textarea>
+                                </div>
+                                <div class="flex gap-2 pt-2">
+                                    <button type="submit" class="bg-forest-800 text-white font-semibold text-xs px-4 py-2 rounded hover:bg-forest-900 focus-visible-custom">
+                                        Save Announcement
+                                    </button>
+                                    <button type="button" onclick="resetNewsForm()" class="bg-gray-200 text-gray-700 text-xs px-3 py-2 rounded hover:bg-gray-300">
+                                        Reset
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- EXISTING NEWS LIST TABLE -->
+                        <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-100 text-gray-700 border-b">
+                                        <th class="p-2.5">Title</th>
+                                        <th class="p-2.5">Category</th>
+                                        <th class="p-2.5">Date</th>
+                                        <th class="p-2.5 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-news-list" class="divide-y divide-gray-100">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: AUDIT LOG -->
+                    <div id="admin-tab-audit-content" class="hidden space-y-3">
+                        <p class="text-xs text-gray-500">Log of client session actions stored in local browser state:</p>
+                        <div id="audit-log-list" class="space-y-1.5 font-mono text-xs max-h-60 overflow-y-auto bg-gray-900 text-green-400 p-4 rounded-lg">
+                            <!-- Dynamic log entries -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN FOOTER -->
+    <footer class="bg-navy-950 text-gray-300 text-sm mt-16 border-t border-navy-800 w-full overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-forest-800 border border-gold-500 flex items-center justify-center font-serif text-gold-500 font-bold text-lg" aria-hidden="true">
+                            FS
+                        </div>
+                        <span class="font-serif font-bold text-lg text-white">FISENGE SECONDARY</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Providing public secondary education in Luanshya District, Copperbelt Province, Zambia.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-serif font-bold text-white text-base mb-3">Quick Links</h3>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('home')" class="hover:text-gold-400 text-left">Home</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-gold-400 text-left">About the School</button></li>
+                        <li><button onclick="navigateTo('academics')" class="hover:text-gold-400 text-left">ECZ Curriculum</button></li>
+                        <li><button onclick="navigateTo('admissions')" class="hover:text-gold-400 text-left">Admissions Guidance</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-serif font-bold text-white text-base mb-3">Portal Resources</h3>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('news')" class="hover:text-gold-400 text-left">News &amp; Events</button></li>
+                        <li><button onclick="navigateTo('gallery')" class="hover:text-gold-400 text-left">Facilities &amp; Media</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-gold-400 text-left">Contact &amp; Location</button></li>
+                        <li><button onclick="toggleAdminModal(true)" class="hover:text-gold-400 text-left">Staff Portal Demo</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-serif font-bold text-white text-base mb-3">Location</h3>
+                    <div class="text-xs space-y-2 text-gray-400">
+                        <p><i class="fa-solid fa-location-dot text-gold-500 mr-1" aria-hidden="true"></i> Luanshya District, Copperbelt Province, Zambia</p>
+                        <p><i class="fa-solid fa-building-columns text-gold-500 mr-1" aria-hidden="true"></i> Ministry of Education</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 mt-8 border-t border-navy-900 text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 Fisenge Secondary School. Educational Web Platform.</p>
+                <p class="text-center sm:text-right">Designed for accessibility and responsive delivery.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPT LOGIC -->
+    <script>
+        // GLOBAL STATE & DATA MANAGEMENT
+        const DEFAULT_NEWS = [
+            {
+                id: 101,
+                title: "Grade 8 and Grade 10 Registration Procedures",
+                category: "Academic",
+                date: "2026-10-15",
+                content: "All newly selected Grade 8 candidates and Grade 10 transfer applicants are advised to present their result slips at the school administration office for enrollment processing."
+            },
+            {
+                id: 102,
+                title: "Senior Secondary Examination Timetable Notice",
+                category: "Notice",
+                date: "2026-09-28",
+                content: "Candidates preparing for Examinations Council of Zambia (ECZ) national exams are reminded to confirm their index numbers with their respective department heads."
+            }
+        ];
+
+        let newsData = [];
+        let auditLogs = [];
+
+        // INITIALIZE STORAGE
+        function initDataStore() {
+            const savedNews = localStorage.getItem('fisenge_news_data');
+            if (savedNews) {
+                try {
+                    newsData = JSON.parse(savedNews);
+                } catch(e) {
+                    newsData = [...DEFAULT_NEWS];
+                }
+            } else {
+                newsData = [...DEFAULT_NEWS];
+                saveNewsToStorage();
+            }
+
+            const savedLogs = localStorage.getItem('fisenge_audit_logs');
+            if (savedLogs) {
+                try {
+                    auditLogs = JSON.parse(savedLogs);
+                } catch(e) {
+                    auditLogs = ["Session initialized."];
+                }
+            } else {
+                auditLogs = ["System initialized in local browser mode."];
+                saveLogsToStorage();
+            }
+        }
+
+        function saveNewsToStorage() {
+            localStorage.setItem('fisenge_news_data', JSON.stringify(newsData));
+        }
+
+        function saveLogsToStorage() {
+            localStorage.setItem('fisenge_audit_logs', JSON.stringify(auditLogs));
+        }
+
+        function addAuditLog(msg) {
+            const timestamp = new Date().toLocaleString();
+            auditLogs.unshift(`[${timestamp}] ${msg}`);
+            if (auditLogs.length > 30) auditLogs.pop();
+            saveLogsToStorage();
+            renderAuditLogs();
+        }
+
+        // NAVIGATION LOGIC
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+            
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            } else {
+                document.getElementById('page-home').classList.remove('hidden');
+                pageId = 'home';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-gold-400', 'bg-navy-800');
+            });
+            const activeBtn = document.getElementById(`nav-${pageId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-gold-400', 'bg-navy-800');
+            }
+
+            // Accessibility announcement
+            const announcer = document.getElementById('aria-announcer');
+            if (announcer) {
+                announcer.textContent = `Navigated to ${pageId.replace('-', ' ')} page`;
+            }
+        }
+
+        // MOBILE MENU TOGGLE
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            const isExpanded = menu.classList.contains('hidden');
+            
+            menu.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        }
+
+        // ACCESSIBLE MODAL CONTROLS
+        let previousFocusedElement = null;
+
+        function toggleSearchModal(show) {
+            const modal = document.getElementById('search-modal');
+            if (show) {
+                previousFocusedElement = document.activeElement;
+                modal.classList.remove('hidden');
+                document.getElementById('search-input').focus();
+            } else {
+                modal.classList.add('hidden');
+                if (previousFocusedElement) previousFocusedElement.focus();
+            }
+        }
+
+        function toggleAdminModal(show) {
+            const modal = document.getElementById('admin-modal');
+            if (show) {
+                previousFocusedElement = document.activeElement;
+                modal.classList.remove('hidden');
+                renderAdminList();
+                renderAuditLogs();
+            } else {
+                modal.classList.add('hidden');
+                if (previousFocusedElement) previousFocusedElement.focus();
+            }
+        }
+
+        // KEYBOARD ESCAPE LISTENER
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                toggleSearchModal(false);
+                toggleAdminModal(false);
+            }
+        });
+
+        // SAFE DOM RENDERING HELPERS
+        function createEl(tag, classes = '', text = '') {
+            const el = document.createElement(tag);
+            if (classes) el.className = classes;
+            if (text) el.textContent = text;
+            return el;
+        }
+
+        // RENDER DYNAMIC CONTENT
+        function renderNewsAndEvents() {
+            // Sort news newest first
+            const sortedNews = [...newsData].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            // Home preview (latest 2)
+            const homeNewsContainer = document.getElementById('home-news-container');
+            if (homeNewsContainer) {
+                homeNewsContainer.innerHTML = '';
+                if (sortedNews.length === 0) {
+                    const empty = createEl('p', 'text-gray-500 italic text-sm text-center col-span-2 py-6 bg-white rounded-xl border border-gray-200', 'No recent announcements published.');
+                    homeNewsContainer.appendChild(empty);
+                } else {
+                    sortedNews.slice(0, 2).forEach(item => {
+                        const card = createEl('div', 'bg-white p-6 rounded-xl border border-gray-200 card-shadow space-y-3');
+                        
+                        const metaRow = createEl('div', 'flex justify-between items-center text-xs');
+                        const badge = createEl('span', 'font-semibold px-2.5 py-1 rounded-full bg-gold-400/20 text-gold-600', item.category);
+                        const dateSpan = createEl('span', 'text-gray-400', item.date);
+                        metaRow.appendChild(badge);
+                        metaRow.appendChild(dateSpan);
+
+                        const title = createEl('h3', 'font-serif font-bold text-lg text-navy-900', item.title);
+                        const body = createEl('p', 'text-sm text-gray-600 leading-relaxed', item.content);
+
+                        card.appendChild(metaRow);
+                        card.appendChild(title);
+                        card.appendChild(body);
+                        homeNewsContainer.appendChild(card);
+                    });
+                }
+            }
+
+            // Full News Page
+            const fullNewsContainer = document.getElementById('news-full-container');
+            if (fullNewsContainer) {
+                fullNewsContainer.innerHTML = '';
+                if (sortedNews.length === 0) {
+                    const empty = createEl('p', 'text-gray-500 italic text-sm text-center py-8 bg-white rounded-xl border border-gray-200', 'No announcements published.');
+                    fullNewsContainer.appendChild(empty);
+                } else {
+                    sortedNews.forEach(item => {
+                        const card = createEl('div', 'bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-3');
+                        
+                        const metaRow = createEl('div', 'flex justify-between items-center text-xs');
+                        const badge = createEl('span', 'font-semibold px-2.5 py-1 rounded-full bg-forest-800 text-white', item.category);
+                        const dateSpan = createEl('span', 'text-gray-500', item.date);
+                        metaRow.appendChild(badge);
+                        metaRow.appendChild(dateSpan);
+
+                        const title = createEl('h2', 'font-serif font-bold text-xl text-navy-900', item.title);
+                        const body = createEl('p', 'text-sm text-gray-600 leading-relaxed', item.content);
+
+                        card.appendChild(metaRow);
+                        card.appendChild(title);
+                        card.appendChild(body);
+                        fullNewsContainer.appendChild(card);
+                    });
+                }
+            }
+
+            // Events Container (Verified state)
+            const eventsContainer = document.getElementById('events-container');
+            if (eventsContainer) {
+                eventsContainer.innerHTML = '';
+                // Empty state for upcoming events post-October 2026
+                const emptyState = createEl('div', 'p-4 bg-gray-50 rounded-lg text-xs text-gray-600 text-center space-y-2');
+                const icon = createEl('i', 'fa-solid fa-calendar-xmark text-gold-500 text-xl block');
+                const msg = createEl('p', 'font-medium', 'No upcoming public events currently scheduled.');
+                const sub = createEl('p', 'text-[11px] text-gray-400', 'Check back for upcoming term calendar updates.');
+                emptyState.appendChild(icon);
+                emptyState.appendChild(msg);
+                emptyState.appendChild(sub);
+                eventsContainer.appendChild(emptyState);
+            }
+
+            // Gallery Render (SVG Visual Cards)
+            const galleryContainer = document.getElementById('gallery-container');
+            if (galleryContainer) {
+                galleryContainer.innerHTML = '';
+                const items = [
+                    { title: "Main Classroom Blocks", tag: "Campus Infrastructure", icon: "fa-school" },
+                    { title: "Science Teaching Facilities", tag: "Academic Labs", icon: "fa-flask" },
+                    { title: "Sports & Recreation Fields", tag: "Athletics", icon: "fa-futbol" },
+                    { title: "Assembly Square", tag: "Student Life", icon: "fa-users" },
+                    { title: "Study & Reading Area", tag: "Academic Resources", icon: "fa-book-open-reader" },
+                    { title: "JETS Science Projects", tag: "Co-Curricular", icon: "fa-microscope" }
+                ];
+
+                items.forEach(g => {
+                    const card = createEl('div', 'bg-white rounded-xl border border-gray-200 overflow-hidden card-shadow');
+                    
+                    const topGraphic = createEl('div', 'bg-navy-900 h-36 flex flex-col items-center justify-center text-gold-400 gap-2 border-b border-navy-800');
+                    const icon = createEl('i', `fa-solid ${g.icon} text-3xl`);
+                    const code = createEl('span', 'text-[10px] tracking-widest uppercase text-gray-400 font-mono', 'Fisenge Facility');
+                    topGraphic.appendChild(icon);
+                    topGraphic.appendChild(code);
+
+                    const body = createEl('div', 'p-4 space-y-1');
+                    const tag = createEl('span', 'text-[10px] uppercase font-bold tracking-wider text-gold-600', g.tag);
+                    const title = createEl('h3', 'font-bold text-navy-900 text-sm', g.title);
+                    body.appendChild(tag);
+                    body.appendChild(title);
+
+                    card.appendChild(topGraphic);
+                    card.appendChild(body);
+                    galleryContainer.appendChild(card);
+                });
+            }
+        }
+
+        // ADMIN TABLE & AUDIT LOG RENDER
+        function renderAdminList() {
+            const list = document.getElementById('admin-news-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            if (newsData.length === 0) {
+                const tr = createEl('tr');
+                const td = createEl('td', 'p-4 text-center text-gray-500 italic', 'No entries found.');
+                td.colSpan = 4;
+                tr.appendChild(td);
+                list.appendChild(tr);
+                return;
+            }
+
+            newsData.forEach(item => {
+                const tr = createEl('tr', 'hover:bg-gray-50');
+                
+                const tdTitle = createEl('td', 'p-2.5 font-medium text-navy-900', item.title);
+                const tdCat = createEl('td', 'p-2.5 text-gray-600', item.category);
+                const tdDate = createEl('td', 'p-2.5 text-gray-500', item.date);
+                
+                const tdActions = createEl('td', 'p-2.5 text-right space-x-2');
+                
+                const editBtn = createEl('button', 'text-blue-600 hover:underline text-xs font-semibold', 'Edit');
+                editBtn.onclick = () => editNews(item.id);
+                
+                const delBtn = createEl('button', 'text-red-600 hover:underline text-xs font-semibold', 'Delete');
+                delBtn.onclick = () => deleteNews(item.id);
+
+                tdActions.appendChild(editBtn);
+                tdActions.appendChild(delBtn);
+
+                tr.appendChild(tdTitle);
+                tr.appendChild(tdCat);
+                tr.appendChild(tdDate);
+                tr.appendChild(tdActions);
+
+                list.appendChild(tr);
+            });
+        }
+
+        function renderAuditLogs() {
+            const container = document.getElementById('audit-log-list');
+            if (!container) return;
+            container.innerHTML = '';
+            auditLogs.forEach(log => {
+                const row = createEl('div', 'text-gray-300 border-b border-gray-800 pb-1', log);
+                container.appendChild(row);
+            });
+        }
+
+        // SEARCH FUNCTIONALITY
+        function performSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = '';
+
+            if (!query) {
+                const placeholder = createEl('p', 'text-gray-500 italic text-center py-4', 'Type keywords above to search available page content...');
+                resultsContainer.appendChild(placeholder);
+                return;
+            }
+
+            const matches = [];
+
+            // Search news
+            newsData.forEach(item => {
+                if (item.title.toLowerCase().includes(query) || item.content.toLowerCase().includes(query)) {
+                    matches.push({
+                        title: item.title,
+                        type: `Announcement (${item.category})`,
+                        action: () => { toggleSearchModal(false); navigateTo('news'); }
+                    });
+                }
+            });
+
+            // Search pages
+            const sitePages = [
+                { title: "About Fisenge Secondary & Location", type: "Page", action: () => { toggleSearchModal(false); navigateTo('about'); } },
+                { title: "ECZ Curriculum & Examination Subjects", type: "Page", action: () => { toggleSearchModal(false); navigateTo('academics'); } },
+                { title: "Admissions & Grade Enrolment Process", type: "Page", action: () => { toggleSearchModal(false); navigateTo('admissions'); } },
+                { title: "School Location & Administration Hours", type: "Page", action: () => { toggleSearchModal(false); navigateTo('contact'); } }
+            ];
+
+            sitePages.forEach(p => {
+                if (p.title.toLowerCase().includes(query)) matches.push(p);
+            });
+
+            if (matches.length === 0) {
+                const noResult = createEl('p', 'text-gray-500 text-center py-4', 'No matching content found.');
+                resultsContainer.appendChild(noResult);
+            } else {
+                matches.forEach(m => {
+                    const div = createEl('div', 'p-3 bg-gray-50 hover:bg-gold-50 rounded-lg cursor-pointer flex justify-between items-center transition-colors border border-gray-100');
+                    const title = createEl('span', 'font-medium text-navy-900', m.title);
+                    const badge = createEl('span', 'text-xs px-2 py-0.5 rounded bg-gray-200 text-gray-700 font-semibold', m.type);
+                    
+                    div.appendChild(title);
+                    div.appendChild(badge);
+                    div.onclick = m.action;
+                    
+                    resultsContainer.appendChild(div);
+                });
+            }
+        }
+
+        // FORM HANDLERS (HONEST BEHAVIOR)
+        function handleAdmissionsSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('adm-name').value;
+            const phone = document.getElementById('adm-phone').value;
+            const grade = document.getElementById('adm-grade').value;
+            const message = document.getElementById('adm-message').value;
+
+            // Save draft locally
+            const draft = { name, phone, grade, message, savedAt: new Date().toISOString() };
+            localStorage.setItem('fisenge_admissions_draft', JSON.stringify(draft));
+
+            const status = document.getElementById('adm-status');
+            status.className = 'p-3 text-xs rounded-lg mt-3 bg-blue-50 border border-blue-200 text-blue-900 space-y-2';
+            status.innerHTML = `
+                <p class="font-bold"><i class="fa-solid fa-floppy-disk text-blue-600 mr-1"></i> Inquiry Draft Prepared & Saved Locally</p>
+                <p>Because this platform operates in standalone mode without a live backend server, messages cannot be delivered automatically. Your inquiry details have been saved to your browser session.</p>
+                <div class="pt-2 border-t border-blue-200 flex flex-wrap gap-2">
+                    <a href="mailto:administration@school.placeholder?subject=Inquiry for ${encodeURIComponent(grade)}&body=${encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\n\n' + message)}" class="bg-navy-900 text-white font-bold px-3 py-1.5 rounded inline-block">Launch Mail Draft</a>
+                </div>
+            `;
+            status.classList.remove('hidden');
+            addAuditLog(`Admissions inquiry prepared for ${grade} by ${name}.`);
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('cnt-name').value;
+            const email = document.getElementById('cnt-email').value;
+            const subject = document.getElementById('cnt-subject').value;
+            const message = document.getElementById('cnt-message').value;
+
+            const status = document.getElementById('cnt-status');
+            status.className = 'p-3 text-xs rounded-lg mt-3 bg-blue-50 border border-blue-200 text-blue-900 space-y-2';
+            status.innerHTML = `
+                <p class="font-bold"><i class="fa-solid fa-circle-info text-blue-600 mr-1"></i> Form Prepared</p>
+                <p>No backend endpoint is active to transmit this form. You can use your email client directly:</p>
+                <a href="mailto:contact@school.placeholder?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}" class="bg-forest-800 text-white font-bold px-3 py-1.5 rounded inline-block">Open Email App</a>
+            `;
+            status.classList.remove('hidden');
+        }
+
+        // ADMIN TAB & CRUD HANDLERS
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('border-gold-500', 'font-bold', 'text-navy-900');
+                btn.classList.add('border-transparent', 'font-medium', 'text-gray-500');
+            });
+
+            document.getElementById('admin-tab-news-content').classList.add('hidden');
+            document.getElementById('admin-tab-audit-content').classList.add('hidden');
+
+            if (tabName === 'news') {
+                document.getElementById('tab-news').classList.add('border-gold-500', 'font-bold', 'text-navy-900');
+                document.getElementById('admin-tab-news-content').classList.remove('hidden');
+            } else {
+                document.getElementById('tab-audit').classList.add('border-gold-500', 'font-bold', 'text-navy-900');
+                document.getElementById('admin-tab-audit-content').classList.remove('hidden');
+            }
+        }
+
+        function handleSaveNews(e) {
+            e.preventDefault();
+            const editId = document.getElementById('news-edit-id').value;
+            const title = document.getElementById('news-title').value;
+            const category = document.getElementById('news-category').value;
+            const date = document.getElementById('news-date').value;
+            const content = document.getElementById('news-content').value;
+
+            if (editId) {
+                const item = newsData.find(n => n.id === parseInt(editId));
+                if (item) {
+                    item.title = title;
+                    item.category = category;
+                    item.date = date;
+                    item.content = content;
+                    addAuditLog(`Updated announcement ID #${editId}: "${title}"`);
+                }
+            } else {
+                const newObj = {
+                    id: Date.now(),
+                    title,
+                    category,
+                    date,
+                    content
+                };
+                newsData.unshift(newObj);
+                addAuditLog(`Created announcement: "${title}"`);
+            }
+
+            saveNewsToStorage();
+            resetNewsForm();
+            renderAdminList();
+            renderNewsAndEvents();
+        }
+
+        function editNews(id) {
+            const item = newsData.find(n => n.id === id);
+            if (item) {
+                document.getElementById('news-edit-id').value = item.id;
+                document.getElementById('news-title').value = item.title;
+                document.getElementById('news-category').value = item.category;
+                document.getElementById('news-date').value = item.date;
+                document.getElementById('news-content').value = item.content;
+                document.getElementById('crud-title').textContent = "Edit Announcement";
+            }
+        }
+
+        function deleteNews(id) {
+            const item = newsData.find(n => n.id === id);
+            if (item && confirm(`Delete announcement "${item.title}"?`)) {
+                newsData = newsData.filter(n => n.id !== id);
+                saveNewsToStorage();
+                addAuditLog(`Deleted announcement: "${item.title}"`);
+                renderAdminList();
+                renderNewsAndEvents();
+            }
+        }
+
+        function resetNewsForm() {
+            document.getElementById('news-edit-id').value = '';
+            document.getElementById('news-title').value = '';
+            document.getElementById('news-date').value = '';
+            document.getElementById('news-content').value = '';
+            document.getElementById('crud-title').textContent = "Create Announcement";
+        }
+
+        // INITIALIZATION
+        window.onload = function() {
+            initDataStore();
+            renderNewsAndEvents();
+            navigateTo('home');
+        };
+    </script>
+</body>
+</html>

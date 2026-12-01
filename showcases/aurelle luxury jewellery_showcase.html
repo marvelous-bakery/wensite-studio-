@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELLE — Fine & Fine-Art Jewellery</title>
+    <meta name="description" content="Thoughtfully designed heirloom jewellery made to celebrate the moments, memories, and people that matter most. Explore our collection of gold, pearl, and diamond pieces.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        aurelle: {
+                            ivory: '#FAF8F5',
+                            pearl: '#F3EFEA',
+                            champagne: '#DFD3C3',
+                            gold: '#C5A059',
+                            goldlight: '#E2C288',
+                            golddark: '#9A7832',
+                            bronze: '#8C6D3E',
+                            charcoal: '#222222',
+                            obsidian: '#121212',
+                            muted: '#767068'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideRight: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0)' }
+                        },
+                        slideLeft: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' }
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'slide-right': 'slideRight 0.3s ease-out forwards',
+                        'slide-left': 'slideLeft 0.3s ease-out forwards'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Fine Styling & Global Details */
+        ::selection {
+            background-color: #C5A059;
+            color: #FFFFFF;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DFD3C3;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #C5A059 0%, #E2C288 50%, #9A7832 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow:hover {
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.18);
+        }
+
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .img-zoom-container:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Glassmorphism Header */
+        .glass-header {
+            background: rgba(250, 248, 245, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Accessibility Focus Ring */
+        a:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 2px solid #C5A059;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body class="bg-aurelle-ivory text-aurelle-charcoal font-sans antialiased selection:bg-aurelle-gold selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-20 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="bg-aurelle-obsidian text-aurelle-champagne text-xs tracking-widest uppercase py-2.5 px-4 text-center relative z-40 transition-all duration-300 flex items-center justify-center">
+        <span class="mx-auto font-light">A little something timeless — complimentary express insured shipping on all orders over $300</span>
+        <button onclick="closeAnnouncement()" class="absolute right-4 text-aurelle-champagne/60 hover:text-white transition-colors" aria-label="Close notification">
+            <i class="fa-solid xmark text-sm"></i>
+        </button>
+    </div>
+
+    <!-- Navigation Header -->
+    <header id="main-header" class="sticky top-0 z-30 transition-all duration-300 glass-header border-b border-aurelle-champagne/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-20 flex items-center justify-between">
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 text-aurelle-obsidian hover:text-aurelle-gold transition-colors focus:outline-none" aria-label="Open Mobile Menu">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-widest font-medium">
+                <a href="#collections" class="text-aurelle-charcoal hover:text-aurelle-gold transition-colors py-2 border-b-2 border-transparent hover:border-aurelle-gold">Collections</a>
+                <a href="#story" class="text-aurelle-charcoal hover:text-aurelle-gold transition-colors py-2 border-b-2 border-transparent hover:border-aurelle-gold">Our Story</a>
+                <a href="#craftsmanship" class="text-aurelle-charcoal hover:text-aurelle-gold transition-colors py-2 border-b-2 border-transparent hover:border-aurelle-gold">Craftsmanship</a>
+                <a href="#campaign" class="text-aurelle-charcoal hover:text-aurelle-gold transition-colors py-2 border-b-2 border-transparent hover:border-aurelle-gold">Editorial</a>
+            </nav>
+
+            <!-- Brand Logo -->
+            <div class="text-center">
+                <a href="#" class="inline-block group">
+                    <span class="font-serif text-2xl sm:text-3xl tracking-[0.25em] font-medium text-aurelle-obsidian uppercase block group-hover:text-aurelle-gold transition-colors">AURELLE</span>
+                    <span class="block text-[9px] uppercase tracking-[0.3em] text-aurelle-muted font-sans font-light -mt-1">Fine Jewellery</span>
+                </a>
+            </div>
+
+            <!-- Action Controls (Search, Wishlist, Bag) -->
+            <div class="flex items-center space-x-4 sm:space-x-6 text-aurelle-obsidian">
+                <button onclick="toggleSearchModal()" class="p-2 hover:text-aurelle-gold transition-colors" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+                <button onclick="toggleCartDrawer()" class="p-2 hover:text-aurelle-gold transition-colors relative" aria-label="Shopping Bag">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-badge" class="absolute top-1 right-0 w-4 h-4 bg-aurelle-gold text-white text-[10px] font-bold rounded-full flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="fixed inset-y-0 left-0 w-4/5 max-w-sm bg-aurelle-ivory p-6 shadow-2xl flex flex-col justify-between transform -translate-x-full transition-transform duration-300" id="mobile-menu-panel">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-aurelle-champagne">
+                    <span class="font-serif text-xl tracking-widest font-semibold uppercase text-aurelle-obsidian">AURELLE</span>
+                    <button onclick="toggleMobileMenu()" class="p-2 text-aurelle-charcoal hover:text-aurelle-gold" aria-label="Close menu">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <nav class="mt-8 flex flex-col space-y-6 text-sm uppercase tracking-widest font-medium">
+                    <a href="#collections" onclick="toggleMobileMenu()" class="hover:text-aurelle-gold transition-colors">Collections</a>
+                    <a href="#story" onclick="toggleMobileMenu()" class="hover:text-aurelle-gold transition-colors">Our Story</a>
+                    <a href="#craftsmanship" onclick="toggleMobileMenu()" class="hover:text-aurelle-gold transition-colors">Craftsmanship</a>
+                    <a href="#campaign" onclick="toggleMobileMenu()" class="hover:text-aurelle-gold transition-colors">Editorial</a>
+                    <a href="#newsletter" onclick="toggleMobileMenu()" class="hover:text-aurelle-gold transition-colors">Bespoke Concierge</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-aurelle-champagne text-xs text-aurelle-muted space-y-3">
+                <p><i class="fa-solid fa-location-dot mr-2"></i> 740 Fifth Avenue, New York</p>
+                <p><i class="fa-solid fa-phone mr-2"></i> +1 (800) 458-9210</p>
+                <div class="flex space-x-4 pt-2 text-base text-aurelle-charcoal">
+                    <a href="#" class="hover:text-aurelle-gold"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-aurelle-gold"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="#" class="hover:text-aurelle-gold"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay Modal -->
+    <div id="search-modal" class="fixed inset-0 z-50 bg-aurelle-obsidian/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-start justify-center pt-24 px-4">
+        <div class="w-full max-w-2xl bg-aurelle-ivory p-6 sm:p-8 rounded-sm shadow-2xl relative">
+            <button onclick="toggleSearchModal()" class="absolute top-4 right-4 p-2 text-aurelle-muted hover:text-aurelle-obsidian" aria-label="Close search">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="font-serif text-xl mb-4 text-aurelle-obsidian">Search Our Creations</h3>
+            <div class="relative">
+                <input type="text" id="search-input" onkeyup="handleSearch(this.value)" placeholder="Search rings, pendants, pearls..." class="w-full bg-aurelle-pearl border border-aurelle-champagne py-3 pl-4 pr-10 text-sm focus:outline-none focus:border-aurelle-gold text-aurelle-obsidian placeholder-aurelle-muted">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-3.5 text-aurelle-muted"></i>
+            </div>
+            <div id="search-results" class="mt-6 space-y-3 max-h-60 overflow-y-auto divide-y divide-aurelle-champagne/30">
+                <p class="text-xs text-aurelle-muted italic">Type to begin searching the Aurelle catalog...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Slide-Over Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="cart-panel" class="fixed inset-y-0 right-0 w-full max-w-md bg-aurelle-ivory p-6 shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-aurelle-champagne">
+                    <h2 class="font-serif text-xl tracking-wider text-aurelle-obsidian uppercase">Your Selection (<span id="cart-count">0</span>)</h2>
+                    <button onclick="toggleCartDrawer()" class="p-2 text-aurelle-charcoal hover:text-aurelle-gold" aria-label="Close cart">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <div id="cart-items" class="mt-6 space-y-4 max-h-[55vh] overflow-y-auto pr-1">
+                    <!-- Cart Empty State -->
+                    <div id="cart-empty" class="text-center py-12 space-y-3">
+                        <i class="fa-solid fa-gem text-3xl text-aurelle-champagne"></i>
+                        <p class="text-sm font-light text-aurelle-muted">Your shopping bag is currently empty.</p>
+                        <a href="#collections" onclick="toggleCartDrawer()" class="inline-block mt-2 text-xs uppercase tracking-widest text-aurelle-gold border-b border-aurelle-gold pb-0.5 hover:text-aurelle-golddark">Explore Fine Jewelry</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Footer -->
+            <div id="cart-footer" class="border-t border-aurelle-champagne pt-6 space-y-4 hidden">
+                <div class="flex justify-between text-sm uppercase tracking-wider font-medium">
+                    <span class="text-aurelle-muted">Subtotal</span>
+                    <span id="cart-subtotal" class="font-serif text-aurelle-obsidian">$0.00</span>
+                </div>
+                <p class="text-[11px] text-aurelle-muted font-light">Taxes and insured courier shipping calculated at checkout.</p>
+                <button onclick="handleCheckout()" class="w-full bg-aurelle-obsidian text-white py-4 text-xs uppercase tracking-[0.2em] font-medium hover:bg-aurelle-gold transition-colors duration-300">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="relative min-h-[calc(100vh-5rem)] flex items-center pt-8 pb-16 lg:py-20 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left Hero Text Content -->
+                    <div class="lg:col-span-6 space-y-6 sm:space-y-8 text-center lg:text-left z-10">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 bg-aurelle-pearl border border-aurelle-champagne rounded-full text-[11px] uppercase tracking-[0.2em] text-aurelle-bronze">
+                            <span class="w-1.5 h-1.5 rounded-full bg-aurelle-gold animate-pulse"></span>
+                            <span>New 2026 Solstice Collection</span>
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-aurelle-obsidian font-normal leading-[1.15] tracking-tight">
+                            Jewellery That Becomes Part of <span class="italic font-light text-aurelle-golddark">Your Story</span>.
+                        </h1>
+
+                        <p class="text-aurelle-muted text-base sm:text-lg font-light leading-relaxed max-w-xl mx-auto lg:mx-0">
+                            Thoughtfully designed heirlooms made to celebrate the quiet moments, monumental milestones, and memories that endure for generations.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#collections" class="w-full sm:w-auto bg-aurelle-obsidian text-aurelle-ivory px-8 py-4 text-xs uppercase tracking-[0.2em] font-medium hover:bg-aurelle-gold transition-all duration-300 text-center shadow-lg hover:shadow-aurelle-gold/20">
+                                Explore Collection
+                            </a>
+                            <a href="#story" class="w-full sm:w-auto border border-aurelle-charcoal text-aurelle-charcoal px-8 py-4 text-xs uppercase tracking-[0.2em] font-medium hover:bg-aurelle-charcoal hover:text-white transition-all duration-300 text-center">
+                                Discover Our Story
+                            </a>
+                        </div>
+
+                        <!-- Trust Badge Bar -->
+                        <div class="pt-8 grid grid-cols-3 gap-4 border-t border-aurelle-champagne/60 text-center lg:text-left">
+                            <div>
+                                <p class="font-serif text-lg text-aurelle-obsidian font-medium">100%</p>
+                                <p class="text-[11px] text-aurelle-muted uppercase tracking-wider">Recycled 18k Gold</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-lg text-aurelle-obsidian font-medium">Handcrafted</p>
+                                <p class="text-[11px] text-aurelle-muted uppercase tracking-wider">Master Artisans</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-lg text-aurelle-obsidian font-medium">Ethical</p>
+                                <p class="text-[11px] text-aurelle-muted uppercase tracking-wider">Conflict-Free Stones</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Editorial Composition -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <!-- Main Hero Image Frame -->
+                            <div class="relative z-10 rounded-sm overflow-hidden shadow-2xl img-zoom-container aspect-[4/5] bg-aurelle-pearl">
+                                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80" 
+                                     alt="Aurelle High Fine Jewellery Collection - Gold Pendant and Ring" 
+                                     class="w-full h-full object-cover object-top"
+                                     loading="eager"
+                                     onerror="this.src='https://placehold.co/800x1000/F3EFEA/222222?text=AURELLE+Hero+Jewellery'">
+                            </div>
+
+                            <!-- Decorative Layered Image Badge -->
+                            <div class="absolute -bottom-6 -left-6 z-20 hidden sm:block w-40 sm:w-48 aspect-square rounded-sm overflow-hidden shadow-xl border-4 border-aurelle-ivory img-zoom-container">
+                                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" 
+                                     alt="Craftsmanship detail" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://placehold.co/400x400/DFD3C3/222222?text=Detail'">
+                            </div>
+
+                            <!-- Editorial Label Tag -->
+                            <div class="absolute top-3 right-3 sm:-top-6 sm:-right-6 z-20 bg-aurelle-pearl/95 backdrop-blur-sm border border-aurelle-champagne p-3 sm:p-4 shadow-lg rounded-sm text-center max-w-[130px] sm:max-w-[150px]">
+                                <span class="font-serif text-xl sm:text-2xl text-aurelle-gold block font-semibold">18k</span>
+                                <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-aurelle-charcoal block leading-tight">Solid Gold & Freshwater Pearl</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FEATURED COLLECTION SECTION -->
+        <section id="collections" class="py-20 bg-aurelle-pearl/50 border-y border-aurelle-champagne/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+                
+                <!-- Section Title & Category Filter Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 space-y-6 md:space-y-0">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-aurelle-gold font-medium block mb-2">Curated Masterpieces</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-aurelle-obsidian">Featured Collections</h2>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2 text-xs uppercase tracking-widest" id="category-filters">
+                        <button onclick="filterProducts('all')" class="filter-btn active bg-aurelle-obsidian text-white px-3 sm:px-4 py-2 transition-all">All</button>
+                        <button onclick="filterProducts('pendant')" class="filter-btn bg-white border border-aurelle-champagne text-aurelle-charcoal hover:border-aurelle-gold px-3 sm:px-4 py-2 transition-all">Pendants</button>
+                        <button onclick="filterProducts('earrings')" class="filter-btn bg-white border border-aurelle-champagne text-aurelle-charcoal hover:border-aurelle-gold px-3 sm:px-4 py-2 transition-all">Earrings</button>
+                        <button onclick="filterProducts('rings')" class="filter-btn bg-white border border-aurelle-champagne text-aurelle-charcoal hover:border-aurelle-gold px-3 sm:px-4 py-2 transition-all">Rings</button>
+                        <button onclick="filterProducts('bracelets')" class="filter-btn bg-white border border-aurelle-champagne text-aurelle-charcoal hover:border-aurelle-gold px-3 sm:px-4 py-2 transition-all">Bracelets</button>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Dynamic Javascript Product Injection -->
+                </div>
+
+                <!-- Collection Footer Callout -->
+                <div class="mt-16 text-center">
+                    <a href="#newsletter" class="inline-flex items-center space-x-3 text-xs uppercase tracking-[0.2em] font-medium text-aurelle-obsidian hover:text-aurelle-gold transition-colors border-b border-aurelle-obsidian hover:border-aurelle-gold pb-1">
+                        <span>Request Custom Bespoke Commission</span>
+                        <i class="fa-solid fa-arrow-right-long text-sm"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- BRAND STORY SECTION -->
+        <section id="story" class="py-24 bg-aurelle-ivory relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Left Photo Canvas -->
+                    <div class="lg:col-span-6 order-2 lg:order-1 relative">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-4">
+                                <div class="rounded-sm overflow-hidden shadow-lg img-zoom-container aspect-[3/4]">
+                                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80" 
+                                         alt="Aurelle Atelier Gold Casting Process" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x800/F3EFEA/222222?text=Atelier'">
+                                </div>
+                            </div>
+                            <div class="space-y-4 pt-8">
+                                <div class="rounded-sm overflow-hidden shadow-lg img-zoom-container aspect-[3/4]">
+                                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80" 
+                                         alt="Finished Aurelle Sculpted Ring" 
+                                         class="w-full h-full object-cover"
+                                         onerror="this.src='https://placehold.co/600x800/DFD3C3/222222?text=Ring'">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Story Copy -->
+                    <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
+                        <span class="text-xs uppercase tracking-[0.25em] text-aurelle-gold font-medium block">The Aurelle Philosophy</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-aurelle-obsidian leading-tight">
+                            Made to Hold <span class="italic font-light">Meaning</span>.
+                        </h2>
+                        
+                        <p class="text-aurelle-muted text-base leading-relaxed font-light">
+                            Founded on the belief that jewellery should be more than mere ornamentation, Aurelle creates modern heirlooms designed to encapsulate sentiment, identity, and personal narrative.
+                        </p>
+
+                        <p class="text-aurelle-muted text-base leading-relaxed font-light">
+                            Every piece begins in our design atelier with hand-sketched silhouettes before being sculpted by master goldsmiths. We honor classical European metalworking traditions while infusing fluid, sculptural minimalism meant for daily wear.
+                        </p>
+
+                        <blockquote class="border-l-2 border-aurelle-gold pl-6 italic font-serif text-lg text-aurelle-obsidian py-1">
+                            "We do not design for seasons. We design for lifetimes and the hands that inherit them."
+                        </blockquote>
+
+                        <div class="pt-4 flex items-center space-x-6">
+                            <div>
+                                <span class="font-serif text-xl text-aurelle-obsidian block">Aurelle Studio</span>
+                                <span class="text-xs text-aurelle-muted uppercase tracking-wider">Design & Artisan Atelier</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CRAFTSMANSHIP SECTION -->
+        <section id="craftsmanship" class="py-20 bg-aurelle-obsidian text-aurelle-ivory relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+                
+                <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                    <span class="text-xs uppercase tracking-[0.3em] text-aurelle-champagne font-medium">Uncompromising Standards</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-white">The Art of Craftsmanship</h2>
+                    <p class="text-aurelle-champagne/70 text-sm font-light">A dedication to perfection in every curve, polish, and setting.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    
+                    <!-- Feature 1 -->
+                    <div class="p-8 border border-white/10 rounded-sm bg-white/[0.02] hover:border-aurelle-gold/50 transition-all duration-300 space-y-4">
+                        <div class="w-12 h-12 rounded-full bg-aurelle-gold/10 flex items-center justify-center text-aurelle-gold text-xl font-serif">
+                            I
+                        </div>
+                        <h3 class="font-serif text-xl text-white">Thoughtful Design</h3>
+                        <p class="text-aurelle-champagne/70 text-sm font-light leading-relaxed">
+                            Proportions tested for natural comfort on the body. Each curve is sculpted to reflect light gracefully from every vantage point.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="p-8 border border-white/10 rounded-sm bg-white/[0.02] hover:border-aurelle-gold/50 transition-all duration-300 space-y-4">
+                        <div class="w-12 h-12 rounded-full bg-aurelle-gold/10 flex items-center justify-center text-aurelle-gold text-xl font-serif">
+                            II
+                        </div>
+                        <h3 class="font-serif text-xl text-white">Attention to Detail</h3>
+                        <p class="text-aurelle-champagne/70 text-sm font-light leading-relaxed">
+                            Micro-pave stone setting, hand-burnished bezels, and seamless closures crafted to ensure security without sacrificing elegance.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="p-8 border border-white/10 rounded-sm bg-white/[0.02] hover:border-aurelle-gold/50 transition-all duration-300 space-y-4">
+                        <div class="w-12 h-12 rounded-full bg-aurelle-gold/10 flex items-center justify-center text-aurelle-gold text-xl font-serif">
+                            III
+                        </div>
+                        <h3 class="font-serif text-xl text-white">Made to Be Treasured</h3>
+                        <p class="text-aurelle-champagne/70 text-sm font-light leading-relaxed">
+                            Forged with 100% recycled 18k solid gold and ethically sourced stones engineered to endure daily life and maintain radiance.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- EDITORIAL / CAMPAIGN BANNER -->
+        <section id="campaign" class="py-24 bg-aurelle-ivory relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+                <div class="relative rounded-sm overflow-hidden min-h-[500px] flex items-center justify-center bg-aurelle-obsidian shadow-2xl">
+                    <!-- Background Editorial Photo -->
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1600&q=80" 
+                         alt="Aurelle Campaign Banner" 
+                         class="absolute inset-0 w-full h-full object-cover object-center opacity-40 mix-blend-luminosity scale-105 hover:scale-100 transition-transform duration-1000"
+                         onerror="this.src='https://placehold.co/1600x900/121212/FFFFFF?text=Editorial+Campaign'">
+                    
+                    <!-- Campaign Text Overlay -->
+                    <div class="relative z-10 text-center max-w-2xl px-6 py-12 space-y-6">
+                        <span class="text-xs uppercase tracking-[0.3em] text-aurelle-champagne font-medium block">Autumn Campaign 2026</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl text-white font-normal leading-tight">
+                            Everyday Pieces. <br><span class="italic font-light text-aurelle-goldlight">Extraordinary Meaning.</span>
+                        </h2>
+                        <p class="text-aurelle-champagne/80 text-sm sm:text-base font-light max-w-lg mx-auto">
+                            Discover understated luxury meant for life's unscripted chapters. Sculpted forms designed to seamlessly stack or stand alone.
+                        </p>
+                        <div class="pt-2">
+                            <a href="#collections" class="inline-block bg-aurelle-gold text-aurelle-obsidian px-8 py-4 text-xs uppercase tracking-[0.2em] font-semibold hover:bg-white transition-colors duration-300">
+                                View Campaign Lookbook
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SOCIAL PROOF / BRAND CONFIDENCE -->
+        <section class="py-16 bg-aurelle-pearl/30 border-t border-aurelle-champagne/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <span class="text-xs uppercase tracking-[0.2em] text-aurelle-gold font-medium">The Aurelle Promise</span>
+                    <h3 class="font-serif text-2xl text-aurelle-obsidian mt-1">Confidence in Every Detail</h3>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="space-y-2">
+                        <i class="fa-solid fa-truck-fast text-2xl text-aurelle-gold mb-1"></i>
+                        <h4 class="font-serif text-sm text-aurelle-obsidian">Insured Shipping</h4>
+                        <p class="text-xs text-aurelle-muted font-light">Complimentary courier delivery on qualifying orders.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <i class="fa-solid fa-box-open text-2xl text-aurelle-gold mb-1"></i>
+                        <h4 class="font-serif text-sm text-aurelle-obsidian">Signature Packaging</h4>
+                        <p class="text-xs text-aurelle-muted font-light">Arrives in a embossed velvet box with care pouch.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <i class="fa-solid fa-rotate-left text-2xl text-aurelle-gold mb-1"></i>
+                        <h4 class="font-serif text-sm text-aurelle-obsidian">Complimentary Returns</h4>
+                        <p class="text-xs text-aurelle-muted font-light">30-day effortless returns and exchange policy.</p>
+                    </div>
+                    <div class="space-y-2">
+                        <i class="fa-solid fa-shield-halved text-2xl text-aurelle-gold mb-1"></i>
+                        <h4 class="font-serif text-sm text-aurelle-obsidian">Lifetime Guarantee</h4>
+                        <p class="text-xs text-aurelle-muted font-light">Craftsmanship guarantee on all gold settings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- NEWSLETTER SECTION -->
+        <section id="newsletter" class="py-20 bg-aurelle-ivory border-t border-aurelle-champagne/50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+                <span class="text-xs uppercase tracking-[0.3em] text-aurelle-gold font-medium block">Private Circle</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-aurelle-obsidian">Begin Your Aurelle Journey</h2>
+                <p class="text-aurelle-muted text-sm sm:text-base font-light max-w-lg mx-auto">
+                    Subscribe to receive private collection previews, invitation-only boutique events, and an introductory gift toward your first heirloom.
+                </p>
+
+                <!-- Newsletter Form -->
+                <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3 pt-2">
+                    <input type="email" id="newsletter-email" required placeholder="Enter your email address" class="flex-1 bg-aurelle-pearl border border-aurelle-champagne px-4 py-3.5 text-xs text-aurelle-obsidian placeholder-aurelle-muted focus:outline-none focus:border-aurelle-gold">
+                    <button type="submit" class="bg-aurelle-obsidian text-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-aurelle-gold transition-colors duration-300">
+                        Join
+                    </button>
+                </form>
+                <p id="newsletter-message" class="text-xs text-aurelle-gold font-medium min-h-[20px]"></p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-aurelle-obsidian text-aurelle-champagne pt-16 pb-12 border-t border-aurelle-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Brand Column -->
+                <div class="lg:col-span-2 space-y-4">
+                    <a href="#" class="inline-block">
+                        <span class="font-serif text-2xl tracking-[0.25em] font-medium text-white uppercase block">AURELLE</span>
+                        <span class="block text-[9px] uppercase tracking-[0.3em] text-aurelle-champagne/60 font-sans font-light -mt-1">Fine Jewellery</span>
+                    </a>
+                    <p class="text-xs text-aurelle-champagne/70 font-light max-w-sm leading-relaxed">
+                        Modern heirlooms crafted with intention, timeless art direction, and ethically sourced gold and gemstones.
+                    </p>
+                    <div class="flex space-x-4 text-base pt-2 text-white">
+                        <a href="#" class="hover:text-aurelle-gold transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-aurelle-gold transition-colors" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                        <a href="#" class="hover:text-aurelle-gold transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Collections -->
+                <div class="space-y-3">
+                    <h4 class="font-serif text-sm text-white uppercase tracking-wider">Collections</h4>
+                    <ul class="space-y-2 text-xs font-light text-aurelle-champagne/70">
+                        <li><a href="#collections" onclick="filterProducts('pendant')" class="hover:text-aurelle-gold transition-colors">Gold Pendants</a></li>
+                        <li><a href="#collections" onclick="filterProducts('earrings')" class="hover:text-aurelle-gold transition-colors">Pearl Earrings</a></li>
+                        <li><a href="#collections" onclick="filterProducts('rings')" class="hover:text-aurelle-gold transition-colors">Sculpted Rings</a></li>
+                        <li><a href="#collections" onclick="filterProducts('bracelets')" class="hover:text-aurelle-gold transition-colors">Chain Bracelets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Client Care -->
+                <div class="space-y-3">
+                    <h4 class="font-serif text-sm text-white uppercase tracking-wider">Client Services</h4>
+                    <ul class="space-y-2 text-xs font-light text-aurelle-champagne/70">
+                        <li><a href="#" onclick="showToast('Bespoke Concierge line active'); return false;" class="hover:text-aurelle-gold transition-colors">Bespoke Concierge</a></li>
+                        <li><a href="#" onclick="showToast('Sizing Guide opened'); return false;" class="hover:text-aurelle-gold transition-colors">Ring Sizing Guide</a></li>
+                        <li><a href="#" onclick="showToast('Insured Shipping Details'); return false;" class="hover:text-aurelle-gold transition-colors">Shipping & Returns</a></li>
+                        <li><a href="#" onclick="showToast('Jewellery Care Guide'); return false;" class="hover:text-aurelle-gold transition-colors">Jewellery Care</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Boutiques -->
+                <div class="space-y-3">
+                    <h4 class="font-serif text-sm text-white uppercase tracking-wider">Ateliers</h4>
+                    <p class="text-xs text-aurelle-champagne/70 font-light">
+                        740 Fifth Avenue<br>New York, NY 10019<br>
+                        <span class="text-aurelle-gold">by appointment only</span>
+                    </p>
+                    <p class="text-xs text-aurelle-champagne/70 font-light pt-1">
+                        concierge@aurelle-jewellery.com
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-aurelle-champagne/50 font-light space-y-4 md:space-y-0">
+                <p>&copy; 2026 AURELLE Fine Jewellery Inc. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-aurelle-gold">Privacy Policy</a>
+                    <a href="#" class="hover:text-aurelle-gold">Terms of Service</a>
+                    <a href="#" class="hover:text-aurelle-gold">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- PRODUCT QUICK VIEW MODAL -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-aurelle-ivory rounded-sm max-w-3xl w-full p-6 sm:p-8 relative shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 p-2 text-aurelle-charcoal hover:text-aurelle-gold" aria-label="Close modal">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div id="quickview-content" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // Sample Fictional Product Catalog Data
+        const PRODUCTS = [
+            {
+                id: 'prod-1',
+                name: 'Solara Gold Pendant',
+                category: 'pendant',
+                price: 1250,
+                image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+                description: 'A radiant 18k solid gold pendant featuring hand-carved celestial facets that capture light from every vantage point.',
+                details: '18k Recycled Yellow Gold | 18" Adjustable Chain | Diamond Cut Finish'
+            },
+            {
+                id: 'prod-2',
+                name: 'Celeste Pearl Earrings',
+                category: 'earrings',
+                price: 890,
+                image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
+                description: 'Lustrous luminous freshwater pearls suspended from minimal 18k gold arch drops.',
+                details: 'Pair of Freshwater Pearls | 18k Solid Gold Posts | Hand-selected Symmetry'
+            },
+            {
+                id: 'prod-3',
+                name: 'Aurelia Sculpted Ring',
+                category: 'rings',
+                price: 1420,
+                image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
+                description: 'Fluid organic band sculpted to hug the contour of the finger with comfortable ergonomic weighting.',
+                details: '18k Recycled Yellow Gold | Comfort-Fit Interior | High Polish Finish'
+            },
+            {
+                id: 'prod-4',
+                name: 'Lumière Chain Bracelet',
+                category: 'bracelets',
+                price: 980,
+                image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80',
+                description: 'Interlocking architectural gold links handcrafted with a custom designed Aurelle clasp.',
+                details: '18k Yellow Gold | 7 Inch Length | Custom Safety Clasp'
+            }
+        ];
+
+        // Shopping Cart State
+        let cart = [];
+
+        // INITIALIZE APP
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(PRODUCTS);
+        });
+
+        // Announcement Bar Close
+        function closeAnnouncement() {
+            const bar = document.getElementById('announcement-bar');
+            bar.style.marginTop = `-${bar.offsetHeight}px`;
+            setTimeout(() => bar.remove(), 300);
+        }
+
+        // Render Product Cards
+        function renderProducts(items) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'group bg-white border border-aurelle-champagne/40 rounded-sm overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:border-aurelle-gold/40';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative aspect-square overflow-hidden bg-aurelle-pearl img-zoom-container">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/600x600/F3EFEA/222222?text=${encodeURIComponent(product.name)}'">
+                            <button onclick="openQuickView('${product.id}')" class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-aurelle-ivory/90 text-aurelle-obsidian px-4 py-2 text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-md hover:bg-aurelle-gold hover:text-white">
+                                Quick View
+                            </button>
+                        </div>
+                        <div class="p-5 space-y-1 text-center">
+                            <span class="text-[10px] uppercase tracking-widest text-aurelle-muted block">${product.category}</span>
+                            <h3 class="font-serif text-base text-aurelle-obsidian group-hover:text-aurelle-gold transition-colors">${product.name}</h3>
+                            <p class="font-serif text-sm text-aurelle-charcoal font-medium">$${product.price.toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-1">
+                        <button onclick="addToCart('${product.id}')" class="w-full border border-aurelle-obsidian text-aurelle-obsidian py-2.5 text-[11px] uppercase tracking-widest hover:bg-aurelle-obsidian hover:text-white transition-colors duration-300">
+                            Add To Bag
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Products by Category
+        function filterProducts(category) {
+            // Update active state on buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-aurelle-obsidian', 'text-white');
+                btn.classList.add('bg-white', 'text-aurelle-charcoal');
+            });
+            event.target.classList.add('bg-aurelle-obsidian', 'text-white');
+            event.target.classList.remove('bg-white', 'text-aurelle-charcoal');
+
+            if (category === 'all') {
+                renderProducts(PRODUCTS);
+            } else {
+                const filtered = PRODUCTS.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        // Cart Drawer Operations
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const panel = document.getElementById('cart-panel');
+            const isOpen = !drawer.classList.contains('pointer-events-none');
+
+            if (isOpen) {
+                drawer.classList.add('opacity-0', 'pointer-events-none');
+                panel.classList.add('translate-x-full');
+            } else {
+                drawer.classList.remove('opacity-0', 'pointer-events-none');
+                panel.classList.remove('translate-x-full');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added ${product.name} to your bag.`);
+            toggleCartDrawer();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateQuantity(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartBadge = document.getElementById('cart-badge');
+            const cartCount = document.getElementById('cart-count');
+            const cartFooter = document.getElementById('cart-footer');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            // Badge Count Update
+            cartCount.innerText = totalCount;
+            if (totalCount > 0) {
+                cartBadge.innerText = totalCount;
+                cartBadge.classList.remove('scale-0');
+                cartFooter.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('scale-0');
+                cartFooter.classList.add('hidden');
+            }
+
+            // Render Items
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div id="cart-empty" class="text-center py-12 space-y-3">
+                        <i class="fa-solid fa-gem text-3xl text-aurelle-champagne"></i>
+                        <p class="text-sm font-light text-aurelle-muted">Your shopping bag is currently empty.</p>
+                        <a href="#collections" onclick="toggleCartDrawer()" class="inline-block mt-2 text-xs uppercase tracking-widest text-aurelle-gold border-b border-aurelle-gold pb-0.5 hover:text-aurelle-golddark">Explore Fine Jewelry</a>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center space-x-4 py-3 border-b border-aurelle-champagne/40">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-sm bg-aurelle-pearl">
+                        <div class="flex-1">
+                            <h4 class="font-serif text-sm text-aurelle-obsidian">${item.name}</h4>
+                            <p class="text-xs text-aurelle-muted font-serif">$${item.price.toLocaleString()}</p>
+                            <div class="flex items-center space-x-3 mt-2 text-xs">
+                                <button onclick="updateQuantity('${item.id}', -1)" class="w-5 h-5 bg-aurelle-pearl border border-aurelle-champagne flex items-center justify-center text-aurelle-obsidian hover:bg-aurelle-champagne">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity('${item.id}', 1)" class="w-5 h-5 bg-aurelle-pearl border border-aurelle-champagne flex items-center justify-center text-aurelle-obsidian hover:bg-aurelle-champagne">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" class="text-aurelle-muted hover:text-aurelle-obsidian text-sm p-1" aria-label="Remove item">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            cartSubtotal.innerText = `$${subtotal.toLocaleString()}.00`;
+        }
+
+        // Quick View Modal
+        function openQuickView(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('quickview-modal');
+            const content = document.getElementById('quickview-content');
+
+            content.innerHTML = `
+                <div class="aspect-square bg-aurelle-pearl rounded-sm overflow-hidden">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-4">
+                    <span class="text-xs uppercase tracking-widest text-aurelle-gold block">${product.category}</span>
+                    <h3 class="font-serif text-2xl text-aurelle-obsidian">${product.name}</h3>
+                    <p class="font-serif text-xl text-aurelle-golddark font-medium">$${product.price.toLocaleString()}</p>
+                    <p class="text-xs text-aurelle-muted font-light leading-relaxed">${product.description}</p>
+                    <div class="pt-2 border-t border-aurelle-champagne text-[11px] text-aurelle-charcoal space-y-1">
+                        <p><strong>Specifications:</strong> ${product.details}</p>
+                    </div>
+                    <button onclick="addToCart('${product.id}'); closeQuickView();" class="w-full bg-aurelle-obsidian text-white py-3.5 text-xs uppercase tracking-widest hover:bg-aurelle-gold transition-colors duration-300">
+                        Add To Bag
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickview-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Mobile Menu Drawer
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const panel = document.getElementById('mobile-menu-panel');
+            const isOpen = !menu.classList.contains('pointer-events-none');
+
+            if (isOpen) {
+                menu.classList.add('opacity-0', 'pointer-events-none');
+                panel.classList.add('-translate-x-full');
+            } else {
+                menu.classList.remove('opacity-0', 'pointer-events-none');
+                panel.classList.remove('-translate-x-full');
+            }
+        }
+
+        // Search Overlay Modal Logic
+        function toggleSearchModal() {
+            const modal = document.getElementById('search-modal');
+            const isOpen = !modal.classList.contains('pointer-events-none');
+
+            if (isOpen) {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        function handleSearch(query) {
+            const container = document.getElementById('search-results');
+            if (!query.trim()) {
+                container.innerHTML = '<p class="text-xs text-aurelle-muted italic">Type to begin searching the Aurelle catalog...</p>';
+                return;
+            }
+
+            const results = PRODUCTS.filter(p => 
+                p.name.toLowerCase().includes(query.toLowerCase()) || 
+                p.category.toLowerCase().includes(query.toLowerCase())
+            );
+
+            if (results.length === 0) {
+                container.innerHTML = '<p class="text-xs text-aurelle-muted">No creations match your search query.</p>';
+            } else {
+                container.innerHTML = results.map(item => `
+                    <div onclick="openQuickView('${item.id}'); toggleSearchModal();" class="py-2 flex items-center justify-between cursor-pointer hover:bg-aurelle-pearl px-2 transition-colors">
+                        <div>
+                            <p class="font-serif text-sm text-aurelle-obsidian">${item.name}</p>
+                            <p class="text-[10px] text-aurelle-muted uppercase">${item.category}</p>
+                        </div>
+                        <span class="font-serif text-xs text-aurelle-gold">$${item.price}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Newsletter Form Validation
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+            const message = document.getElementById('newsletter-message');
+
+            if (email) {
+                message.innerText = 'Thank you for entering the private world of Aurelle. A confirmation has been dispatched.';
+                document.getElementById('newsletter-form').reset();
+                setTimeout(() => { message.innerText = ''; }, 6000);
+            }
+        }
+
+        // Checkout Placeholder
+        function handleCheckout() {
+            showToast('Integration Point: Connecting with Secure Luxury Checkout Gateway...');
+        }
+
+        // Custom Notification Toast Function
+        function showToast(text) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-aurelle-obsidian text-aurelle-ivory text-xs px-5 py-3 rounded-sm shadow-xl flex items-center space-x-3 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-sparkles text-aurelle-gold"></i><span>${text}</span>`;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

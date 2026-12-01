@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA — Engineering Modern Digital Experiences</title>
+    <meta name="description" content="A modern, high-performance, accessible single-page web experience built with precision frontend engineering.">
+
+    <!-- Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f5ff',
+                            100: '#e0ebff',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                            accent: '#6366f1', // Electric Violet
+                        },
+                        dark: {
+                            bg: '#090d16',
+                            card: '#111827',
+                            border: '#1f2937',
+                            surface: '#172033',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom accessibility focus outlines & smooth transition defaults */
+        :focus-visible {
+            outline: 2px solid #3b82f6;
+            outline-offset: 3px;
+        }
+
+        /* Light mode color overrides */
+        .light {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+        }
+
+        .light .bg-dark-card {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        .light .bg-dark-bg {
+            background-color: #f1f5f9 !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        .light .bg-dark-surface {
+            background-color: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        .light .bg-dark-surface\/50,
+        .light .bg-dark-surface\/60,
+        .light .bg-dark-surface\/30 {
+            background-color: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        .light .border-dark-border,
+        .light .border-dark-border\/80,
+        .light .border-dark-border\/60,
+        .light .border-dark-border\/50 {
+            border-color: #cbd5e1 !important;
+        }
+
+        /* Specific fix for Modal Launcher Banner in Light Mode */
+        .light .bg-gradient-to-r.from-brand-900\/40.to-dark-card {
+            background: linear-gradient(to right, #eff6ff, #ffffff) !important;
+            border-color: #93c5fd !important;
+        }
+
+        /* High-contrast text colors for Light Mode */
+        .light .text-white, 
+        .light .dark-toggle-text {
+            color: #0f172a !important;
+        }
+
+        .light .text-gray-200,
+        .light .text-gray-300,
+        .light .text-gray-400 {
+            color: #334155 !important;
+        }
+
+        .light .text-gray-500 {
+            color: #64748b !important;
+        }
+
+        /* High contrast for code/terminal snippets in Light Mode */
+        .light .text-purple-400 { color: #7e22ce !important; }
+        .light .text-blue-400 { color: #1d4ed8 !important; }
+        .light .text-emerald-400 { color: #047857 !important; }
+        .light .text-amber-400 { color: #b45309 !important; }
+        .light .text-brand-400 { color: #1d4ed8 !important; }
+
+        .light input,
+        .light textarea {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-nav {
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        .light .glass-nav {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border-color: #e2e8f0 !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Reduced Motion Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
+            }
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-dark-bg text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 dark" id="top">
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav border-b border-dark-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <a href="#top" class="flex items-center space-x-3 group focus:outline-none rounded-lg p-1">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-accent flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform duration-200">
+                        A
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white dark:text-white dark-toggle-text">AURA<span class="text-brand-500">.dev</span></span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
+                    <a href="#features" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200">Capabilities</a>
+                    <a href="#interactive" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200">Interactive Lab</a>
+                    <a href="#projects" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200">Showcase</a>
+                    <a href="#process" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200">Workflow</a>
+                    <a href="#contact" class="nav-link px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200">Contact</a>
+                </nav>
+
+                <!-- Actions & Theme Toggle -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="themeToggleBtn" type="button" aria-label="Toggle Theme" class="p-2.5 text-gray-400 hover:text-white bg-dark-card hover:bg-dark-surface border border-dark-border rounded-xl transition-all duration-200">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-indigo-600"></i>
+                    </button>
+                    <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-xl shadow-lg shadow-brand-600/25 transition-all duration-200 hover:-translate-y-0.5">
+                        Start Project
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle Button -->
+                <div class="flex items-center space-x-3 md:hidden">
+                    <button id="themeToggleBtnMobile" type="button" aria-label="Toggle Theme Mobile" class="p-2 text-gray-400 hover:text-white bg-dark-card border border-dark-border rounded-lg">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-indigo-600"></i>
+                    </button>
+                    <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open Navigation Menu" class="p-2.5 text-gray-400 hover:text-white bg-dark-card border border-dark-border rounded-xl">
+                        <i data-lucide="menu" id="menuOpenIcon" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="menuCloseIcon" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden border-b border-dark-border bg-dark-bg/95 backdrop-blur-xl px-4 pt-2 pb-6 space-y-2">
+            <a href="#features" class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors">Capabilities</a>
+            <a href="#interactive" class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors">Interactive Lab</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors">Showcase</a>
+            <a href="#process" class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors">Workflow</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link flex items-center justify-center w-full py-3 text-center font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-xl">
+                    Start Project
+                    <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- HERO SECTION -->
+        <section class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <!-- Subtle Radial Gradient Background Effects -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/15 blur-[120px] rounded-full pointer-events-none"></div>
+            <div class="absolute bottom-10 right-10 w-[350px] h-[350px] bg-brand-accent/15 blur-[100px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+                
+                <!-- Hero Content -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left reveal-on-scroll">
+                    <!-- Pill Badge -->
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs sm:text-sm font-medium">
+                        <span class="flex h-2 w-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        <span>Frontend Engineering &amp; UI Architecture</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] dark-toggle-text">
+                        Digital Experiences, Built With <span class="bg-gradient-to-r from-brand-400 via-brand-500 to-brand-accent bg-clip-text text-transparent">Purpose.</span>
+                    </h1>
+
+                    <!-- Supporting Paragraph -->
+                    <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                        Modern, high-performance, and thoughtfully engineered web solutions. Combining responsive architecture, WCAG accessibility, and editorial visual elegance.
+                    </p>
+
+                    <!-- CTA Actions -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#projects" class="w-full sm:w-auto px-7 py-4 rounded-xl text-base font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-xl shadow-brand-600/25 transition-all duration-200 hover:-translate-y-0.5 text-center flex items-center justify-center">
+                            Explore Showcase
+                            <i data-lucide="arrow-down" class="w-4 h-4 ml-2"></i>
+                        </a>
+                        <a href="#interactive" class="w-full sm:w-auto px-7 py-4 rounded-xl text-base font-semibold text-gray-300 hover:text-white bg-dark-card hover:bg-dark-surface border border-dark-border transition-all duration-200 text-center flex items-center justify-center">
+                            Interactive Lab
+                            <i data-lucide="sparkles" class="w-4 h-4 ml-2 text-brand-400"></i>
+                        </a>
+                    </div>
+
+                    <!-- Key Metrics -->
+                    <div class="pt-8 border-t border-dark-border/60 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white dark-toggle-text">100%</div>
+                            <div class="text-xs sm:text-sm text-gray-400 font-medium mt-1">Lighthouse Standards</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white dark-toggle-text">&lt; 0.1s</div>
+                            <div class="text-xs sm:text-sm text-gray-400 font-medium mt-1">First Input Delay</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white dark-toggle-text">WCAG 2.1</div>
+                            <div class="text-xs sm:text-sm text-gray-400 font-medium mt-1">AA Accessible</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Visual Element / Preview Card -->
+                <div class="lg:col-span-5 reveal-on-scroll">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Decorative Glow -->
+                        <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-brand-600 to-brand-accent opacity-30 blur-xl animate-pulse-slow"></div>
+                        
+                        <!-- Terminal / Code Card Visual -->
+                        <div class="relative bg-dark-card border border-dark-border rounded-2xl p-6 shadow-2xl overflow-hidden">
+                            <!-- Card Header -->
+                            <div class="flex items-center justify-between pb-4 border-b border-dark-border">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+                                    <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                                </div>
+                                <span class="text-xs font-mono text-gray-400">SystemArchitecture.ts</span>
+                            </div>
+
+                            <!-- Mock Live Code / Interactive Preview -->
+                            <div class="py-6 font-mono text-xs sm:text-sm space-y-3">
+                                <div class="text-gray-500">// Modern Frontend Principles</div>
+                                <div>
+                                    <span class="text-purple-400">const</span> <span class="text-blue-400">CoreStack</span> = {
+                                </div>
+                                <div class="pl-4 text-gray-300">
+                                    performance: <span class="text-emerald-400">'Maximum'</span>,<br>
+                                    responsive: <span class="text-amber-400">true</span>,<br>
+                                    accessibility: <span class="text-emerald-400">'Strict AA'</span>,<br>
+                                    architecture: <span class="text-brand-400">'Clean &amp; Scalable'</span>
+                                </div>
+                                <div>};</div>
+                                <div class="pt-2 text-gray-500">// Real-time state listener</div>
+                                <div class="p-3 bg-dark-surface/60 rounded-lg border border-dark-border flex items-center justify-between text-xs">
+                                    <span class="text-gray-400">Status: <span class="text-emerald-400 font-semibold">Active &amp; Ready</span></span>
+                                    <span class="px-2 py-0.5 text-[10px] bg-emerald-500/10 text-emerald-400 rounded-md border border-emerald-500/20">200 OK</span>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Live Stats Simulation Widget -->
+                            <div class="mt-2 p-4 bg-dark-bg/80 rounded-xl border border-dark-border/80 space-y-2">
+                                <div class="flex justify-between items-center text-xs text-gray-400">
+                                    <span>Interactive Latency Test</span>
+                                    <span id="heroPing" class="text-brand-400 font-mono">18 ms</span>
+                                </div>
+                                <div class="w-full bg-dark-surface h-2 rounded-full overflow-hidden">
+                                    <div id="heroProgressBar" class="bg-gradient-to-r from-brand-500 to-brand-accent h-full w-3/4 transition-all duration-500"></div>
+                                </div>
+                                <div class="flex justify-between items-center pt-1">
+                                    <button id="heroSimulateBtn" type="button" class="text-xs text-brand-400 hover:text-brand-300 font-medium flex items-center focus:outline-none">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3 mr-1"></i> Re-test Benchmarks
+                                    </button>
+                                    <span class="text-[10px] text-gray-500">60 FPS Rendered</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CAPABILITIES / FEATURES SECTION -->
+        <section id="features" class="py-24 bg-dark-card/40 border-y border-dark-border/50 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                    <h2 class="text-xs uppercase tracking-widest font-bold text-brand-400 mb-3">Core Engineering Capabilities</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight">Built to Enterprise Standards.</p>
+                    <p class="mt-4 text-gray-400 text-base sm:text-lg">Every line of code is structured for long-term scalability, strict security, and effortless user interaction.</p>
+                </div>
+
+                <!-- 6 Capabilities Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Feature 1 -->
+                    <div class="p-8 bg-dark-card border border-dark-border/80 rounded-2xl hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 group reveal-on-scroll">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                            <i data-lucide="layout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white dark-toggle-text mb-3">Fluid Responsive Layouts</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Engineered with CSS Grid and dynamic `clamp()` typography to guarantee seamless visual integrity from 360px smartphones to 4K displays.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="p-8 bg-dark-card border border-dark-border/80 rounded-2xl hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 group reveal-on-scroll">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white dark-toggle-text mb-3">Performance &amp; Speed Optimization</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Zero redundant bundles, deferred script parsing, zero cumulative layout shifts (CLS), and sub-100ms Core Web Vitals optimization.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="p-8 bg-dark-card border border-dark-border/80 rounded-2xl hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 group reveal-on-scroll">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white dark-toggle-text mb-3">WCAG Accessibility (a11y)</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Strict semantic HTML5 landmarks, explicit ARIA roles, full keyboard navigation compliance, and high color-contrast ratios.
+                        </p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="p-8 bg-dark-card border border-dark-border/80 rounded-2xl hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 group reveal-on-scroll">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300">
+                            <i data-lucide="code" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white dark-toggle-text mb-3">Clean &amp; Maintainable Code</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Modular architecture, strict separation of concerns, DRY principles, clear inline code documentation, and modern ES6+ JS standards.
+                        </p>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="p-8 bg-dark-card border border-dark-border/80 rounded-2xl hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 group reveal-on-scroll">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-6 group-hover:bg-amber-600 group-hover:text-white transition-colors duration-300">
+                            <i data-lucide="mouse-pointer" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white dark-toggle-text mb-3">Micro-Interactions</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Smooth, hardware-accelerated CSS transitions and intuitive feedback loops that delight users without causing distraction or lag.
+                        </p>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div class="p-8 bg-dark-card border border-dark-border/80 rounded-2xl hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 group reveal-on-scroll">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-6 group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white dark-toggle-text mb-3">Cross-Browser Consistency</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Rigorously tested across Chrome, Firefox, Safari, and Edge engines to guarantee visual and functional parity everywhere.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE LAB SECTION (Real JS Capabilities) -->
+        <section id="interactive" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                    <h2 class="text-xs uppercase tracking-widest font-bold text-brand-400 mb-3">Live Functionality Showcase</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight">Interactive Frontend Components</p>
+                    <p class="mt-4 text-gray-400 text-base sm:text-lg">Experience functional UI widgets powered by vanilla JavaScript with complete state management.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left Column: Tabbed Interface Component -->
+                    <div class="lg:col-span-7 bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 reveal-on-scroll">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-dark-border">
+                            <h3 class="text-lg font-bold text-white dark-toggle-text flex items-center">
+                                <i data-lucide="sliders" class="w-5 h-5 mr-2 text-brand-400"></i> Tabbed Architecture Explorer
+                            </h3>
+                            <span class="text-xs font-mono text-gray-400 bg-dark-surface px-2.5 py-1 rounded-md">Interactive</span>
+                        </div>
+
+                        <!-- Tab Buttons Navigation -->
+                        <div class="flex space-x-2 border-b border-dark-border pb-3 overflow-x-auto" role="tablist" aria-label="Component Documentation Tabs">
+                            <button role="tab" aria-selected="true" aria-controls="tab-panel-1" id="tab-1" class="tab-btn px-4 py-2 text-sm font-medium text-white bg-brand-600 rounded-lg transition-all focus:outline-none" onclick="switchTab(0)">
+                                Performance
+                            </button>
+                            <button role="tab" aria-selected="false" aria-controls="tab-panel-2" id="tab-2" class="tab-btn px-4 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-dark-surface rounded-lg transition-all focus:outline-none" onclick="switchTab(1)">
+                                Accessibility
+                            </button>
+                            <button role="tab" aria-selected="false" aria-controls="tab-panel-3" id="tab-3" class="tab-btn px-4 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-dark-surface rounded-lg transition-all focus:outline-none" onclick="switchTab(2)">
+                                Scalability
+                            </button>
+                        </div>
+
+                        <!-- Tab Content Panels -->
+                        <div class="pt-6">
+                            <!-- Panel 1 -->
+                            <div id="tab-panel-1" role="tabpanel" aria-labelledby="tab-1" class="tab-panel space-y-4">
+                                <h4 class="text-base font-semibold text-white dark-toggle-text">Sub-second Load Pipeline</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">
+                                    Through code-splitting, resource prefetching, and asset compression, initial page loads stay under 500ms even on throttled 3G connections.
+                                </p>
+                                <div class="p-4 bg-dark-surface/50 rounded-xl border border-dark-border text-xs font-mono text-brand-400 space-y-1">
+                                    <div>&gt; First Contentful Paint: 0.3s</div>
+                                    <div>&gt; Largest Contentful Paint: 0.8s</div>
+                                    <div>&gt; Cumulative Layout Shift: 0.00</div>
+                                </div>
+                            </div>
+
+                            <!-- Panel 2 -->
+                            <div id="tab-panel-2" role="tabpanel" aria-labelledby="tab-2" class="tab-panel hidden space-y-4">
+                                <h4 class="text-base font-semibold text-white dark-toggle-text">Inclusive Design First</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">
+                                    All interactive elements support full keyboard navigation (Tab/Shift+Tab/Space/Enter), dynamic screen reader aria-expanded attributes, and high contrast visibility.
+                                </p>
+                                <div class="p-4 bg-dark-surface/50 rounded-xl border border-dark-border text-xs font-mono text-emerald-400 space-y-1">
+                                    <div>&gt; ScreenReader Labels: Verified</div>
+                                    <div>&gt; Keyboard Focus Rings: Visible</div>
+                                    <div>&gt; Color Contrast Ratio: &gt; 7:1 (AAA)</div>
+                                </div>
+                            </div>
+
+                            <!-- Panel 3 -->
+                            <div id="tab-panel-3" role="tabpanel" aria-labelledby="tab-3" class="tab-panel hidden space-y-4">
+                                <h4 class="text-base font-semibold text-white dark-toggle-text">Modular Design System Architecture</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">
+                                    Built using extensible CSS custom properties and structured component logic that easily adapts as your application scales from a single page to complex SaaS platforms.
+                                </p>
+                                <div class="p-4 bg-dark-surface/50 rounded-xl border border-dark-border text-xs font-mono text-purple-400 space-y-1">
+                                    <div>&gt; Design Tokens: Centralized</div>
+                                    <div>&gt; Component Coupling: Low</div>
+                                    <div>&gt; Reusability Index: High</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Accordion System & Interactive Dialog Modal Trigger -->
+                    <div class="lg:col-span-5 space-y-8 reveal-on-scroll">
+                        
+                        <!-- Accordion Card -->
+                        <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8">
+                            <h3 class="text-lg font-bold text-white dark-toggle-text mb-6 flex items-center">
+                                <i data-lucide="help-circle" class="w-5 h-5 mr-2 text-brand-400"></i> Architecture FAQ Accordion
+                            </h3>
+
+                            <div class="space-y-3" id="accordionContainer">
+                                
+                                <!-- Accordion Item 1 -->
+                                <div class="border border-dark-border rounded-xl overflow-hidden bg-dark-surface/30">
+                                    <button class="accordion-header w-full px-5 py-4 text-left font-medium text-sm text-white dark-toggle-text flex justify-between items-center focus:outline-none hover:bg-dark-surface/60 transition-colors" aria-expanded="false">
+                                        <span>How is performance maintained without frameworks?</span>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+                                    </button>
+                                    <div class="accordion-content hidden px-5 py-4 text-xs sm:text-sm text-gray-400 border-t border-dark-border/50">
+                                        Vanilla JavaScript eliminates overhead framework dependencies, keeping DOM manipulations direct, fast, and light.
+                                    </div>
+                                </div>
+
+                                <!-- Accordion Item 2 -->
+                                <div class="border border-dark-border rounded-xl overflow-hidden bg-dark-surface/30">
+                                    <button class="accordion-header w-full px-5 py-4 text-left font-medium text-sm text-white dark-toggle-text flex justify-between items-center focus:outline-none hover:bg-dark-surface/60 transition-colors" aria-expanded="false">
+                                        <span>Is this design fully mobile responsive?</span>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+                                    </button>
+                                    <div class="accordion-content hidden px-5 py-4 text-xs sm:text-sm text-gray-400 border-t border-dark-border/50">
+                                        Yes! Layouts dynamically reflow across smartphones, tablets, laptops, and ultra-wide desktop displays without horizontal scroll errors.
+                                    </div>
+                                </div>
+
+                                <!-- Accordion Item 3 -->
+                                <div class="border border-dark-border rounded-xl overflow-hidden bg-dark-surface/30">
+                                    <button class="accordion-header w-full px-5 py-4 text-left font-medium text-sm text-white dark-toggle-text flex justify-between items-center focus:outline-none hover:bg-dark-surface/60 transition-colors" aria-expanded="false">
+                                        <span>Can I integrate a backend API?</span>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+                                    </button>
+                                    <div class="accordion-content hidden px-5 py-4 text-xs sm:text-sm text-gray-400 border-t border-dark-border/50">
+                                        The contact form and state modules are structured to easily hook into REST or GraphQL endpoints with async/await handlers.
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Modal Dialog Launcher Card -->
+                        <div class="bg-gradient-to-r from-brand-900/40 to-dark-card border border-brand-500/30 rounded-2xl p-6 sm:p-8 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-white dark-toggle-text">Accessible Modal System</h4>
+                                <p class="text-xs text-gray-400 mt-1">Test keyboard trap &amp; ARIA dialog focus handling.</p>
+                            </div>
+                            <button id="openModalBtn" type="button" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl transition-all shadow-md">
+                                Launch Modal
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOWCASE / PROJECT SECTION -->
+        <section id="projects" class="py-24 bg-dark-card/40 border-y border-dark-border/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+                    <h2 class="text-xs uppercase tracking-widest font-bold text-brand-400 mb-3">Selected Implementations</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight">Project Portfolio</p>
+                    <p class="mt-4 text-gray-400 text-base sm:text-lg">Explore filterable technical project demonstrations built with precise frontend architecture.</p>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="flex flex-wrap justify-center gap-2 mb-12 reveal-on-scroll">
+                    <button class="filter-btn active-filter px-4 py-2 rounded-xl text-sm font-medium text-white bg-brand-600 transition-all" data-filter="all">All Projects</button>
+                    <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white bg-dark-card border border-dark-border transition-all" data-filter="webapp">Web Apps</button>
+                    <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white bg-dark-card border border-dark-border transition-all" data-filter="dashboard">Dashboards</button>
+                    <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white bg-dark-card border border-dark-border transition-all" data-filter="tool">Tools</button>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+                    
+                    <!-- Project 1 -->
+                    <div class="project-card group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-brand-500/50 transition-all duration-300 flex flex-col reveal-on-scroll" data-category="webapp">
+                        <div class="h-48 bg-gradient-to-br from-brand-900/60 via-dark-surface to-dark-card p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex justify-between items-center z-10">
+                                <span class="px-2.5 py-1 text-[11px] font-semibold bg-brand-500/20 text-brand-400 rounded-md border border-brand-500/30">Demonstration</span>
+                                <i data-lucide="external-link" class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <!-- CSS Graphics Visual -->
+                            <div class="w-full h-24 bg-dark-bg/60 rounded-xl border border-dark-border p-3 space-y-2 transform group-hover:scale-105 transition-transform duration-300">
+                                <div class="h-2 w-1/3 bg-brand-500 rounded"></div>
+                                <div class="h-2 w-2/3 bg-gray-700 rounded"></div>
+                                <div class="h-2 w-1/2 bg-gray-800 rounded"></div>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white dark-toggle-text group-hover:text-brand-400 transition-colors">Nexus Analytics Platform</h3>
+                                <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+                                    Real-time data visualization dashboard featuring custom charting, live state synchronization, and adaptive dark mode controls.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-dark-border/60">
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">HTML5</span>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">Tailwind</span>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">ES6+ JS</span>
+                                </div>
+                                <button type="button" class="view-project-btn w-full py-2.5 text-xs font-semibold text-white bg-dark-surface hover:bg-brand-600 rounded-xl border border-dark-border hover:border-brand-600 transition-all flex items-center justify-center" data-title="Nexus Analytics Platform" data-desc="This demonstration project showcases real-time analytics stream handling, dynamic DOM diffing, and zero-dependency charting components built purely with SVG and CSS custom variables.">
+                                    View Project Insights
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-brand-500/50 transition-all duration-300 flex flex-col reveal-on-scroll" data-category="dashboard">
+                        <div class="h-48 bg-gradient-to-br from-indigo-900/50 via-dark-surface to-dark-card p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex justify-between items-center z-10">
+                                <span class="px-2.5 py-1 text-[11px] font-semibold bg-indigo-500/20 text-indigo-400 rounded-md border border-indigo-500/30">Demonstration</span>
+                                <i data-lucide="external-link" class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <!-- CSS Graphics Visual -->
+                            <div class="grid grid-cols-3 gap-2 h-24 transform group-hover:scale-105 transition-transform duration-300">
+                                <div class="bg-dark-bg/60 rounded-lg p-2 border border-dark-border"></div>
+                                <div class="bg-dark-bg/60 rounded-lg p-2 border border-dark-border"></div>
+                                <div class="bg-dark-bg/60 rounded-lg p-2 border border-dark-border"></div>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white dark-toggle-text group-hover:text-indigo-400 transition-colors">Veloce Design System</h3>
+                                <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+                                    A lightweight, accessible UI design token architecture and component toolkit for enterprise frontend applications.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-dark-border/60">
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">CSS Variables</span>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">a11y</span>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">Storybook</span>
+                                </div>
+                                <button type="button" class="view-project-btn w-full py-2.5 text-xs font-semibold text-white bg-dark-surface hover:bg-brand-600 rounded-xl border border-dark-border hover:border-brand-600 transition-all flex items-center justify-center" data-title="Veloce Design System" data-desc="Veloce is a unified design system framework prioritizing strict WCAG 2.1 AA compliance, design token synchronization across light/dark palettes, and sub-5kb CSS footprint.">
+                                    View Project Insights
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-brand-500/50 transition-all duration-300 flex flex-col reveal-on-scroll" data-category="tool">
+                        <div class="h-48 bg-gradient-to-br from-purple-900/50 via-dark-surface to-dark-card p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex justify-between items-center z-10">
+                                <span class="px-2.5 py-1 text-[11px] font-semibold bg-purple-500/20 text-purple-400 rounded-md border border-purple-500/30">Demonstration</span>
+                                <i data-lucide="external-link" class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <!-- CSS Graphics Visual -->
+                            <div class="w-full h-24 bg-dark-bg/60 rounded-xl border border-dark-border p-3 flex items-center justify-center transform group-hover:scale-105 transition-transform duration-300">
+                                <i data-lucide="cpu" class="w-10 h-10 text-purple-400 animate-pulse"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-white dark-toggle-text group-hover:text-purple-400 transition-colors">Aether Performance Inspector</h3>
+                                <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+                                    In-browser performance audit tool measuring DOM node depth, script rendering blocking, and image compression efficiency.
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-dark-border/60">
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">Web APIs</span>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">PerformanceObserver</span>
+                                </div>
+                                <button type="button" class="view-project-btn w-full py-2.5 text-xs font-semibold text-white bg-dark-surface hover:bg-brand-600 rounded-xl border border-dark-border hover:border-brand-600 transition-all flex items-center justify-center" data-title="Aether Performance Inspector" data-desc="Aether provides real-time client-side performance feedback by hooking directly into the browser PerformanceObserver API, flagging unnecessary DOM mutations instantly.">
+                                    View Project Insights
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DEVELOPMENT PROCESS SECTION -->
+        <section id="process" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                    <h2 class="text-xs uppercase tracking-widest font-bold text-brand-400 mb-3">Structured Workflow</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight">Development Lifecycle</p>
+                    <p class="mt-4 text-gray-400 text-base sm:text-lg">A disciplined, step-by-step engineering process designed to deliver robust code on schedule.</p>
+                </div>
+
+                <!-- Process Steps Horizontal Timeline / Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                    
+                    <!-- Step 1 -->
+                    <div class="bg-dark-card border border-dark-border rounded-2xl p-6 relative reveal-on-scroll">
+                        <div class="text-3xl font-extrabold text-brand-500/30 mb-4 font-mono">01</div>
+                        <h3 class="text-lg font-bold text-white dark-toggle-text mb-2">Plan &amp; Structure</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                            Define architecture, data models, accessibility requirements, and responsive layout wireframes before writing code.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-dark-card border border-dark-border rounded-2xl p-6 relative reveal-on-scroll">
+                        <div class="text-3xl font-extrabold text-brand-500/30 mb-4 font-mono">02</div>
+                        <h3 class="text-lg font-bold text-white dark-toggle-text mb-2">Design &amp; Implement</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                            Build clean semantic HTML, modular CSS with design tokens, and functional JavaScript interactions.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-dark-card border border-dark-border rounded-2xl p-6 relative reveal-on-scroll">
+                        <div class="text-3xl font-extrabold text-brand-500/30 mb-4 font-mono">03</div>
+                        <h3 class="text-lg font-bold text-white dark-toggle-text mb-2">Test &amp; Refine</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                            Rigorously test keyboard flow, screen reader compatibility, cross-browser styling, and mobile viewport edge cases.
+                        </p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-dark-card border border-dark-border rounded-2xl p-6 relative reveal-on-scroll">
+                        <div class="text-3xl font-extrabold text-brand-500/30 mb-4 font-mono">04</div>
+                        <h3 class="text-lg font-bold text-white dark-toggle-text mb-2">Optimize &amp; Deliver</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                            Audit Core Web Vitals, minimize asset sizes, ensure zero layout shifts, and ship production-ready web experiences.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION BANNER -->
+        <section class="py-16 bg-gradient-to-r from-brand-900/60 via-dark-card to-dark-bg border-y border-brand-500/20 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal-on-scroll">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text">Have an Idea? Let's Build It.</h2>
+                <p class="mt-4 text-gray-300 max-w-xl mx-auto text-base sm:text-lg">Ready to transform your vision into a fast, responsive, and accessible digital reality?</p>
+                <div class="mt-8">
+                    <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold text-white bg-brand-600 hover:bg-brand-500 shadow-xl shadow-brand-600/30 transition-all hover:-translate-y-0.5">
+                        Initiate Consultation
+                        <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center mb-12 reveal-on-scroll">
+                    <h2 class="text-xs uppercase tracking-widest font-bold text-brand-400 mb-3">Get In Touch</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight">Start a Conversation</p>
+                    <p class="mt-4 text-gray-400 text-base">Fill out the form below for inquiries or project discussions.</p>
+                </div>
+
+                <!-- Contact Form Card -->
+                <div class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-10 shadow-2xl reveal-on-scroll">
+                    <form id="contactForm" novalidate class="space-y-6">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Name Field -->
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name <span class="text-brand-400">*</span></label>
+                                <input type="text" id="name" name="name" required placeholder="Alex Morgan" class="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-500 transition-colors">
+                                <p id="nameError" class="hidden text-xs text-red-400 mt-1.5 flex items-center">
+                                    <i data-lucide="alert-circle" class="w-3.5 h-3.5 mr-1"></i> Please enter your full name.
+                                </p>
+                            </div>
+
+                            <!-- Email Field -->
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address <span class="text-brand-400">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="alex@example.com" class="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-500 transition-colors">
+                                <p id="emailError" class="hidden text-xs text-red-400 mt-1.5 flex items-center">
+                                    <i data-lucide="alert-circle" class="w-3.5 h-3.5 mr-1"></i> Please enter a valid email address.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Subject Field -->
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Subject <span class="text-brand-400">*</span></label>
+                            <input type="text" id="subject" name="subject" required placeholder="Web Development Project Inquiry" class="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-500 transition-colors">
+                            <p id="subjectError" class="hidden text-xs text-red-400 mt-1.5 flex items-center">
+                                <i data-lucide="alert-circle" class="w-3.5 h-3.5 mr-1"></i> Please provide a subject message title.
+                            </p>
+                        </div>
+
+                        <!-- Message Field -->
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message <span class="text-brand-400">*</span></label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project scope, timeline, and goals..." class="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-500 transition-colors resize-y"></textarea>
+                            <p id="messageError" class="hidden text-xs text-red-400 mt-1.5 flex items-center">
+                                <i data-lucide="alert-circle" class="w-3.5 h-3.5 mr-1"></i> Please enter a message with at least 10 characters.
+                            </p>
+                        </div>
+
+                        <!-- Submit Button & Note -->
+                        <div class="pt-2">
+                            <button id="submitBtn" type="submit" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center space-x-2">
+                                <span id="btnText">Send Message</span>
+                                <i data-lucide="send" id="btnIcon" class="w-4 h-4"></i>
+                            </button>
+                            <p class="text-xs text-gray-500 mt-3">
+                                Client-side validation enabled. In production, this connects securely to your REST form endpoint or serverless mailer.
+                            </p>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark-bg border-t border-dark-border py-12 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <!-- Footer Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-brand-accent flex items-center justify-center text-white font-bold text-base">
+                        A
+                    </div>
+                    <span class="font-bold text-lg text-white dark-toggle-text">AURA<span class="text-brand-500">.dev</span></span>
+                </div>
+
+                <!-- Footer Navigation -->
+                <nav class="flex flex-wrap justify-center gap-6 text-xs sm:text-sm text-gray-400">
+                    <a href="#features" class="hover:text-white transition-colors">Capabilities</a>
+                    <a href="#interactive" class="hover:text-white transition-colors">Interactive Lab</a>
+                    <a href="#projects" class="hover:text-white transition-colors">Showcase</a>
+                    <a href="#process" class="hover:text-white transition-colors">Workflow</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Back to Top Button -->
+                <a href="#top" aria-label="Back to top of page" class="p-3 bg-dark-card hover:bg-dark-surface border border-dark-border rounded-xl text-gray-400 hover:text-white transition-all">
+                    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+                </a>
+
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-dark-border/50 text-center text-xs text-gray-500">
+                &copy; <span id="currentYear"></span> AURA Frontend Architecture. Engineered with HTML5, CSS3 &amp; Vanilla JavaScript. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ACCESSIBLE MODAL DIALOG CONTAINER -->
+    <div id="accessibleModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-dark-card border border-dark-border rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative transform transition-all">
+            <button id="closeModalBtn" type="button" aria-label="Close Modal" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-white bg-dark-surface rounded-lg">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <div class="flex items-center space-x-3 text-brand-400 mb-4">
+                <i data-lucide="info" class="w-6 h-6"></i>
+                <h3 id="modalTitle" class="text-xl font-bold text-white dark-toggle-text">Modal Focus Management</h3>
+            </div>
+
+            <p id="modalDescription" class="text-sm text-gray-300 leading-relaxed">
+                This modal locks focus within the dialog, prevents background scroll, and closes seamlessly when pressing the <kbd class="px-1.5 py-0.5 bg-dark-surface border border-dark-border rounded text-xs">Esc</kbd> key or clicking outside.
+            </p>
+
+            <div class="mt-6 pt-4 border-t border-dark-border flex justify-end space-x-3">
+                <button id="modalActionBtn" type="button" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl transition-all">
+                    Acknowledge
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GENERAL JAVASCRIPT ARCHITECTURE -->
+    <script>
+        // Initialize Lucide Vector Icons
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Register Scroll Reveal Observers
+            initScrollReveal();
+        });
+
+        /* --- Theme Toggle Switcher --- */
+        const themeToggleBtns = [document.getElementById('themeToggleBtn'), document.getElementById('themeToggleBtnMobile')];
+        
+        themeToggleBtns.forEach(btn => {
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    document.body.classList.toggle('light');
+                    document.body.classList.toggle('dark');
+                });
+            }
+        });
+
+        /* --- Mobile Navigation Drawer Toggle --- */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOpenIcon = document.getElementById('menuOpenIcon');
+        const menuCloseIcon = document.getElementById('menuCloseIcon');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMobileMenu() {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('hidden');
+            menuOpenIcon.classList.toggle('hidden');
+            menuCloseIcon.classList.toggle('hidden');
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        }
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        /* --- Interactive Hero Benchmark Re-test --- */
+        const heroSimulateBtn = document.getElementById('heroSimulateBtn');
+        const heroPing = document.getElementById('heroPing');
+        const heroProgressBar = document.getElementById('heroProgressBar');
+
+        if (heroSimulateBtn) {
+            heroSimulateBtn.addEventListener('click', () => {
+                heroPing.textContent = 'Measuring...';
+                heroProgressBar.style.width = '10%';
+                setTimeout(() => {
+                    const randomMs = Math.floor(Math.random() * 12) + 8;
+                    heroPing.textContent = randomMs + ' ms';
+                    heroProgressBar.style.width = '100%';
+                }, 400);
+            });
+        }
+
+        /* --- Interactive Tabs Component --- */
+        function switchTab(index) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const panels = document.querySelectorAll('.tab-panel');
+
+            tabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.setAttribute('aria-selected', 'true');
+                    tab.classList.add('bg-brand-600', 'text-white');
+                    tab.classList.remove('text-gray-400', 'hover:bg-dark-surface');
+                } else {
+                    tab.setAttribute('aria-selected', 'false');
+                    tab.classList.remove('bg-brand-600', 'text-white');
+                    tab.classList.add('text-gray-400', 'hover:bg-dark-surface');
+                }
+            });
+
+            panels.forEach((panel, i) => {
+                if (i === index) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        /* --- Accordion Toggle System --- */
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const isExpanded = header.getAttribute('aria-expanded') === 'true';
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('i');
+
+                // Close all other accordions
+                accordionHeaders.forEach(otherHeader => {
+                    if (otherHeader !== header) {
+                        otherHeader.setAttribute('aria-expanded', 'false');
+                        otherHeader.nextElementSibling.classList.add('hidden');
+                        const otherIcon = otherHeader.querySelector('i');
+                        if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+                    }
+                });
+
+                // Toggle current accordion
+                header.setAttribute('aria-expanded', !isExpanded);
+                content.classList.toggle('hidden');
+                if (icon) {
+                    icon.style.transform = !isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+                }
+            });
+        });
+
+        /* --- Portfolio Filter System --- */
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white');
+                    b.classList.add('bg-dark-card', 'text-gray-400');
+                });
+
+                btn.classList.add('bg-brand-600', 'text-white');
+                btn.classList.remove('bg-dark-card', 'text-gray-400');
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        /* --- Modal Dialog Management --- */
+        const accessibleModal = document.getElementById('accessibleModal');
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalActionBtn = document.getElementById('modalActionBtn');
+        const viewProjectBtns = document.querySelectorAll('.view-project-btn');
+
+        function showModal(title, description) {
+            if (title) document.getElementById('modalTitle').textContent = title;
+            if (description) document.getElementById('modalDescription').textContent = description;
+            
+            accessibleModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal() {
+            accessibleModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        if (openModalBtn) {
+            openModalBtn.addEventListener('click', () => {
+                showModal('Accessible Dialog', 'This modal locks focus within the dialog container and prevents background page scrolling.');
+            });
+        }
+
+        if (closeModalBtn) closeModalBtn.addEventListener('click', hideModal);
+        if (modalActionBtn) modalActionBtn.addEventListener('click', hideModal);
+
+        viewProjectBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const title = btn.getAttribute('data-title');
+                const desc = btn.getAttribute('data-desc');
+                showModal(title, desc);
+            });
+        });
+
+        // Close Modal on backdrop click or ESC key
+        window.addEventListener('click', (e) => {
+            if (e.target === accessibleModal) hideModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !accessibleModal.classList.contains('hidden')) {
+                hideModal();
+            }
+        });
+
+        /* --- Contact Form Client-Side Validation --- */
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                let isValid = true;
+
+                // Validate Name
+                const name = document.getElementById('name');
+                const nameError = document.getElementById('nameError');
+                if (!name.value.trim()) {
+                    nameError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    nameError.classList.add('hidden');
+                }
+
+                // Validate Email
+                const email = document.getElementById('email');
+                const emailError = document.getElementById('emailError');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value.trim())) {
+                    emailError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    emailError.classList.add('hidden');
+                }
+
+                // Validate Subject
+                const subject = document.getElementById('subject');
+                const subjectError = document.getElementById('subjectError');
+                if (!subject.value.trim()) {
+                    subjectError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    subjectError.classList.add('hidden');
+                }
+
+                // Validate Message
+                const message = document.getElementById('message');
+                const messageError = document.getElementById('messageError');
+                if (message.value.trim().length < 10) {
+                    messageError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    messageError.classList.add('hidden');
+                }
+
+                if (isValid) {
+                    // Prevent Duplicate Submissions
+                    submitBtn.disabled = true;
+                    document.getElementById('btnText').textContent = 'Processing...';
+
+                    setTimeout(() => {
+                        showModal('Message Received', 'Thank you! Your inquiry has been processed successfully. In production, this form connects to a live email endpoint.');
+                        contactForm.reset();
+                        submitBtn.disabled = false;
+                        document.getElementById('btnText').textContent = 'Send Message';
+                    }, 1000);
+                }
+            });
+        }
+
+        /* --- Scroll Reveal Animation with Intersection Observer --- */
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+</html>

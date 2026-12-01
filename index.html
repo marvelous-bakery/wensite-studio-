@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wensite Studio — Web Development & Design</title>
+    <meta
+      name="description"
+      content="Digital Studio creating modern, responsive websites and web applications for businesses, luxury brands, and educational institutions."
+    />
+
+    <script src="js/index.js" defer></script>
+
+    <link rel="stylesheet" href="css/index.css" />
+
+    <!-- Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              brand: {
+                50: "#edf5ff",
+                100: "#d9e9ff",
+                400: "#73c7ff",
+                500: "#438cff",
+                600: "#3478f6",
+                700: "#2859c7",
+                900: "#182b68",
+                accent: "#8264f5", // Electric Violet
+                cyan: "#55dfff",
+                purple: "#b17aff",
+              },
+              dark: {
+                bg: "#050817",
+                card: "#0c1228",
+                border: "#252c50",
+                surface: "#111b38",
+              },
+            },
+            animation: {
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              float: "float 6s ease-in-out infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-8px)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    class="bg-dark-bg text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 dark"
+    id="top"
+  >
+    <!-- HEADER / NAVIGATION -->
+    <header
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav border-b border-dark-border/60"
+    >
+    
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 gap-3">
+          <!-- Brand Logo -->
+          <a
+            href="#top"
+            class="flex items-center shrink-0 gap-3 group focus:outline-none rounded-lg p-1 min-w-0"
+          >
+            <img
+              src="assets/logo.webp"
+              alt="Wensite Studio logo"
+              class="w-11 h-11 rounded-xl object-cover ring-1 ring-brand-cyan/50 shadow-lg shadow-brand-purple/30 group-hover:scale-105 transition-transform duration-200"
+              width="44"
+              height="44"
+            />
+            <span
+              class="flex items-center gap-1 font-bold text-xl tracking-tight text-white dark-toggle-text whitespace-nowrap"
+            >
+              <span>Wensite</span>
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple"
+              >
+                Studio
+              </span>
+              <span
+                title="Verified Web Developer"
+                class="inline-flex items-center justify-center shrink-0 ml-0.5 self-center drop-shadow-[0_0_8px_rgba(85,223,255,0.45)]"
+                aria-label="Verified Developer"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="devBadgeGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#55dfff" />
+                      <stop offset="50%" stop-color="#438cff" />
+                      <stop offset="100%" stop-color="#b17aff" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M12 1.75L14.62 3.32L17.66 3.06L18.92 5.84L21.56 7.36L21.14 10.38L22.5 13.12L20.54 15.46L20.38 18.5L17.44 19.38L15.6 21.82L12.66 20.98L9.72 21.82L7.88 19.38L4.94 18.5L4.78 15.46L2.82 13.12L4.18 10.38L3.76 7.36L6.4 5.84L7.66 3.06L10.7 3.32L12 1.75Z"
+                    fill="url(#devBadgeGrad)"
+                  />
+                  <path
+                    d="M8.2 10.2L5.6 12.8L8.2 15.4M15.8 10.2L18.4 12.8L15.8 15.4M13.5 9.0L10.5 16.6"
+                    stroke="#050817"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span><span></span>
+            </span>
+          </a>
+          
+
+          <!-- Desktop Navigation Links -->
+          <nav
+            class="hidden lg:flex flex-1 items-center justify-center gap-1 lg:gap-2"
+            aria-label="Main Navigation"
+          >
+            <a
+              href="#services"
+              class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200"
+              >Services</a
+            >
+            <a
+              href="#interactive"
+              class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200"
+              >Interactive Lab</a
+            >
+            <a
+              href="#work"
+              class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200"
+              >Showcase</a
+            >
+            <a
+              href="#about"
+              class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200"
+              >About</a
+            >
+            <a
+              href="#contact"
+              class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-dark-surface/50 rounded-lg transition-all duration-200"
+              >Contact</a
+            >
+          </nav>
+
+          <!-- Actions & Theme Toggle -->
+          <div class="hidden md:flex items-center shrink-0 space-x-4">
+            <button
+              id="themeToggleBtn"
+              type="button"
+              aria-label="Toggle Theme"
+              class="p-2.5 text-gray-400 hover:text-white bg-dark-card hover:bg-dark-surface border border-dark-border rounded-xl transition-all duration-200"
+            >
+              <i
+                data-lucide="sun"
+                class="w-5 h-5 hidden dark:block text-amber-400"
+              ></i>
+              <i
+                data-lucide="moon"
+                class="w-5 h-5 block dark:hidden text-indigo-600"
+              ></i>
+            </button>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-dark-bg bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple hover:opacity-95 rounded-xl shadow-lg shadow-brand-500/25 transition-all duration-200 hover:-translate-y-0.5"
+            >
+              Let's talk ↗
+            </a>
+          </div>
+
+          <!-- Mobile Menu Toggle Button -->
+          <div class="flex items-center space-x-3 md:hidden">
+            <button
+              id="themeToggleBtnMobile"
+              type="button"
+              aria-label="Toggle Theme Mobile"
+              class="p-2 text-gray-400 hover:text-white bg-dark-card border border-dark-border rounded-lg"
+            >
+              <i
+                data-lucide="sun"
+                class="w-5 h-5 hidden dark:block text-amber-400"
+              ></i>
+              <i
+                data-lucide="moon"
+                class="w-5 h-5 block dark:hidden text-indigo-600"
+              ></i>
+            </button>
+            <button
+              id="mobileMenuBtn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobileMenu"
+              aria-label="Open Navigation Menu"
+              class="p-2.5 text-gray-400 hover:text-white bg-dark-card border border-dark-border rounded-xl"
+            >
+              <i data-lucide="menu" id="menuOpenIcon" class="w-6 h-6"></i>
+              <i data-lucide="x" id="menuCloseIcon" class="w-6 h-6 hidden"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Navigation -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden border-b border-dark-border bg-dark-bg/95 backdrop-blur-xl px-4 pt-2 pb-6 space-y-2"
+      >
+        <a
+          href="#services"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors"
+          >Services</a
+        >
+        <a
+          href="#interactive"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors"
+          >Interactive Lab</a
+        >
+        <a
+          href="#work"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors"
+          >Showcase</a
+        >
+        <a
+          href="#about"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors"
+          >About</a
+        >
+        <a
+          href="#contact"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-200 hover:bg-dark-card rounded-xl transition-colors"
+          >Contact</a
+        >
+        <div class="pt-2">
+          <a
+            href="#contact"
+            class="mobile-nav-link flex items-center justify-center w-full py-3 text-center font-semibold text-dark-bg bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple rounded-xl"
+          >
+            Let's talk ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="pt-20">
+      <!-- HERO SECTION -->
+      <section
+        class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      >
+        <div
+          class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-cyan/15 blur-[120px] rounded-full pointer-events-none"
+        ></div>
+        <div
+          class="absolute bottom-10 right-10 w-[350px] h-[350px] bg-brand-purple/15 blur-[100px] rounded-full pointer-events-none"
+        ></div>
+
+        <div
+          class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10"
+        >
+          <!-- Hero Content -->
+          <div
+            class="lg:col-span-7 space-y-8 text-center lg:text-left reveal-on-scroll"
+          >
+            <!-- Availability Pill -->
+            <div
+              class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-cyan/10 border border-brand-cyan/20 text-brand-cyan text-xs sm:text-sm font-medium"
+            >
+              <span
+                class="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_12px_#34d399]"
+              ></span>
+              <span>Available for select studio projects</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1
+              class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] dark-toggle-text"
+            >
+              Crafting web experiences that
+              <span
+                class="bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple bg-clip-text text-transparent"
+                >stand out.</span
+              >
+            </h1>
+
+            <!-- Supporting Paragraph -->
+            <p
+              class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal"
+            >
+              Modern, high-performance websites and web platforms for brands,
+              luxury businesses, and educational institutions. Elegant visual
+              design combined with clean code.
+            </p>
+
+            <!-- CTA Actions -->
+            <div
+              class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2"
+            >
+              <a
+                href="#work"
+                class="w-full sm:w-auto px-7 py-4 rounded-xl text-base font-semibold text-dark-bg bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple hover:opacity-95 shadow-xl shadow-brand-500/25 transition-all duration-200 hover:-translate-y-0.5 text-center flex items-center justify-center"
+              >
+                Explore showcase <span>↗</span>
+              </a>
+              <a
+                href="#contact"
+                class="w-full sm:w-auto px-7 py-4 rounded-xl text-base font-semibold text-gray-300 hover:text-white bg-dark-card hover:bg-dark-surface border border-dark-border transition-all duration-200 text-center flex items-center justify-center"
+              >
+                Start a project
+              </a>
+            </div>
+
+            <p class="text-xs text-gray-500">
+              Based in the Philippines · Working worldwide remotely
+            </p>
+
+            <!-- Key Metrics -->
+            <div
+              class="pt-8 border-t border-dark-border/60 grid grid-cols-3 gap-4 text-center lg:text-left"
+            >
+              <div>
+                <div
+                  class="text-2xl sm:text-3xl font-extrabold text-white dark-toggle-text"
+                >
+                  Mobile-first
+                </div>
+                <div class="text-xs sm:text-sm text-gray-400 font-medium mt-1">
+                  Responsive systems
+                </div>
+              </div>
+              <div>
+                <div
+                  class="text-2xl sm:text-3xl font-extrabold text-white dark-toggle-text"
+                >
+                  Clean code
+                </div>
+                <div class="text-xs sm:text-sm text-gray-400 font-medium mt-1">
+                  High performance
+                </div>
+              </div>
+              <div>
+                <div
+                  class="text-2xl sm:text-3xl font-extrabold text-white dark-toggle-text"
+                >
+                  Full-service
+                </div>
+                <div class="text-xs sm:text-sm text-gray-400 font-medium mt-1">
+                  Design & Development
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Interactive Visual Element / Terminal Card -->
+          <div class="lg:col-span-5 reveal-on-scroll">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <div
+                class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple opacity-30 blur-xl animate-pulse-slow"
+              ></div>
+
+              <div
+                class="relative bg-dark-card border border-dark-border rounded-2xl p-6 shadow-2xl overflow-hidden"
+              >
+                <div
+                  class="flex items-center justify-between pb-4 border-b border-dark-border"
+                >
+                  <div class="flex items-center space-x-2">
+                    <span
+                      class="w-3 h-3 rounded-full bg-red-500/80 inline-block"
+                    ></span>
+                    <span
+                      class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"
+                    ></span>
+                    <span
+                      class="w-3 h-3 rounded-full bg-green-500/80 inline-block"
+                    ></span>
+                  </div>
+                  <span class="text-xs font-mono text-gray-400"
+                    >WensiteStudio.config</span
+                  >
+                </div>
+
+                <div class="py-6 font-mono text-xs sm:text-sm space-y-3">
+                  <div class="text-gray-500">
+                    // Studio Engineering Standard
+                  </div>
+                  <div>
+                    <span class="text-purple-400">const</span>
+                    <span class="text-blue-400">StudioBuild</span> = {
+                  </div>
+                  <div class="pl-4 text-gray-300">
+                    designSystem:
+                    <span class="text-emerald-400"
+                      >'Bespoke Fintech & Luxury'</span
+                    >,<br />
+                    architecture:
+                    <span class="text-amber-400">'Vanilla & Tailwind'</span
+                    >,<br />
+                    performance:
+                    <span class="text-emerald-400">'Max Optimization'</span
+                    >,<br />
+                    location:
+                    <span class="text-brand-400 text-brand-cyan"
+                      >'Philippines / Global'</span
+                    >
+                  </div>
+                  <div>};</div>
+                  <div class="pt-2 text-gray-500">// Live readiness status</div>
+                  <div
+                    class="p-3 bg-dark-surface/60 rounded-lg border border-dark-border flex items-center justify-between text-xs"
+                  >
+                    <span class="text-gray-400"
+                      >Engine status:
+                      <span class="text-emerald-400 font-semibold"
+                        >Online &amp; Responsive</span
+                      ></span
+                    >
+                    <span
+                      class="px-2 py-0.5 text-[10px] bg-emerald-500/10 text-emerald-400 rounded-md border border-emerald-500/20"
+                      >Active</span
+                    >
+                  </div>
+                </div>
+
+                <div
+                  class="mt-2 p-4 bg-dark-bg/80 rounded-xl border border-dark-border/80 space-y-2"
+                >
+                  <div
+                    class="flex justify-between items-center text-xs text-gray-400"
+                  >
+                    <span>Interactive Response Benchmark</span>
+                    <span id="heroPing" class="text-brand-cyan font-mono"
+                      >14 ms</span
+                    >
+                  </div>
+                  <div
+                    class="w-full bg-dark-surface h-2 rounded-full overflow-hidden"
+                  >
+                    <div
+                      id="heroProgressBar"
+                      class="bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple h-full w-full transition-all duration-500"
+                    ></div>
+                  </div>
+                  <div class="flex justify-between items-center pt-1">
+                    <button
+                      id="heroSimulateBtn"
+                      type="button"
+                      class="text-xs text-brand-cyan hover:text-white font-medium flex items-center focus:outline-none"
+                    >
+                      <i data-lucide="refresh-cw" class="w-3 h-3 mr-1"></i>
+                      Re-test Benchmarks
+                    </button>
+                    <span class="text-[10px] text-gray-500"
+                      >60 FPS Rendered</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES / CAPABILITIES SECTION -->
+      <section
+        id="services"
+        class="py-24 bg-dark-card/40 border-y border-dark-border/50 relative"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+            <h2
+              class="text-xs uppercase tracking-widest font-bold text-brand-cyan mb-3"
+            >
+              Studio capabilities
+            </h2>
+            <p
+              class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight"
+            >
+              Custom web solutions.<br /><span
+                class="bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple bg-clip-text text-transparent"
+                >Engineered for results.</span
+              >
+            </p>
+            <p class="mt-4 text-gray-400 text-base sm:text-lg">
+              We craft tailored websites designed for engagement, speed, and
+              long-term brand value.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              class="p-8 bg-dark-card border border-dark-border/80 rounded-2xl hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 group reveal-on-scroll"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-cyan-500/10 text-brand-cyan flex items-center justify-center mb-6 group-hover:bg-cyan-600 group-hover:text-dark-bg transition-colors duration-300 text-xl font-bold"
+              >
+                ✳
+              </div>
+              <h3 class="text-xl font-bold text-white dark-toggle-text mb-3">
+                E-Commerce &amp; Luxury
+              </h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Elegant online storefronts with interactive catalog filters,
+                cart systems, and high-end aesthetics.
+              </p>
+            </div>
+
+            <div
+              class="p-8 bg-dark-card border border-dark-border/80 rounded-2xl hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 group reveal-on-scroll"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-purple-500/10 text-brand-purple flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 text-xl font-bold"
+              >
+                ▧
+              </div>
+              <h3 class="text-xl font-bold text-white dark-toggle-text mb-3">
+                Enterprise &amp; Apps
+              </h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                High-performance web platforms with accessibility compliance
+                (WCAG 2.1 AA) and modern component architecture.
+              </p>
+            </div>
+
+            <div
+              class="p-8 bg-dark-card border border-dark-border/80 rounded-2xl hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 group reveal-on-scroll"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-blue-500/10 text-brand-400 flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300 text-xl font-bold"
+              >
+                ⌘
+              </div>
+              <h3 class="text-xl font-bold text-white dark-toggle-text mb-3">
+                Institutional Portals
+              </h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Comprehensive web platforms for schools, organizations, and
+                public sector communication.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE LAB SECTION -->
+      <section id="interactive" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+            <h2
+              class="text-xs uppercase tracking-widest font-bold text-brand-cyan mb-3"
+            >
+              Live Engineering Sandbox
+            </h2>
+            <p
+              class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight"
+            >
+              Interactive Frontend Components
+            </p>
+            <p class="mt-4 text-gray-400 text-base sm:text-lg">
+              Test responsive UI modules and state management built directly
+              into Wensite Studio applications.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div
+              class="lg:col-span-7 bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 reveal-on-scroll"
+            >
+              <div
+                class="flex items-center justify-between mb-6 pb-4 border-b border-dark-border"
+              >
+                <h3
+                  class="text-lg font-bold text-white dark-toggle-text flex items-center"
+                >
+                  <i
+                    data-lucide="sliders"
+                    class="w-5 h-5 mr-2 text-brand-cyan"
+                  ></i>
+                  Architecture Explorer
+                </h3>
+                <span
+                  class="text-xs font-mono text-gray-400 bg-dark-surface px-2.5 py-1 rounded-md"
+                  >Interactive</span
+                >
+              </div>
+
+              <div
+                class="flex space-x-2 border-b border-dark-border pb-3 overflow-x-auto"
+                role="tablist"
+              >
+                <button
+                  role="tab"
+                  aria-selected="true"
+                  id="tab-1"
+                  class="tab-btn px-4 py-2 text-sm font-medium text-dark-bg bg-brand-cyan rounded-lg transition-all focus:outline-none"
+                  onclick="switchTab(0)"
+                >
+                  Performance
+                </button>
+                <button
+                  role="tab"
+                  aria-selected="false"
+                  id="tab-2"
+                  class="tab-btn px-4 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-dark-surface rounded-lg transition-all focus:outline-none"
+                  onclick="switchTab(1)"
+                >
+                  Accessibility
+                </button>
+                <button
+                  role="tab"
+                  aria-selected="false"
+                  id="tab-3"
+                  class="tab-btn px-4 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-dark-surface rounded-lg transition-all focus:outline-none"
+                  onclick="switchTab(2)"
+                >
+                  UI/UX Design
+                </button>
+              </div>
+
+              <div class="pt-6">
+                <div
+                  id="tab-panel-1"
+                  role="tabpanel"
+                  class="tab-panel space-y-4"
+                >
+                  <h4
+                    class="text-base font-semibold text-white dark-toggle-text"
+                  >
+                    Sub-Second Load Times
+                  </h4>
+                  <p class="text-gray-400 text-sm leading-relaxed">
+                    Optimized single-file architecture and minimal overhead
+                    ensure instant rendering across mobile and desktop devices.
+                  </p>
+                  <div
+                    class="p-4 bg-dark-surface/50 rounded-xl border border-dark-border text-xs font-mono text-brand-cyan space-y-1"
+                  >
+                    <div>&gt; First Contentful Paint: 0.2s</div>
+                    <div>&gt; Speed Index: 99/100</div>
+                    <div>&gt; Asset Bundle: Minified &amp; Clean</div>
+                  </div>
+                </div>
+
+                <div
+                  id="tab-panel-2"
+                  role="tabpanel"
+                  class="tab-panel hidden space-y-4"
+                >
+                  <h4
+                    class="text-base font-semibold text-white dark-toggle-text"
+                  >
+                    WCAG Compliant Elements
+                  </h4>
+                  <p class="text-gray-400 text-sm leading-relaxed">
+                    Full keyboard navigation support, high contrast visual
+                    hierarchy, and semantic ARIA landmarks.
+                  </p>
+                  <div
+                    class="p-4 bg-dark-surface/50 rounded-xl border border-dark-border text-xs font-mono text-emerald-400 space-y-1"
+                  >
+                    <div>&gt; Keyboard Trapping: Handled</div>
+                    <div>&gt; Screen Reader Labels: Active</div>
+                    <div>&gt; Contrast Ratio: AAA Standard</div>
+                  </div>
+                </div>
+
+                <div
+                  id="tab-panel-3"
+                  role="tabpanel"
+                  class="tab-panel hidden space-y-4"
+                >
+                  <h4
+                    class="text-base font-semibold text-white dark-toggle-text"
+                  >
+                    Fintech &amp; Luxury Aesthetic
+                  </h4>
+                  <p class="text-gray-400 text-sm leading-relaxed">
+                    Sleek dark themes, frosted glassmorphism, smooth animations,
+                    and humanized conversational copywriting.
+                  </p>
+                  <div
+                    class="p-4 bg-dark-surface/50 rounded-xl border border-dark-border text-xs font-mono text-purple-400 space-y-1"
+                  >
+                    <div>&gt; Visual Theme: Glass &amp; Glow</div>
+                    <div>&gt; Typography: Inter / Mono</div>
+                    <div>&gt; Animation: 60 FPS Smooth</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-8 reveal-on-scroll">
+              <div
+                class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8"
+              >
+                <h3
+                  class="text-lg font-bold text-white dark-toggle-text mb-6 flex items-center"
+                >
+                  <i
+                    data-lucide="help-circle"
+                    class="w-5 h-5 mr-2 text-brand-cyan"
+                  ></i>
+                  Studio FAQ Accordion
+                </h3>
+
+                <div class="space-y-3" id="accordionContainer">
+                  <div
+                    class="border border-dark-border rounded-xl overflow-hidden bg-dark-surface/30"
+                  >
+                    <button
+                      class="accordion-header w-full px-5 py-4 text-left font-medium text-sm text-white dark-toggle-text flex justify-between items-center focus:outline-none hover:bg-dark-surface/60 transition-colors"
+                      aria-expanded="false"
+                    >
+                      <span>How do we start a website project?</span>
+                      <i
+                        data-lucide="chevron-down"
+                        class="w-4 h-4 transition-transform duration-200"
+                      ></i>
+                    </button>
+                    <div
+                      class="accordion-content hidden px-5 py-4 text-xs sm:text-sm text-gray-400 border-t border-dark-border/50"
+                    >
+                      Reach out via our contact form or email. We review your
+                      goals, scope, and technical specs before kick-off.
+                    </div>
+                  </div>
+
+                  <div
+                    class="border border-dark-border rounded-xl overflow-hidden bg-dark-surface/30"
+                  >
+                    <button
+                      class="accordion-header w-full px-5 py-4 text-left font-medium text-sm text-white dark-toggle-text flex justify-between items-center focus:outline-none hover:bg-dark-surface/60 transition-colors"
+                      aria-expanded="false"
+                    >
+                      <span>Are websites mobile responsive?</span>
+                      <i
+                        data-lucide="chevron-down"
+                        class="w-4 h-4 transition-transform duration-200"
+                      ></i>
+                    </button>
+                    <div
+                      class="accordion-content hidden px-5 py-4 text-xs sm:text-sm text-gray-400 border-t border-dark-border/50"
+                    >
+                      Every project is engineered mobile-first with fluid CSS
+                      grids and responsive testing across all device sizes.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-r from-brand-900/40 to-dark-card border border-brand-cyan/30 rounded-2xl p-6 sm:p-8 flex items-center justify-between"
+              >
+                <div>
+                  <h4 class="font-bold text-white dark-toggle-text">
+                    Interactive Showcase
+                  </h4>
+                  <p class="text-xs text-gray-400 mt-1">
+                    Explore live projects in modal preview.
+                  </p>
+                </div>
+                <button
+                  id="openModalBtn"
+                  type="button"
+                  class="px-4 py-2.5 bg-gradient-to-r from-brand-cyan to-brand-500 text-dark-bg text-xs font-bold rounded-xl transition-all shadow-md"
+                >
+                  Test Modal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOWCASE / PROJECT SECTION -->
+      <section
+        id="work"
+        class="py-24 bg-dark-card/40 border-y border-dark-border/50"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+            <h2
+              class="text-xs uppercase tracking-widest font-bold text-brand-cyan mb-3"
+            >
+              Featured Showcase
+            </h2>
+            <p
+              class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight"
+            >
+              Explore our live
+              <span
+                class="bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple bg-clip-text text-transparent"
+                >website builds.</span
+              >
+            </p>
+            <p class="mt-4 text-gray-400 text-base sm:text-lg">
+              Direct examples of web applications, luxury platforms, and
+              institutional portals engineered by Wensite Studio.
+            </p>
+          </div>
+
+          <!-- Filter Controls -->
+          <div
+            class="flex flex-wrap justify-center gap-2 mb-12 reveal-on-scroll"
+          >
+            <button
+              class="filter-btn active-filter px-4 py-2 rounded-xl text-sm font-medium text-dark-bg bg-brand-cyan transition-all"
+              data-filter="all"
+            >
+              All Projects
+            </button>
+            <button
+              class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white bg-dark-card border border-dark-border transition-all"
+              data-filter="webapp"
+            >
+              Web Apps
+            </button>
+            <button
+              class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white bg-dark-card border border-dark-border transition-all"
+              data-filter="luxury"
+            >
+              Luxury &amp; E-Commerce
+            </button>
+            <button
+              class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white bg-dark-card border border-dark-border transition-all"
+              data-filter="education"
+            >
+              Education
+            </button>
+          </div>
+
+          <!-- Projects Grid -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            id="projectsGrid"
+          >
+            <!-- Project 1: AURA -->
+            <div
+              class="project-card group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-brand-cyan/50 transition-all duration-300 flex flex-col reveal-on-scroll"
+              data-category="webapp"
+            >
+              <div
+                class="showcase-stage"
+                aria-label="AURA Modern Engineering website preview"
+              >
+                <div class="showcase-halo"></div>
+                <svg
+                  class="showcase-connector"
+                  viewBox="0 0 400 340"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="showcaseLineGradient1"
+                      x1="0"
+                      y1="0"
+                      x2="1"
+                      y2="1"
+                    >
+                      <stop offset="0%" stop-color="#55dfff" />
+                      <stop offset="52%" stop-color="#718cff" />
+                      <stop offset="100%" stop-color="#b17aff" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M 315 45 C 286 47, 286 66, 270 82"
+                    stroke="url(#showcaseLineGradient1)"
+                  />
+                  <path
+                    d="M 92 286 C 118 277, 120 258, 145 246"
+                    stroke="url(#showcaseLineGradient1)"
+                  />
+                  <circle cx="270" cy="82" r="3" />
+                  <circle cx="145" cy="246" r="3" />
+                </svg>
+                <div class="showcase-window">
+                  <div class="showcase-titlebar">
+                    <span class="showcase-dot red"></span>
+                    <span class="showcase-dot yellow"></span>
+                    <span class="showcase-dot green"></span>
+                    <span class="showcase-address"
+                      >aura.engineering / preview</span
+                    >
+                  </div>
+                  <div class="showcase-screen">
+                    <img
+                      src="assets/aura modern engineering_preview.webp"
+                      alt="AURA Modern Engineering screenshot"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+                <div class="showcase-note note-top">Design + Development</div>
+                <div class="showcase-note note-bottom">
+                  Responsive by default
+                </div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3
+                    class="text-xl font-bold text-white dark-toggle-text group-hover:text-brand-cyan transition-colors"
+                  >
+                    AURA Modern Engineering
+                  </h3>
+                  <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+                    High-performance single-page web platform featuring live
+                    interactive labs, dark mode, and accessibility controls.
+                  </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-dark-border/60">
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span
+                      class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border"
+                      >Tailwind CSS</span
+                    >
+                    <span
+                      class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border"
+                      >Vanilla JS</span
+                    >
+                    <span
+                      class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border"
+                      >WCAG 2.1 AA</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="view-project-btn w-full py-2.5 text-xs font-semibold text-dark-bg bg-brand-cyan hover:bg-white rounded-xl transition-all flex items-center justify-center font-bold"
+                    data-url="showcases/professional single-page website.html"
+                    data-title="AURA — Modern Digital Experiences"
+                  >
+                    Launch Web Preview ↗
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2: AURELLE -->
+            <div
+              class="project-card group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-brand-purple/50 transition-all duration-300 flex flex-col reveal-on-scroll"
+              data-category="luxury"
+            >
+              <div
+                class="showcase-stage"
+                aria-label="AURELLE Fine Jewellery website preview"
+              >
+                <div class="showcase-halo"></div>
+                <svg
+                  class="showcase-connector"
+                  viewBox="0 0 400 340"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="showcaseLineGradient2"
+                      x1="0"
+                      y1="0"
+                      x2="1"
+                      y2="1"
+                    >
+                      <stop offset="0%" stop-color="#55dfff" />
+                      <stop offset="52%" stop-color="#718cff" />
+                      <stop offset="100%" stop-color="#b17aff" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M 315 45 C 286 47, 286 66, 270 82"
+                    stroke="url(#showcaseLineGradient2)"
+                  />
+                  <path
+                    d="M 92 286 C 118 277, 120 258, 145 246"
+                    stroke="url(#showcaseLineGradient2)"
+                  />
+                  <circle cx="270" cy="82" r="3" />
+                  <circle cx="145" cy="246" r="3" />
+                </svg>
+                <div class="showcase-window">
+                  <div class="showcase-titlebar">
+                    <span class="showcase-dot red"></span>
+                    <span class="showcase-dot yellow"></span>
+                    <span class="showcase-dot green"></span>
+                    <span class="showcase-address"
+                      >aurelle.jewellery / preview</span
+                    >
+                  </div>
+                  <div class="showcase-screen">
+                    <img
+                      src="assets/aurelle fine jewellery_preview.webp"
+                      alt="AURELLE Fine Jewellery screenshot"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+                <div class="showcase-note note-top">Luxury UI Experience</div>
+                <div class="showcase-note note-bottom">
+                  Built for every screen
+                </div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3
+                    class="text-xl font-bold text-white dark-toggle-text group-hover:text-brand-purple transition-colors"
+                  >
+                    AURELLE Fine Jewellery
+                  </h3>
+                  <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+                    Bespoke e-commerce layout for luxury jewellery featuring
+                    dynamic product filtering, slide-over bag, and quick-view
+                    modals.
+                  </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-dark-border/60">
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span
+                      class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border"
+                      >E-Commerce</span
+                    >
+                    <span
+                      class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border"
+                      >Interactive UI</span
+                    >
+                    <span
+                      class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border"
+                      >Luxury Brand</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="view-project-btn w-full py-2.5 text-xs font-semibold text-white bg-dark-surface hover:bg-brand-purple rounded-xl border border-dark-border hover:border-brand-purple transition-all flex items-center justify-center font-bold"
+                    data-url="showcases/aurelle luxury jewellery_showcase.html"
+                    data-title="AURELLE — Fine Jewellery"
+                  >
+                    Launch Web Preview ↗
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3: Fisenge Secondary School -->
+            <div
+              class="project-card group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-emerald-500/50 transition-all duration-300 flex flex-col reveal-on-scroll"
+              data-category="education"
+            >
+              <div
+                class="showcase-stage"
+                aria-label="Fisenge Secondary School website preview"
+              >
+                <div class="showcase-halo"></div>
+                <svg
+                  class="showcase-connector"
+                  viewBox="0 0 400 340"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="showcaseLineGradient3"
+                      x1="0"
+                      y1="0"
+                      x2="1"
+                      y2="1"
+                    >
+                      <stop offset="0%" stop-color="#55dfff" />
+                      <stop offset="52%" stop-color="#718cff" />
+                      <stop offset="100%" stop-color="#b17aff" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M 315 45 C 286 47, 286 66, 270 82"
+                    stroke="url(#showcaseLineGradient3)"
+                  />
+                  <path
+                    d="M 92 286 C 118 277, 120 258, 145 246"
+                    stroke="url(#showcaseLineGradient3)"
+                  />
+                  <circle cx="270" cy="82" r="3" />
+                  <circle cx="145" cy="246" r="3" />
+                </svg>
+                <div class="showcase-window">
+                  <div class="showcase-titlebar">
+                    <span class="showcase-dot red"></span>
+                    <span class="showcase-dot yellow"></span>
+                    <span class="showcase-dot green"></span>
+                    <span class="showcase-address"
+                      >fisenge.school / preview</span
+                    >
+                  </div>
+                  <div class="showcase-screen">
+                    <img
+                      src="assets/fisenge secondary school_preview.webp"
+                      alt="Fisenge Secondary School screenshot"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+                <div class="showcase-note note-top">Education Platform</div>
+                <div class="showcase-note note-bottom">
+                  Clear, accessible design
+                </div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3
+                    class="text-xl font-bold text-white dark-toggle-text group-hover:text-emerald-400 transition-colors"
+                  >
+                    Fisenge Secondary School
+                  </h3>
+                  <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+                    Full institutional platform featuring ECZ curriculum guides,
+                    local client content management, and admissions inquiry
+                    workflows.
+                  </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-dark-border/60">
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span
+                      class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border"
+                      >Public Sector</span
+                    >
+                    <span
+                      class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border"
+                      >CMS Portal</span
+                    >
+                    <span
+                      class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border"
+                      >Education</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="view-project-btn w-full py-2.5 text-xs font-semibold text-white bg-dark-surface hover:bg-emerald-600 rounded-xl border border-dark-border hover:border-emerald-600 transition-all flex items-center justify-center font-bold"
+                    data-url="showcases/fisenge secondary school web platform.html"
+                    data-title="Fisenge Secondary School Platform"
+                  >
+                    Launch Web Preview ↗
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="py-24 relative">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+        >
+          <div
+            class="lg:col-span-5 bg-gradient-to-br from-brand-cyan/20 via-brand-500/20 to-brand-purple/20 border border-dark-border rounded-3xl p-8 sm:p-12 flex flex-col justify-between min-h-[320px] reveal-on-scroll"
+          >
+            <div
+              class="text-7xl sm:text-8xl font-black text-white/90 tracking-tighter"
+            >
+              W<span class="text-brand-cyan">.</span>
+            </div>
+            <div>
+              <div class="text-lg font-bold text-white dark-toggle-text">
+                Wensite Studio
+              </div>
+              <div class="text-sm text-gray-300 mt-1">
+                Web Design &amp; Development
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+            <div
+              class="text-xs uppercase tracking-widest font-bold text-brand-cyan"
+            >
+              About the studio
+            </div>
+            <h2
+              class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight"
+            >
+              We build digital products
+              <span
+                class="bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple bg-clip-text text-transparent"
+                >with vision.</span
+              >
+            </h2>
+            <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+              Wensite Studio is an independent web studio led by Wennpaul,
+              specializing in modern web design, responsive layouts, and
+              interactive frontend development.
+            </p>
+            <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+              We work closely with clients to turn ideas into polished web
+              applications that work flawlessly across mobile, tablet, and
+              desktop devices.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span
+                class="px-3 py-1.5 bg-dark-card border border-dark-border rounded-full text-xs font-medium text-gray-300"
+                >HTML5 / CSS3</span
+              >
+              <span
+                class="px-3 py-1.5 bg-dark-card border border-dark-border rounded-full text-xs font-medium text-gray-300"
+                >JavaScript</span
+              >
+              <span
+                class="px-3 py-1.5 bg-dark-card border border-dark-border rounded-full text-xs font-medium text-gray-300"
+                >Tailwind CSS</span
+              >
+              <span
+                class="px-3 py-1.5 bg-dark-card border border-dark-border rounded-full text-xs font-medium text-gray-300"
+                >Responsive Design</span
+              >
+              <span
+                class="px-3 py-1.5 bg-dark-card border border-dark-border rounded-full text-xs font-medium text-gray-300"
+                >UI/UX Systems</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKFLOW SECTION -->
+      <section
+        id="process"
+        class="py-24 bg-dark-card/40 border-y border-dark-border/50"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+            <h2
+              class="text-xs uppercase tracking-widest font-bold text-brand-cyan mb-3"
+            >
+              Workflow
+            </h2>
+            <p
+              class="text-3xl sm:text-4xl font-extrabold text-white dark-toggle-text tracking-tight"
+            >
+              A streamlined path from
+              <span
+                class="bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple bg-clip-text text-transparent"
+                >concept to launch.</span
+              >
+            </p>
+            <p class="mt-4 text-gray-400 text-base sm:text-lg">
+              Transparent communication at every phase of production.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div
+              class="bg-dark-card border border-dark-border border-t-2 border-t-brand-cyan rounded-2xl p-6 reveal-on-scroll"
+            >
+              <div class="text-xs font-bold font-mono text-brand-cyan mb-3">
+                01
+              </div>
+              <h3 class="text-lg font-bold text-white dark-toggle-text mb-2">
+                Discovery
+              </h3>
+              <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                We define project goals, target audience, technical
+                requirements, and page structure.
+              </p>
+            </div>
+            <div
+              class="bg-dark-card border border-dark-border border-t-2 border-t-brand-500 rounded-2xl p-6 reveal-on-scroll"
+            >
+              <div class="text-xs font-bold font-mono text-brand-500 mb-3">
+                02
+              </div>
+              <h3 class="text-lg font-bold text-white dark-toggle-text mb-2">
+                Design
+              </h3>
+              <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                We shape the visual layout, typographic hierarchy, and
+                responsive styling.
+              </p>
+            </div>
+            <div
+              class="bg-dark-card border border-dark-border border-t-2 border-t-brand-purple rounded-2xl p-6 reveal-on-scroll"
+            >
+              <div class="text-xs font-bold font-mono text-brand-purple mb-3">
+                03
+              </div>
+              <h3 class="text-lg font-bold text-white dark-toggle-text mb-2">
+                Development
+              </h3>
+              <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                We code clean, accessible, high-performance HTML/CSS/JS web
+                interfaces.
+              </p>
+            </div>
+            <div
+              class="bg-dark-card border border-dark-border border-t-2 border-t-emerald-400 rounded-2xl p-6 reveal-on-scroll"
+            >
+              <div class="text-xs font-bold font-mono text-emerald-400 mb-3">
+                04
+              </div>
+              <h3 class="text-lg font-bold text-white dark-toggle-text mb-2">
+                Launch
+              </h3>
+              <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                Rigorous cross-browser testing, final review, and deployment to
+                production.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="bg-gradient-to-br from-brand-cyan/10 via-dark-card to-brand-purple/10 border border-dark-border rounded-3xl p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal-on-scroll"
+          >
+            <div>
+              <div
+                class="text-xs uppercase tracking-widest font-bold text-brand-cyan mb-3"
+              >
+                Start a project
+              </div>
+              <h2
+                class="text-3xl sm:text-5xl font-extrabold text-white dark-toggle-text tracking-tight leading-tight"
+              >
+                Let's build your next web platform
+                <span
+                  class="bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple bg-clip-text text-transparent"
+                  >together.</span
+                >
+              </h2>
+              <p class="mt-4 text-gray-400 text-base">
+                Have an upcoming project or website idea? Reach out to discuss
+                how we can bring it to life.
+              </p>
+
+              <div class="mt-8 space-y-4 w-full sm:w-80">
+                <!-- Email Card -->
+                <div
+                  class="flex items-center justify-between p-4 border border-dark-border rounded-2xl bg-dark-bg/60 hover:border-brand-cyan/60 transition-all group w-full">
+                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dev.wensite.studio@gmail.com&su=Website%20project%20inquiry"
+                    target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 pr-3">
+                    <strong class="text-white block text-sm group-hover:text-brand-cyan transition-colors">
+                      Email Us ↗
+                    </strong>
+                    <span class="text-gray-400 text-xs block truncate">
+                      dev.wensite.studio@gmail.com
+                    </span>
+                  </a>
+                
+                  <button type="button" onclick="copyStudioEmail(this)" aria-label="Copy email address"
+                    class="shrink-0 inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold text-brand-cyan bg-dark-surface hover:bg-brand-cyan hover:text-dark-bg border border-dark-border rounded-xl transition-all">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              
+                <!-- Facebook Page Card -->
+                <a class="inline-flex items-center justify-between p-4 border border-dark-border rounded-2xl bg-dark-bg/60 hover:border-brand-cyan/60 transition-all group w-full"
+                  href="https://www.facebook.com/profile.php?id=61596016542739" target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <strong class="text-white block text-sm">Facebook Page</strong>
+                    <span class="text-gray-400 text-xs">Connect on Facebook</span>
+                  </div>
+                  <span class="text-brand-cyan group-hover:translate-x-1 transition-transform">↗</span>
+                </a>
+              
+                <!-- TikTok Card -->
+                <a class="inline-flex items-center justify-between p-4 border border-dark-border rounded-2xl bg-dark-bg/60 hover:border-brand-cyan/60 transition-all group w-full"
+                  href="https://www.tiktok.com/@wensite.studio?_r=1&_t=ZS-9BCLxyR5H6q" target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <strong class="text-white block text-sm">TikTok</strong>
+                    <span class="text-gray-400 text-xs">@wensite.studio</span>
+                  </div>
+                  <span class="text-brand-cyan group-hover:translate-x-1 transition-transform">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Contact Form Card -->
+            <div
+              class="bg-dark-bg border border-dark-border rounded-2xl p-6 sm:p-8 shadow-2xl"
+            >
+              <form
+                id="contactForm"
+                novalidate
+                class="space-y-4"
+                name="contact"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+              >
+                <input type="hidden" name="form-name" value="contact" />
+                <input
+                  type="hidden"
+                  name="subject"
+                  value="New project inquiry from %{siteName}"
+                />
+                <p style="display: none">
+                  <label
+                    >Don't fill this out if you're human:
+                    <input name="bot-field"
+                  /></label>
+                </p>
+
+                <div>
+                  <label
+                    for="name"
+                    class="block text-xs font-medium text-gray-300 mb-1"
+                    >Full Name <span class="text-brand-cyan">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="John Smith"
+                    class="w-full px-4 py-2.5 bg-dark-card border border-dark-border rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-brand-cyan transition-colors"
+                  />
+                  <p id="nameError" class="hidden text-xs text-red-400 mt-1">
+                    Please enter your name.
+                  </p>
+                </div>
+
+                <div>
+                  <label
+                    for="email"
+                    class="block text-xs font-medium text-gray-300 mb-1"
+                    >Email Address <span class="text-brand-cyan">*</span></label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="example@gmail.com"
+                    class="w-full px-4 py-2.5 bg-dark-card border border-dark-border rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-brand-cyan transition-colors"
+                  />
+                  <p id="emailError" class="hidden text-xs text-red-400 mt-1">
+                    Please enter a valid email.
+                  </p>
+                </div>
+
+                <div>
+                  <label
+                    for="message"
+                    class="block text-xs font-medium text-gray-300 mb-1"
+                    >Project Details
+                    <span class="text-brand-cyan">*</span></label
+                  >
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Tell us about your website goals..."
+                    class="w-full px-4 py-2.5 bg-dark-card border border-dark-border rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-brand-cyan transition-colors resize-y"
+                  ></textarea>
+                  <p id="messageError" class="hidden text-xs text-red-400 mt-1">
+                    Please enter a message (10+ characters).
+                  </p>
+                </div>
+
+                <button
+                  id="submitBtn"
+                  type="submit"
+                  class="w-full py-3 bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple text-dark-bg font-bold text-sm rounded-xl transition-all shadow-md hover:opacity-95"
+                >
+                  <span id="btnText">Send Message ↗</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark-bg border-t border-dark-border py-12 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-6"
+        >
+          <div class="flex items-center space-x-3">
+            <div
+              class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-cyan to-brand-purple flex items-center justify-center text-dark-bg font-bold text-base"
+            >
+              W
+            </div>
+            <span class="font-bold text-lg text-white dark-toggle-text"
+              >© <span id="currentYear"></span> Wensite Studio. Built with
+              care.</span
+            >
+          </div>
+
+          <span class="text-xs text-gray-400"
+            >Web Development &amp; Design Studio · Philippines</span
+          >
+
+          <a
+            href="#top"
+            aria-label="Back to top of page"
+            class="p-3 bg-dark-card hover:bg-dark-surface border border-dark-border rounded-xl text-gray-400 hover:text-white transition-all"
+          >
+            <i data-lucide="arrow-up" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- INTERACTIVE PREVIEW MODAL -->
+    <div
+      id="previewModal"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div
+        class="bg-dark-card border border-dark-border rounded-2xl max-w-5xl w-full h-[85vh] flex flex-col shadow-2xl overflow-hidden relative"
+      >
+        <div
+          class="flex items-center justify-between px-6 py-4 bg-dark-surface border-b border-dark-border"
+        >
+          <span
+            id="modalTitle"
+            class="font-bold text-sm text-white dark-toggle-text"
+            >Website Preview</span
+          >
+          <button
+            id="closeModalBtn"
+            type="button"
+            aria-label="Close Modal"
+            class="p-2 text-gray-400 hover:text-white bg-dark-card rounded-lg border border-dark-border cursor-pointer"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="flex-1 bg-white relative">
+          <iframe
+            id="previewIframe"
+            src=""
+            title="Live Project Preview"
+            class="w-full h-full border-none"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
