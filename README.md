@@ -8,11 +8,11 @@ Connect this repository to Cloudflare Pages with:
 
 - **Production branch:** `main`
 - **Framework preset:** None
-- **Build command:** leave blank
-- **Build output directory:** `/` (repository root)
-- **Root directory:** `/`
+- **Build command:** `exit 0` (no build step is required)
+- **Build output directory:** `.` (repository root)
+- **Root directory:** leave blank (repository root)
 
-The site is served as static files. The contact endpoint is a Pages Function at `functions/api/contact.js`.
+The site is served as static files. The contact endpoint is a Pages Function at `functions/api/contact.js`. The `_routes.json` file limits Function execution to `/api/*`, so normal static asset requests remain static.
 
 ## Contact form setup
 
