@@ -1,288 +1,323 @@
+document.documentElement.classList.add("js-enabled");
+
 document.addEventListener("DOMContentLoaded", () => {
-  lucide.createIcons();
-  document.getElementById("currentYear").textContent = new Date().getFullYear();
+  if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+  const year = document.getElementById("currentYear");
+  if (year) year.textContent = new Date().getFullYear();
   initScrollReveal();
 });
 
-/* --- Theme Toggle Switcher --- */
-const themeToggleBtns = [
-  document.getElementById("themeToggleBtn"),
-  document.getElementById("themeToggleBtnMobile"),
-];
+/* Theme preference is persistent and both desktop/mobile controls stay synchronized. */
+const themeButtons = [document.getElementById("themeToggleBtn"), document.getElementById("themeToggleBtnMobile")].filter(Boolean);
+function applyTheme(theme) {
+  const light = theme === "light";
+  document.body.classList.toggle("light", light);
+  document.body.classList.toggle("dark", !light);
+  themeButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(light));
+    button.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+  });
+}
+let initialTheme = "dark";
+try { initialTheme = localStorage.getItem("wensite-theme") === "light" ? "light" : "dark"; } catch {}
+applyTheme(initialTheme);
+themeButtons.forEach((button) => button.addEventListener("click", () => {
+  const next = document.body.classList.contains("light") ? "dark" : "light";
+  applyTheme(next);
+  try { localStorage.setItem("wensite-theme", next); } catch {}
+}));
 
-themeToggleBtns.forEach((btn) => {
-  if (btn) {
-    btn.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-      document.body.classList.toggle("dark");
-    });
-  }
-});
-
-/* --- Mobile Navigation Drawer Toggle --- */
-const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+/* Mobile navigation drawer. */
+const menuButton = document.getElementById("mobileMenuBtn");
 const mobileMenu = document.getElementById("mobileMenu");
 const menuOpenIcon = document.getElementById("menuOpenIcon");
 const menuCloseIcon = document.getElementById("menuCloseIcon");
-const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
-
-function toggleMobileMenu() {
-  const isExpanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
-  mobileMenuBtn.setAttribute("aria-expanded", !isExpanded);
-  mobileMenu.classList.toggle("hidden");
-  menuOpenIcon.classList.toggle("hidden");
-  menuCloseIcon.classList.toggle("hidden");
+function setMobileMenu(open) {
+  if (!menuButton || !mobileMenu) return;
+  mobileMenu.classList.toggle("hidden", !open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  menuOpenIcon?.classList.toggle("hidden", open);
+  menuCloseIcon?.classList.toggle("hidden", !open);
 }
-
-if (mobileMenuBtn) {
-  mobileMenuBtn.addEventListener("click", toggleMobileMenu);
-}
-
-mobileNavLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    if (!mobileMenu.classList.contains("hidden")) {
-      toggleMobileMenu();
-    }
-  });
+menuButton?.addEventListener("click", () => setMobileMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+document.querySelectorAll(".mobile-nav-link").forEach((link) => link.addEventListener("click", () => setMobileMenu(false)));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
+    setMobileMenu(false);
+    menuButton.focus();
+  }
 });
 
-/* --- Hero Benchmark Re-test --- */
-const heroSimulateBtn = document.getElementById("heroSimulateBtn");
-const heroPing = document.getElementById("heroPing");
-const heroProgressBar = document.getElementById("heroProgressBar");
-
-if (heroSimulateBtn) {
-  heroSimulateBtn.addEventListener("click", () => {
-    heroPing.textContent = "Measuring...";
-    heroProgressBar.style.width = "10%";
-    setTimeout(() => {
-      const randomMs = Math.floor(Math.random() * 10) + 6;
-      heroPing.textContent = randomMs + " ms";
-      heroProgressBar.style.width = "100%";
+/* The benchmark is explicitly a simulation, not a real performance measurement. */
+const simulateButton = document.getElementById("heroSimulateBtn");
+const ping = document.getElementById("heroPing");
+const progress = document.getElementById("heroProgressBar");
+if (simulateButton && ping && progress) {
+  simulateButton.addEventListener("click", () => {
+    simulateButton.disabled = true;
+    ping.textContent = "Simulating…";
+    progress.style.width = "10%";
+    window.setTimeout(() => {
+      ping.textContent = (Math.floor(Math.random() * 10) + 6) + " ms (demo)";
+      progress.style.width = "100%";
+      simulateButton.disabled = false;
     }, 400);
   });
 }
 
-/* --- Interactive Tabs Component --- */
-function switchTab(index) {
-  const tabs = document.querySelectorAll(".tab-btn");
-  const panels = document.querySelectorAll(".tab-panel");
-
+/* Tabs support mouse, keyboard arrows, Home and End. */
+const tabs = Array.from(document.querySelectorAll(".tab-btn[role='tab']"));
+const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+function activateTab(index, focus = false) {
+  if (!tabs.length || !tabPanels.length) return;
+  const active = Math.max(0, Math.min(index, tabs.length - 1));
   tabs.forEach((tab, i) => {
-    if (i === index) {
-      tab.setAttribute("aria-selected", "true");
-      tab.classList.add("bg-brand-cyan", "text-dark-bg", "font-bold");
-      tab.classList.remove("text-gray-400", "hover:bg-dark-surface");
-    } else {
-      tab.setAttribute("aria-selected", "false");
-      tab.classList.remove("bg-brand-cyan", "text-dark-bg", "font-bold");
-      tab.classList.add("text-gray-400", "hover:bg-dark-surface");
-    }
+    const selected = i === active;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.setAttribute("tabindex", selected ? "0" : "-1");
+    tab.classList.toggle("bg-brand-cyan", selected);
+    tab.classList.toggle("text-dark-bg", selected);
+    tab.classList.toggle("font-bold", selected);
+    tab.classList.toggle("text-gray-400", !selected);
+    tab.classList.toggle("hover:bg-dark-surface", !selected);
   });
-
-  panels.forEach((panel, i) => {
-    if (i === index) {
-      panel.classList.remove("hidden");
-    } else {
-      panel.classList.add("hidden");
-    }
+  tabPanels.forEach((panel, i) => panel.classList.toggle("hidden", i !== active));
+  if (focus) tabs[active].focus();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => activateTab(index));
+  tab.addEventListener("keydown", (event) => {
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    activateTab(next, true);
   });
+});
+if (tabs.length) {
+  const selected = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+  activateTab(selected < 0 ? 0 : selected);
 }
 
-/* --- Accordion Toggle System --- */
+/* Accordion trigger and panel states remain in sync for assistive technology. */
 const accordionHeaders = document.querySelectorAll(".accordion-header");
-
-accordionHeaders.forEach((header) => {
-  header.addEventListener("click", () => {
-    const isExpanded = header.getAttribute("aria-expanded") === "true";
-    const content = header.nextElementSibling;
-    const icon = header.querySelector("i");
-
-    accordionHeaders.forEach((otherHeader) => {
-      if (otherHeader !== header) {
-        otherHeader.setAttribute("aria-expanded", "false");
-        otherHeader.nextElementSibling.classList.add("hidden");
-        const otherIcon = otherHeader.querySelector("i");
-        if (otherIcon) otherIcon.style.transform = "rotate(0deg)";
-      }
-    });
-
-    header.setAttribute("aria-expanded", !isExpanded);
-    content.classList.toggle("hidden");
-    if (icon) {
-      icon.style.transform = !isExpanded ? "rotate(180deg)" : "rotate(0deg)";
+accordionHeaders.forEach((header) => header.addEventListener("click", () => {
+  const wasOpen = header.getAttribute("aria-expanded") === "true";
+  accordionHeaders.forEach((item) => {
+    const panel = item.nextElementSibling;
+    const open = item === header && !wasOpen;
+    item.setAttribute("aria-expanded", String(open));
+    if (panel) {
+      panel.classList.toggle("hidden", !open);
+      panel.setAttribute("aria-hidden", String(!open));
     }
+    const icon = item.querySelector("i");
+    if (icon) icon.style.transform = open ? "rotate(180deg)" : "rotate(0deg)";
   });
-});
+}));
 
-/* --- Portfolio Filter System --- */
-const filterBtns = document.querySelectorAll(".filter-btn");
+/* Portfolio filters announce their selected state. */
+const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
-
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const filter = btn.getAttribute("data-filter");
-
-    filterBtns.forEach((b) => {
-      b.classList.remove("bg-brand-cyan", "text-dark-bg", "font-bold");
-      b.classList.add("bg-dark-card", "text-gray-400");
-    });
-
-    btn.classList.add("bg-brand-cyan", "text-dark-bg", "font-bold");
-    btn.classList.remove("bg-dark-card", "text-gray-400");
-
-    projectCards.forEach((card) => {
-      if (filter === "all" || card.getAttribute("data-category") === filter) {
-        card.classList.remove("hidden");
-      } else {
-        card.classList.add("hidden");
-      }
-    });
+filterButtons.forEach((button) => button.addEventListener("click", () => {
+  const filter = button.getAttribute("data-filter");
+  filterButtons.forEach((item) => {
+    const selected = item === button;
+    item.setAttribute("aria-pressed", String(selected));
+    item.classList.toggle("bg-brand-cyan", selected);
+    item.classList.toggle("text-dark-bg", selected);
+    item.classList.toggle("font-bold", selected);
+    item.classList.toggle("bg-dark-card", !selected);
+    item.classList.toggle("text-gray-400", !selected);
   });
-});
+  projectCards.forEach((card) => card.classList.toggle("hidden",
+    !(filter === "all" || card.getAttribute("data-category") === filter)));
+}));
 
-/* --- Modal Preview Dialog Management --- */
+/* Preview dialog: move focus in, trap it, and restore it on close. */
 const previewModal = document.getElementById("previewModal");
-const closeModalBtn = document.getElementById("closeModalBtn");
-const previewIframe = document.getElementById("previewIframe");
+const closeModalButton = document.getElementById("closeModalBtn");
+const previewFrame = document.getElementById("previewIframe");
 const modalTitle = document.getElementById("modalTitle");
-const viewProjectBtns = document.querySelectorAll(".view-project-btn");
-const openModalBtn = document.getElementById("openModalBtn");
-
-function openPreview(url, title) {
-  modalTitle.textContent = title;
-  previewIframe.src = url;
+let returnFocus = null;
+function openPreview(url, title, trigger) {
+  if (!previewModal || !previewFrame || !modalTitle || !url) return;
+  returnFocus = trigger || document.activeElement;
+  modalTitle.textContent = title || "Website Preview";
+  previewFrame.src = url;
   previewModal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
+  closeModalButton?.focus();
 }
-
 function closePreview() {
+  if (!previewModal || previewModal.classList.contains("hidden")) return;
   previewModal.classList.add("hidden");
-  previewIframe.src = "";
+  if (previewFrame) previewFrame.src = "";
   document.body.style.overflow = "";
+  returnFocus?.focus?.();
+  returnFocus = null;
 }
-
-if (closeModalBtn) closeModalBtn.addEventListener("click", closePreview);
-
-if (openModalBtn) {
-  openModalBtn.addEventListener("click", () => {
-    openPreview(
-      "showcases/professional single-page website.html",
-      "AURA — Modern Digital Experiences",
-    );
-  });
-}
-
-viewProjectBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const url = btn.getAttribute("data-url");
-    const title = btn.getAttribute("data-title");
-    openPreview(url, title);
-  });
+closeModalButton?.addEventListener("click", closePreview);
+const openModalButton = document.getElementById("openModalBtn");
+openModalButton?.addEventListener("click", () =>
+  openPreview("showcases/professional single-page website.html", "AURA — Modern Digital Experiences", openModalButton));
+document.querySelectorAll(".view-project-btn").forEach((button) => button.addEventListener("click", () =>
+  openPreview(button.getAttribute("data-url"), button.getAttribute("data-title"), button)));
+window.addEventListener("click", (event) => { if (event.target === previewModal) closePreview(); });
+document.addEventListener("keydown", (event) => {
+  if (!previewModal || previewModal.classList.contains("hidden")) return;
+  if (event.key === "Escape") { closePreview(); return; }
+  if (event.key !== "Tab") return;
+  const focusable = Array.from(previewModal.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), iframe[title], [tabindex]:not([tabindex="-1"])'
+  )).filter((element) => element.offsetParent !== null);
+  if (!focusable.length) { event.preventDefault(); previewModal.focus(); return; }
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
 
-window.addEventListener("click", (e) => {
-  if (e.target === previewModal) closePreview();
-});
+/* Copy email works with Clipboard API and a fallback for restricted contexts. */
+function fallbackCopy(value) {
+  const field = document.createElement("textarea");
+  field.value = value;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.appendChild(field);
+  field.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch {}
+  field.remove();
+  return ok;
+}
+document.querySelectorAll("[data-copy-email]").forEach((button) => button.addEventListener("click", async () => {
+  const email = button.getAttribute("data-copy-email");
+  const label = button.querySelector("[data-copy-label]");
+  if (!email || !label) return;
+  const original = label.textContent;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(email);
+    else if (!fallbackCopy(email)) throw new Error("Clipboard unavailable");
+    label.textContent = "Copied";
+    button.setAttribute("aria-label", "Email address copied");
+  } catch {
+    label.textContent = "Copy failed";
+    button.setAttribute("aria-label", "Could not copy email address");
+  }
+  window.setTimeout(() => {
+    label.textContent = original;
+    button.setAttribute("aria-label", "Copy email address");
+  }, 2200);
+}));
 
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !previewModal.classList.contains("hidden")) {
-    closePreview();
+/* Contact form validation and safe, customer-facing status messages. */
+const contactForm = document.getElementById("contactForm");
+if (contactForm) contactForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const name = document.getElementById("name");
+  const email = document.getElementById("email");
+  const message = document.getElementById("message");
+  const nameError = document.getElementById("nameError");
+  const emailError = document.getElementById("emailError");
+  const messageError = document.getElementById("messageError");
+  const submit = document.getElementById("submitBtn");
+  const buttonText = document.getElementById("btnText");
+  const status = document.getElementById("formStatus");
+  const honeypot = document.getElementById("companyWebsite");
+  if (!name || !email || !message || !submit || !buttonText || !status) return;
+
+  const validName = name.value.trim().length > 0 && name.value.trim().length <= 120;
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) && email.value.trim().length <= 254;
+  const validMessage = message.value.trim().length >= 10 && message.value.trim().length <= 6000;
+  if (nameError) nameError.classList.toggle("hidden", validName);
+  if (emailError) emailError.classList.toggle("hidden", validEmail);
+  if (messageError) messageError.classList.toggle("hidden", validMessage);
+  name.setAttribute("aria-invalid", String(!validName));
+  email.setAttribute("aria-invalid", String(!validEmail));
+  message.setAttribute("aria-invalid", String(!validMessage));
+  const firstInvalid = !validName ? name : !validEmail ? email : !validMessage ? message : null;
+  if (firstInvalid) {
+    status.textContent = "Please check the highlighted fields and try again.";
+    status.className = "text-xs text-red-400 min-h-5";
+    firstInvalid.focus();
+    return;
+  }
+
+  submit.disabled = true;
+  submit.setAttribute("aria-busy", "true");
+  buttonText.textContent = "Sending…";
+  status.textContent = "Sending your inquiry securely…";
+  status.className = "text-xs text-gray-400 min-h-5";
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: name.value.trim(),
+        email: email.value.trim(),
+        message: message.value.trim(),
+        companyWebsite: honeypot?.value || ""
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) throw new Error(result.error || "We couldn't send your message right now. Please email us directly.");
+    status.textContent = "Your message has been sent. Thank you — we'll be in touch.";
+    status.className = "text-xs text-emerald-400 min-h-5";
+    contactForm.reset();
+    buttonText.textContent = "Message Sent ✓";
+    [name, email, message].forEach((field) => field.setAttribute("aria-invalid", "false"));
+  } catch (error) {
+    status.textContent = error.message || "We couldn't send your message. Please email us directly.";
+    status.className = "text-xs text-red-400 min-h-5";
+    buttonText.textContent = "Try Again ↗";
+  } finally {
+    submit.disabled = false;
+    submit.removeAttribute("aria-busy");
+    window.setTimeout(() => { buttonText.textContent = "Send Message ↗"; }, 3500);
   }
 });
 
-/* --- Contact Form Validation & Cloudflare Pages Function Submission --- */
-const contactForm = document.getElementById("contactForm");
-if (contactForm) {
-  contactForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const name = document.getElementById("name"), email = document.getElementById("email"), message = document.getElementById("message");
-    const nameError = document.getElementById("nameError"), emailError = document.getElementById("emailError"), messageError = document.getElementById("messageError");
-    const submitBtn = document.getElementById("submitBtn"), btnTextSpan = document.getElementById("btnText"), formStatus = document.getElementById("formStatus");
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-    nameError.classList.toggle("hidden", Boolean(name.value.trim()));
-    emailError.classList.toggle("hidden", validEmail);
-    messageError.classList.toggle("hidden", message.value.trim().length >= 10);
-    if (!name.value.trim() || !validEmail || message.value.trim().length < 10) {
-      formStatus.textContent = "Please check the highlighted fields and try again.";
-      formStatus.className = "text-xs text-red-400 min-h-5";
-      return;
-    }
-    submitBtn.disabled = true; btnTextSpan.textContent = "Sending...";
-    formStatus.textContent = "Sending your inquiry securely...";
-    formStatus.className = "text-xs text-gray-400 min-h-5";
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ name: name.value.trim(), email: email.value.trim(), message: message.value.trim(), companyWebsite: document.getElementById("companyWebsite")?.value || "" })
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.ok) throw new Error(result.error || "Unable to send your message right now.");
-      formStatus.textContent = "Your message has been sent. Thank you — we'll be in touch.";
-      formStatus.className = "text-xs text-emerald-400 min-h-5";
-      contactForm.reset(); btnTextSpan.textContent = "Message Sent ✓";
-    } catch (error) {
-      formStatus.textContent = error.message || "We couldn't send your message. Please email us directly.";
-      formStatus.className = "text-xs text-red-400 min-h-5"; btnTextSpan.textContent = "Try Again ↗";
-    } finally {
-      submitBtn.disabled = false;
-      window.setTimeout(() => { btnTextSpan.textContent = "Send Message ↗"; }, 3500);
-    }
-  });
-}
-
-/* --- Scroll Reveal Intersection Observer --- */
+/* Reveal fails open: all content stays visible if JavaScript/observer support fails. */
 function initScrollReveal() {
-  const reveals = document.querySelectorAll(".reveal-on-scroll");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-        }
-      });
-    },
-    { threshold: 0.1 },
-  );
-
-  reveals.forEach((el) => observer.observe(el));
+  const elements = document.querySelectorAll(".reveal-on-scroll");
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  }), { threshold: 0.1, rootMargin: "0px 0px -32px 0px" });
+  elements.forEach((element) => observer.observe(element));
 }
 
-/* --- Animate only highlighted gradient text + animated message prompt --- */
+/* Typewriter reveals once and respects reduced-motion preferences. */
 function initTypewriterEffects() {
-  const reduceMotion =
-    window.matchMedia &&
+  const reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const headings = document.querySelectorAll(
-    "main h1, main h2.text-3xl, main h2.text-4xl, main h2.text-5xl",
-  );
-  const animatedHeadings = [];
-
+  if (reduceMotion) return;
+  const headings = document.querySelectorAll("main h1, main h2.text-3xl, main h2.text-4xl, main h2.text-5xl");
+  const animations = [];
   headings.forEach((heading) => {
     if (heading.dataset.typewriterReady === "true") return;
-
-    const coloredPhrases = heading.querySelectorAll(
-      ".bg-clip-text.text-transparent",
-    );
-    if (!coloredPhrases.length) return;
-
+    const phrases = heading.querySelectorAll(".bg-clip-text.text-transparent");
+    if (!phrases.length) return;
     heading.dataset.typewriterReady = "true";
-    const fullText = heading.textContent.replace(/\s+/g, " ").trim();
-    heading.setAttribute("aria-label", fullText);
+    heading.setAttribute("aria-label", heading.textContent.replace(/\s+/g, " ").trim());
     heading.classList.add("typewriter-heading");
-
     const characters = [];
-    coloredPhrases.forEach((phrase) => {
+    phrases.forEach((phrase) => {
       const walker = document.createTreeWalker(phrase, NodeFilter.SHOW_TEXT);
-      const textNodes = [];
-      while (walker.nextNode()) {
-        if (walker.currentNode.nodeValue.length)
-          textNodes.push(walker.currentNode);
-      }
-
-      textNodes.forEach((node) => {
+      const nodes = [];
+      while (walker.nextNode()) if (walker.currentNode.nodeValue.length) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
         const fragment = document.createDocumentFragment();
         Array.from(node.nodeValue).forEach((character) => {
           const span = document.createElement("span");
@@ -293,101 +328,68 @@ function initTypewriterEffects() {
         });
         node.parentNode.replaceChild(fragment, node);
       });
-
       const caret = document.createElement("span");
       caret.className = "type-caret";
       caret.setAttribute("aria-hidden", "true");
       phrase.appendChild(caret);
     });
-
-    heading._typewriterCharacters = characters;
-    animatedHeadings.push(heading);
+    animations.push({ characters, phrases });
   });
-
-  animatedHeadings.forEach((heading) => {
-    const characters = heading._typewriterCharacters || [];
-    if (!characters.length) return;
-
+  animations.forEach(({ characters, phrases }) => {
     let index = 0;
-    let deleting = false;
-    const speed = heading.tagName === "H1" ? 95 : 80;
-    const pauseAfterTyping = 1300;
-    const pauseAfterDeleting = 350;
-
-    function animatePhrase() {
-      if (!deleting) {
-        if (index < characters.length) {
-          characters[index].classList.add("is-typed");
-          index += 1;
-          window.setTimeout(animatePhrase, speed);
-        } else {
-          deleting = true;
-          window.setTimeout(animatePhrase, pauseAfterTyping);
-        }
+    function reveal() {
+      if (index < characters.length) {
+        characters[index++].classList.add("is-typed");
+        window.setTimeout(reveal, 42);
       } else {
-        if (index > 0) {
-          index -= 1;
-          characters[index].classList.remove("is-typed");
-          window.setTimeout(animatePhrase, Math.max(28, speed * 0.55));
-        } else {
-          deleting = false;
-          window.setTimeout(animatePhrase, pauseAfterDeleting);
-        }
+        phrases.forEach((phrase) => phrase.querySelector(".type-caret")?.remove());
       }
     }
-    animatePhrase();
+    reveal();
   });
 
-  /* Cycle example prompts in the project message box while it is empty. */
-  const message = document.getElementById("message");
-  if (message && !message.dataset.promptAnimationReady) {
-    message.dataset.promptAnimationReady = "true";
+  /* Rotating sample placeholders pause when the visitor focuses the field. */
+  const field = document.getElementById("message");
+  if (field && !field.dataset.promptAnimationReady) {
+    field.dataset.promptAnimationReady = "true";
     const prompts = [
-      "Tell us about your website goals...",
-      "Describe the experience you want to create...",
+      "Tell us about your website goals…",
+      "Describe the experience you want to create…",
       "What should your new website help you achieve?",
-      "Share your project idea with us...",
+      "Share your project idea with us…"
     ];
-    let promptIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-    let timer = null;
-
-    function animatePlaceholder() {
-      if (document.activeElement === message || message.value.length) {
-        timer = window.setTimeout(animatePlaceholder, 900);
+    let prompt = 0, position = 0, deleting = false, timer = null;
+    function tick() {
+      if (document.hidden || document.activeElement === field || field.value) {
+        timer = window.setTimeout(tick, 900);
         return;
       }
-
-      const current = prompts[promptIndex];
-      charIndex += deleting ? -1 : 1;
-      message.placeholder = current.slice(0, charIndex);
-
-      if (!deleting && charIndex >= current.length) {
+      const current = prompts[prompt];
+      position += deleting ? -1 : 1;
+      field.placeholder = current.slice(0, position);
+      if (!deleting && position >= current.length) {
         deleting = true;
-        timer = window.setTimeout(animatePlaceholder, 1500);
+        timer = window.setTimeout(tick, 1500);
         return;
       }
-      if (deleting && charIndex <= 0) {
+      if (deleting && position <= 0) {
         deleting = false;
-        promptIndex = (promptIndex + 1) % prompts.length;
+        prompt = (prompt + 1) % prompts.length;
       }
-      timer = window.setTimeout(animatePlaceholder, deleting ? 24 : 48);
+      timer = window.setTimeout(tick, deleting ? 24 : 48);
     }
-
-    message.addEventListener("focus", () => {
+    field.addEventListener("focus", () => {
       if (timer) window.clearTimeout(timer);
-      message.placeholder = "Start typing your project details...";
+      field.placeholder = "Start typing your project details…";
     });
-    message.addEventListener("blur", () => {
-      if (!message.value) {
-        charIndex = 0;
+    field.addEventListener("blur", () => {
+      if (!field.value) {
+        position = 0;
         deleting = false;
-        timer = window.setTimeout(animatePlaceholder, 450);
+        timer = window.setTimeout(tick, 450);
       }
     });
-    timer = window.setTimeout(animatePlaceholder, 700);
+    timer = window.setTimeout(tick, 700);
   }
 }
-
 document.addEventListener("DOMContentLoaded", initTypewriterEffects);
