@@ -1167,21 +1167,107 @@
 
             </div>
             <!-- Project 4: Marvelous Bakery -->
-            <article class="project-card group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-[#A88662]/70 transition-all duration-300 flex flex-col reveal-on-scroll" data-category="webapp">
-              <a href="https://marvelousbakery.pages.dev/" target="_blank" rel="noopener noreferrer" class="relative min-h-[260px] sm:min-h-[300px] overflow-hidden flex items-center justify-center" style="background:#F7F3EA;color:#342B22" aria-label="Visit the live Marvelous Bakery website">
-                <div class="absolute inset-0 opacity-40" style="background:radial-gradient(circle at 18% 20%,#D9C7AE 0,transparent 38%),radial-gradient(circle at 85% 80%,#C8D5B3 0,transparent 34%)"></div>
-                <div class="relative w-[82%] border border-[#D8C9B7] bg-[#FFFCF6] shadow-2xl p-5 sm:p-7">
-                  <div class="flex items-center justify-between border-b border-[#E8DED1] pb-3"><span class="text-[10px] tracking-[.24em] uppercase font-semibold">Marvelous Bakery</span><span class="text-[9px] tracking-widest uppercase text-[#8B765E]">Freshly baked</span></div>
-                  <div class="grid grid-cols-[1fr_.8fr] gap-3 items-center pt-6"><div><div class="text-[9px] tracking-[.22em] uppercase text-[#8B765E] mb-2">Made with care</div><div class="font-serif text-2xl sm:text-4xl leading-[.98] tracking-tight">A little<br/>moment of<br/><em>marvel.</em></div><div class="mt-4 inline-block text-[8px] tracking-widest uppercase bg-[#7CA641] text-white px-3 py-2">Explore the menu ↗</div></div><div class="rounded-full aspect-square flex items-center justify-center text-5xl" style="background:#E9DDCA">🥐</div></div>
-                  <div class="mt-6 pt-3 border-t border-[#E8DED1] flex justify-between text-[8px] tracking-widest uppercase text-[#8B765E]"><span>Small batch</span><span>Made fresh daily</span></div>
+            <div
+              class="project-card group bg-dark-card border border-dark-border rounded-2xl overflow-hidden hover:border-[#A88662]/70 transition-all duration-300 flex flex-col reveal-on-scroll"
+              data-category="webapp"
+            >
+              <div
+                class="showcase-stage"
+                style="--stage-accent:#A88662;--stage-glow:rgba(168,134,98,.24);"
+                aria-label="Marvelous Bakery website preview"
+              >
+                <div class="showcase-halo"></div>
+                <svg
+                  class="showcase-connector"
+                  viewBox="0 0 400 340"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="showcaseLineGradient4"
+                      x1="0"
+                      y1="0"
+                      x2="1"
+                      y2="1"
+                    >
+                      <stop offset="0%" stop-color="#A88662" />
+                      <stop offset="100%" stop-color="#7CA641" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M 315 45 C 286 47, 286 66, 270 82"
+                    stroke="url(#showcaseLineGradient4)"
+                  />
+                  <path
+                    d="M 92 286 C 118 277, 120 258, 145 246"
+                    stroke="url(#showcaseLineGradient4)"
+                  />
+                  <circle cx="270" cy="82" r="3" />
+                  <circle cx="145" cy="246" r="3" />
+                </svg>
+                <div class="showcase-window">
+                  <div class="showcase-titlebar">
+                    <span class="showcase-dot red"></span>
+                    <span class="showcase-dot yellow"></span>
+                    <span class="showcase-dot green"></span>
+                    <span class="showcase-address">marvelousbakery.pages.dev</span>
+                  </div>
+                  <div class="showcase-screen">
+                    <div
+                      class="w-full h-full flex flex-col justify-between p-3 sm:p-4"
+                      style="background:#F7F3EA;color:#342B22;"
+                    >
+                      <div class="flex items-center justify-between border-b pb-2" style="border-color:#E8DED1;">
+                        <span class="text-[8px] sm:text-[10px] tracking-[.2em] uppercase font-semibold">Marvelous Bakery</span>
+                        <span class="text-[7px] sm:text-[9px] tracking-widest uppercase" style="color:#8B765E;">Freshly baked</span>
+                      </div>
+                      <div class="grid grid-cols-[1fr_.72fr] gap-2 items-center flex-1 py-2">
+                        <div>
+                          <div class="text-[7px] sm:text-[9px] tracking-[.18em] uppercase mb-1" style="color:#8B765E;">Made with care</div>
+                          <div class="font-serif text-lg sm:text-2xl leading-[.98] tracking-tight">A little<br />moment of<br /><em>marvel.</em></div>
+                          <span class="inline-block mt-2 text-[6px] sm:text-[8px] tracking-widest uppercase px-2 py-1" style="background:#7CA641;color:#fff;">Explore the menu ↗</span>
+                        </div>
+                        <div class="rounded-full aspect-square flex items-center justify-center text-3xl sm:text-5xl" style="background:#E9DDCA;">🥐</div>
+                      </div>
+                      <div class="flex justify-between border-t pt-2 text-[6px] sm:text-[8px] tracking-widest uppercase" style="border-color:#E8DED1;color:#8B765E;">
+                        <span>Small batch</span>
+                        <span>Made fresh daily</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <span class="absolute bottom-4 right-4 text-[10px] tracking-widest uppercase text-[#5D4B39]">Live project ↗</span>
-              </a>
-              <div class="p-6 flex-1 flex flex-col justify-between">
-                <div><div class="text-[10px] uppercase tracking-[.2em] text-[#B99A78] mb-2">Commerce · Food &amp; Beverage</div><h3 class="text-xl font-bold text-white dark-toggle-text group-hover:text-[#C6A17A] transition-colors">Marvelous Bakery</h3><p class="mt-2 text-sm text-gray-400 leading-relaxed">A premium bakery ordering experience with an editorial product showcase, interactive ordering flow, and a Cloudflare-powered backend.</p></div>
-                <div class="mt-6 pt-4 border-t border-dark-border/60"><div class="flex flex-wrap gap-2 mb-4"><span class="text-[11px] font-mono px-2 py-1 bg-dark-surface text-gray-300 rounded border border-dark-border">Cloudflare Pages</span><span class="text-[11px] font-mono px-2 py-1 bg-dark-surface text-gray-300 rounded border border-dark-border">Pages Functions</span><span class="text-[11px] font-mono px-2 py-1 bg-dark-surface text-gray-300 rounded border border-dark-border">D1 Database</span></div><a href="https://marvelousbakery.pages.dev/" target="_blank" rel="noopener noreferrer" class="w-full py-3 text-xs font-semibold text-[#342B22] bg-[#F7F3EA] hover:bg-[#E8DDCD] rounded-xl border border-[#D8C9B7] transition-all flex items-center justify-center">Visit Live Website ↗</a></div>
+                <div class="showcase-note note-top">Commerce · Food &amp; Beverage</div>
+                <div class="showcase-note note-bottom">Made fresh daily</div>
               </div>
-            </article>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3
+                    class="text-xl font-bold text-white dark-toggle-text group-hover:text-[#C6A17A] transition-colors"
+                  >
+                    Marvelous Bakery
+                  </h3>
+                  <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+                    A premium bakery ordering experience with an editorial product showcase, interactive ordering flow, and a Cloudflare-powered backend.
+                  </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-dark-border/60">
+                  <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">Cloudflare Pages</span>
+                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">Pages Functions</span>
+                    <span class="text-[11px] font-mono px-2 py-0.5 bg-dark-surface text-gray-300 rounded border border-dark-border">D1 Database</span>
+                  </div>
+                  <a
+                    href="https://marvelousbakery.pages.dev/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-2.5 text-xs font-semibold text-dark-bg bg-[#F7F3EA] hover:bg-[#E8DDCD] rounded-xl border border-[#D8C9B7] transition-all flex items-center justify-center"
+                  >
+                    Visit Live Website ↗
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
