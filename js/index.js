@@ -191,73 +191,43 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-/* --- Contact Form Client-Side Validation & Netlify Submission --- */
+/* --- Contact Form Validation & Cloudflare Pages Function Submission --- */
 const contactForm = document.getElementById("contactForm");
 if (contactForm) {
-  contactForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    let isValid = true;
-
-    const name = document.getElementById("name");
-    const nameError = document.getElementById("nameError");
-    if (!name.value.trim()) {
-      nameError.classList.remove("hidden");
-      isValid = false;
-    } else {
-      nameError.classList.add("hidden");
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const name = document.getElementById("name"), email = document.getElementById("email"), message = document.getElementById("message");
+    const nameError = document.getElementById("nameError"), emailError = document.getElementById("emailError"), messageError = document.getElementById("messageError");
+    const submitBtn = document.getElementById("submitBtn"), btnTextSpan = document.getElementById("btnText"), formStatus = document.getElementById("formStatus");
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    nameError.classList.toggle("hidden", Boolean(name.value.trim()));
+    emailError.classList.toggle("hidden", validEmail);
+    messageError.classList.toggle("hidden", message.value.trim().length >= 10);
+    if (!name.value.trim() || !validEmail || message.value.trim().length < 10) {
+      formStatus.textContent = "Please check the highlighted fields and try again.";
+      formStatus.className = "text-xs text-red-400 min-h-5";
+      return;
     }
-
-    const email = document.getElementById("email");
-    const emailError = document.getElementById("emailError");
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.value.trim())) {
-      emailError.classList.remove("hidden");
-      isValid = false;
-    } else {
-      emailError.classList.add("hidden");
-    }
-
-    const message = document.getElementById("message");
-    const messageError = document.getElementById("messageError");
-    if (message.value.trim().length < 10) {
-      messageError.classList.remove("hidden");
-      isValid = false;
-    } else {
-      messageError.classList.add("hidden");
-    }
-
-    if (isValid) {
-      const submitBtn = document.getElementById("submitBtn");
-      const btnTextSpan = document.getElementById("btnText");
-      submitBtn.disabled = true;
-      btnTextSpan.textContent = "Sending...";
-
-      fetch("/", {
+    submitBtn.disabled = true; btnTextSpan.textContent = "Sending...";
+    formStatus.textContent = "Sending your inquiry securely...";
+    formStatus.className = "text-xs text-gray-400 min-h-5";
+    try {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(new FormData(contactForm)).toString(),
-      })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Form submission failed");
-          }
-          btnTextSpan.textContent = "Message Sent Successfully! ✓";
-          submitBtn.style.opacity = "0.9";
-          contactForm.reset();
-
-          setTimeout(() => {
-            btnTextSpan.textContent = "Send Message ↗";
-            submitBtn.disabled = false;
-            submitBtn.style.opacity = "1";
-          }, 4000);
-        })
-        .catch((error) => {
-          btnTextSpan.textContent = "Error. Try Again.";
-          setTimeout(() => {
-            btnTextSpan.textContent = "Send Message ↗";
-            submitBtn.disabled = false;
-          }, 3000);
-        });
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ name: name.value.trim(), email: email.value.trim(), message: message.value.trim(), companyWebsite: document.getElementById("companyWebsite")?.value || "" })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || "Unable to send your message right now.");
+      formStatus.textContent = "Your message has been sent. Thank you — we'll be in touch.";
+      formStatus.className = "text-xs text-emerald-400 min-h-5";
+      contactForm.reset(); btnTextSpan.textContent = "Message Sent ✓";
+    } catch (error) {
+      formStatus.textContent = error.message || "We couldn't send your message. Please email us directly.";
+      formStatus.className = "text-xs text-red-400 min-h-5"; btnTextSpan.textContent = "Try Again ↗";
+    } finally {
+      submitBtn.disabled = false;
+      window.setTimeout(() => { btnTextSpan.textContent = "Send Message ↗"; }, 3500);
     }
   });
 }
