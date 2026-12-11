@@ -79,6 +79,7 @@ function activateTab(index, focus = false) {
     tab.classList.toggle("bg-brand-cyan", selected);
     tab.classList.toggle("text-dark-bg", selected);
     tab.classList.toggle("font-bold", selected);
+    tab.classList.toggle("font-medium", !selected);
     tab.classList.toggle("text-gray-400", !selected);
     tab.classList.toggle("hover:bg-dark-surface", !selected);
   });
@@ -201,8 +202,12 @@ document.querySelectorAll("[data-copy-email]").forEach((button) => button.addEve
   if (!email || !label) return;
   const original = label.textContent;
   try {
-    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(email);
-    else if (!fallbackCopy(email)) throw new Error("Clipboard unavailable");
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(email); copied = true; } catch {}
+    }
+    if (!copied) copied = fallbackCopy(email);
+    if (!copied) throw new Error("Clipboard unavailable");
     label.textContent = "Copied";
     button.setAttribute("aria-label", "Email address copied");
   } catch {
