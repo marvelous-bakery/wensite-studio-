@@ -262,7 +262,64 @@ function initScrollReveal() {
 }
 
 function initStudioMenuNavigation() {
+  const menu = document.querySelector(".hero-menu");
   const menuLinks = Array.from(document.querySelectorAll(".hero-menu-link"));
+
+  // Give every pointer press immediate, lightweight feedback.
+  menuLinks.forEach((link) => {
+    link.addEventListener("pointerdown", () => link.classList.add("is-pressed"));
+    ["pointerup", "pointercancel", "pointerleave", "blur"].forEach((eventName) => {
+      link.addEventListener(eventName, () => link.classList.remove("is-pressed"));
+    });
+  });
+
+  // A vertical swipe highlights the previous/next destination without
+  // navigating immediately; a separate tap activates the focused link.
+  if (menu && menuLinks.length > 1) {
+    let touchStart = null;
+    let suppressClickUntil = 0;
+
+    menu.addEventListener("touchstart", (event) => {
+      const touch = event.changedTouches[0];
+      touchStart = { x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+
+    menu.addEventListener("touchend", (event) => {
+      if (!touchStart) return;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStart.x;
+      const deltaY = touch.clientY - touchStart.y;
+      touchStart = null;
+
+      if (Math.abs(deltaY) < 34 || Math.abs(deltaY) <= Math.abs(deltaX) * 1.2) return;
+
+      const currentIndex = Math.max(0, menuLinks.indexOf(document.activeElement));
+      const direction = deltaY < 0 ? 1 : -1;
+      const nextIndex = Math.min(menuLinks.length - 1, Math.max(0, currentIndex + direction));
+
+      if (nextIndex === currentIndex) return;
+      event.preventDefault();
+      suppressClickUntil = Date.now() + 350;
+      menuLinks.forEach((link) => link.classList.remove("is-swipe-active"));
+      const nextLink = menuLinks[nextIndex];
+      nextLink.classList.add("is-swipe-active");
+      nextLink.focus({ preventScroll: true });
+    }, { passive: false });
+
+    menu.addEventListener("click", (event) => {
+      if (Date.now() < suppressClickUntil) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+
+    menuLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        menuLinks.forEach((item) => item.classList.remove("is-swipe-active"));
+      });
+      link.addEventListener("blur", () => link.classList.remove("is-swipe-active"));
+    });
+  }
 
   menuLinks.forEach((link, index) => {
     link.addEventListener("keydown", (event) => {
