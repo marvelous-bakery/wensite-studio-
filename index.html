@@ -270,6 +270,7 @@
     <main class="pt-20">
       <!-- HERO SECTION -->
       <section
+        id="home"
         class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
       >
         <div
@@ -316,23 +317,12 @@
               design combined with clean code.
             </p>
 
-            <!-- CTA Actions -->
-            <div
-              class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2"
-            >
-              <a
-                href="#work"
-                class="w-full sm:w-auto px-7 py-4 rounded-xl text-base font-semibold text-dark-bg bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple hover:opacity-95 shadow-xl shadow-brand-500/25 transition-all duration-200 hover:-translate-y-0.5 text-center flex items-center justify-center"
-              >
-                Explore showcase <span>↗</span>
-              </a>
-              <a
-                href="#contact"
-                class="w-full sm:w-auto px-7 py-4 rounded-xl text-base font-semibold text-gray-300 hover:text-white bg-dark-card hover:bg-dark-surface border border-dark-border transition-all duration-200 text-center flex items-center justify-center"
-              >
-                Start a project
-              </a>
-            </div>
+            <nav class="hero-menu" aria-label="Explore Wensite Studio">
+              <p class="menu-prompt"><span>01—03</span> SELECT A DESTINATION</p>
+              <a href="#work" class="hero-menu-link"><span class="menu-index" aria-hidden="true">01</span><span class="menu-label">Browse selected work</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+              <a href="#services" class="hero-menu-link"><span class="menu-index" aria-hidden="true">02</span><span class="menu-label">Explore studio capabilities</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+              <a href="#contact" class="hero-menu-link"><span class="menu-index" aria-hidden="true">03</span><span class="menu-label">Start a project</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+            </nav>
 
             <p class="text-xs text-gray-500">
               Based in the Philippines · Working worldwide remotely
@@ -379,11 +369,11 @@
           <div class="lg:col-span-5 reveal-on-scroll">
             <div class="relative mx-auto max-w-md lg:max-w-none">
               <div
-                class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple opacity-30 blur-xl animate-pulse-slow"
+                class="studio-code-glow absolute -inset-1 rounded-2xl bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple opacity-30 blur-xl animate-pulse-slow"
               ></div>
 
               <div
-                class="relative bg-dark-card border border-dark-border rounded-2xl p-6 shadow-2xl overflow-hidden"
+                class="studio-code-panel relative bg-dark-card border border-dark-border rounded-2xl p-6 shadow-2xl overflow-hidden"
               >
                 <div
                   class="flex items-center justify-between pb-4 border-b border-dark-border"

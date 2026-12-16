@@ -1,7 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
-  lucide.createIcons();
-  document.getElementById("currentYear").textContent = new Date().getFullYear();
+  if (window.lucide && typeof window.lucide.createIcons === "function") {
+    window.lucide.createIcons();
+  }
+
+  const yearLabel = document.getElementById("currentYear");
+  if (yearLabel) yearLabel.textContent = new Date().getFullYear();
+
   initScrollReveal();
+  initStudioMenuNavigation();
 });
 
 /* --- Theme Toggle Switcher --- */
@@ -235,159 +241,75 @@ if (contactForm) {
 /* --- Scroll Reveal Intersection Observer --- */
 function initScrollReveal() {
   const reveals = document.querySelectorAll(".reveal-on-scroll");
+
+  if (!("IntersectionObserver" in window)) {
+    reveals.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
+  );
+
+  reveals.forEach((element) => observer.observe(element));
+}
+
+function initStudioMenuNavigation() {
+  const menuLinks = Array.from(document.querySelectorAll(".hero-menu-link"));
+
+  menuLinks.forEach((link, index) => {
+    link.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      const nextIndex = (index + direction + menuLinks.length) % menuLinks.length;
+      menuLinks[nextIndex]?.focus({ preventScroll: true });
+    });
+  });
+
+  const navLinks = Array.from(
+    document.querySelectorAll('#navbar nav a[href^="#"], #mobileMenu a[href^="#"]'),
+  );
+  const sectionsById = new Map();
+
+  navLinks.forEach((link) => {
+    const id = link.getAttribute("href")?.slice(1);
+    const section = id ? document.getElementById(id) : null;
+    if (section) sectionsById.set(id, section);
+  });
+
+  const sections = Array.from(sectionsById.values());
+  if (!sections.length || !("IntersectionObserver" in window)) return;
+
+  const activeObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+      if (!visible.length) return;
+
+      const activeId = visible[0].target.id;
+      navLinks.forEach((link) => {
+        if (link.getAttribute("href") === `#${activeId}`) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
         }
       });
     },
-    { threshold: 0.1 },
+    {
+      rootMargin: "-24% 0px -64% 0px",
+      threshold: [0.05, 0.15, 0.3, 0.55],
+    },
   );
 
-  reveals.forEach((el) => observer.observe(el));
+  sections.forEach((section) => activeObserver.observe(section));
 }
-
-/* --- Animate only highlighted gradient text + animated message prompt --- */
-function initTypewriterEffects() {
-  const reduceMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const headings = document.querySelectorAll(
-    "main h1, main h2.text-3xl, main h2.text-4xl, main h2.text-5xl",
-  );
-  const animatedHeadings = [];
-
-  headings.forEach((heading) => {
-    if (heading.dataset.typewriterReady === "true") return;
-
-    const coloredPhrases = heading.querySelectorAll(
-      ".bg-clip-text.text-transparent",
-    );
-    if (!coloredPhrases.length) return;
-
-    heading.dataset.typewriterReady = "true";
-    const fullText = heading.textContent.replace(/\s+/g, " ").trim();
-    heading.setAttribute("aria-label", fullText);
-    heading.classList.add("typewriter-heading");
-
-    const characters = [];
-    coloredPhrases.forEach((phrase) => {
-      const walker = document.createTreeWalker(phrase, NodeFilter.SHOW_TEXT);
-      const textNodes = [];
-      while (walker.nextNode()) {
-        if (walker.currentNode.nodeValue.length)
-          textNodes.push(walker.currentNode);
-      }
-
-      textNodes.forEach((node) => {
-        const fragment = document.createDocumentFragment();
-        Array.from(node.nodeValue).forEach((character) => {
-          const span = document.createElement("span");
-          span.className = "type-char";
-          span.textContent = character;
-          fragment.appendChild(span);
-          characters.push(span);
-        });
-        node.parentNode.replaceChild(fragment, node);
-      });
-
-      const caret = document.createElement("span");
-      caret.className = "type-caret";
-      caret.setAttribute("aria-hidden", "true");
-      phrase.appendChild(caret);
-    });
-
-    heading._typewriterCharacters = characters;
-    animatedHeadings.push(heading);
-  });
-
-  animatedHeadings.forEach((heading) => {
-    const characters = heading._typewriterCharacters || [];
-    if (!characters.length) return;
-
-    let index = 0;
-    let deleting = false;
-    const speed = heading.tagName === "H1" ? 95 : 80;
-    const pauseAfterTyping = 1300;
-    const pauseAfterDeleting = 350;
-
-    function animatePhrase() {
-      if (!deleting) {
-        if (index < characters.length) {
-          characters[index].classList.add("is-typed");
-          index += 1;
-          window.setTimeout(animatePhrase, speed);
-        } else {
-          deleting = true;
-          window.setTimeout(animatePhrase, pauseAfterTyping);
-        }
-      } else {
-        if (index > 0) {
-          index -= 1;
-          characters[index].classList.remove("is-typed");
-          window.setTimeout(animatePhrase, Math.max(28, speed * 0.55));
-        } else {
-          deleting = false;
-          window.setTimeout(animatePhrase, pauseAfterDeleting);
-        }
-      }
-    }
-    animatePhrase();
-  });
-
-  /* Cycle example prompts in the project message box while it is empty. */
-  const message = document.getElementById("message");
-  if (message && !message.dataset.promptAnimationReady) {
-    message.dataset.promptAnimationReady = "true";
-    const prompts = [
-      "Tell us about your website goals...",
-      "Describe the experience you want to create...",
-      "What should your new website help you achieve?",
-      "Share your project idea with us...",
-    ];
-    let promptIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-    let timer = null;
-
-    function animatePlaceholder() {
-      if (document.activeElement === message || message.value.length) {
-        timer = window.setTimeout(animatePlaceholder, 900);
-        return;
-      }
-
-      const current = prompts[promptIndex];
-      charIndex += deleting ? -1 : 1;
-      message.placeholder = current.slice(0, charIndex);
-
-      if (!deleting && charIndex >= current.length) {
-        deleting = true;
-        timer = window.setTimeout(animatePlaceholder, 1500);
-        return;
-      }
-      if (deleting && charIndex <= 0) {
-        deleting = false;
-        promptIndex = (promptIndex + 1) % prompts.length;
-      }
-      timer = window.setTimeout(animatePlaceholder, deleting ? 24 : 48);
-    }
-
-    message.addEventListener("focus", () => {
-      if (timer) window.clearTimeout(timer);
-      message.placeholder = "Start typing your project details...";
-    });
-    message.addEventListener("blur", () => {
-      if (!message.value) {
-        charIndex = 0;
-        deleting = false;
-        timer = window.setTimeout(animatePlaceholder, 450);
-      }
-    });
-    timer = window.setTimeout(animatePlaceholder, 700);
-  }
-}
-
-document.addEventListener("DOMContentLoaded", initTypewriterEffects);
