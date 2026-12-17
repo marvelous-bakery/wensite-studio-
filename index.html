@@ -10,8 +10,10 @@
     />
 
     <script src="js/index.js" defer></script>
+    <script src="js/world.js" defer></script>
 
     <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/world.css" />
 
     <!-- Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -267,213 +269,43 @@
       </div>
     </header>
 
-    <main class="pt-20">
+    <main class="pt-20" id="world-main"><div class="world-transition" aria-hidden="true"></div>
       <!-- HERO SECTION -->
-      <section
-        id="home"
-        class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
-      >
-        <div
-          class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-cyan/15 blur-[120px] rounded-full pointer-events-none"
-        ></div>
-        <div
-          class="absolute bottom-10 right-10 w-[350px] h-[350px] bg-brand-purple/15 blur-[100px] rounded-full pointer-events-none"
-        ></div>
-
-        <div
-          class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10"
-        >
-          <!-- Hero Content -->
-          <div
-            class="lg:col-span-7 space-y-8 text-center lg:text-left reveal-on-scroll"
-          >
-            <!-- Availability Pill -->
-            <div
-              class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-cyan/10 border border-brand-cyan/20 text-brand-cyan text-xs sm:text-sm font-medium"
-            >
-              <span
-                class="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_12px_#34d399]"
-              ></span>
-              <span>Available for select studio projects</span>
-            </div>
-
-            <!-- Main Headline -->
-            <h1
-              class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] dark-toggle-text"
-            >
-              Crafting web experiences that
-              <span
-                class="bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple bg-clip-text text-transparent"
-                >stand out.</span
-              >
-            </h1>
-
-            <!-- Supporting Paragraph -->
-            <p
-              class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal"
-            >
-              Modern, high-performance websites and web platforms for brands,
-              luxury businesses, and educational institutions. Elegant visual
-              design combined with clean code.
-            </p>
-
-            <nav class="hero-menu" aria-label="Explore Wensite Studio">
-              <p class="menu-prompt"><span>01—03</span> SELECT A DESTINATION</p>
-              <a href="#work" class="hero-menu-link"><span class="menu-index" aria-hidden="true">01</span><span class="menu-label">Browse selected work</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-              <a href="#services" class="hero-menu-link"><span class="menu-index" aria-hidden="true">02</span><span class="menu-label">Explore studio capabilities</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-              <a href="#contact" class="hero-menu-link"><span class="menu-index" aria-hidden="true">03</span><span class="menu-label">Start a project</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-            </nav>
-
-            <p class="text-xs text-gray-500">
-              Based in the Philippines · Working worldwide remotely
-            </p>
-
-            <!-- Key Metrics -->
-            <div
-              class="pt-8 border-t border-dark-border/60 grid grid-cols-3 gap-4 text-center lg:text-left"
-            >
-              <div>
-                <div
-                  class="text-2xl sm:text-3xl font-extrabold text-white dark-toggle-text"
-                >
-                  Mobile-first
-                </div>
-                <div class="text-xs sm:text-sm text-gray-400 font-medium mt-1">
-                  Responsive systems
-                </div>
-              </div>
-              <div>
-                <div
-                  class="text-2xl sm:text-3xl font-extrabold text-white dark-toggle-text"
-                >
-                  Clean code
-                </div>
-                <div class="text-xs sm:text-sm text-gray-400 font-medium mt-1">
-                  High performance
-                </div>
-              </div>
-              <div>
-                <div
-                  class="text-2xl sm:text-3xl font-extrabold text-white dark-toggle-text"
-                >
-                  Full-service
-                </div>
-                <div class="text-xs sm:text-sm text-gray-400 font-medium mt-1">
-                  Design & Development
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hero Interactive Visual Element / Terminal Card -->
-          <div class="lg:col-span-5 reveal-on-scroll">
-            <div class="relative mx-auto max-w-md lg:max-w-none">
-              <div
-                class="studio-code-glow absolute -inset-1 rounded-2xl bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple opacity-30 blur-xl animate-pulse-slow"
-              ></div>
-
-              <div
-                class="studio-code-panel relative bg-dark-card border border-dark-border rounded-2xl p-6 shadow-2xl overflow-hidden"
-              >
-                <div
-                  class="flex items-center justify-between pb-4 border-b border-dark-border"
-                >
-                  <div class="flex items-center space-x-2">
-                    <span
-                      class="w-3 h-3 rounded-full bg-red-500/80 inline-block"
-                    ></span>
-                    <span
-                      class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"
-                    ></span>
-                    <span
-                      class="w-3 h-3 rounded-full bg-green-500/80 inline-block"
-                    ></span>
-                  </div>
-                  <span class="text-xs font-mono text-gray-400"
-                    >WensiteStudio.config</span
-                  >
-                </div>
-
-                <div class="py-6 font-mono text-xs sm:text-sm space-y-3">
-                  <div class="text-gray-500">
-                    // Studio Engineering Standard
-                  </div>
-                  <div>
-                    <span class="text-purple-400">const</span>
-                    <span class="text-blue-400">StudioBuild</span> = {
-                  </div>
-                  <div class="pl-4 text-gray-300">
-                    designSystem:
-                    <span class="text-emerald-400"
-                      >'Bespoke Fintech & Luxury'</span
-                    >,<br />
-                    architecture:
-                    <span class="text-amber-400">'Vanilla & Tailwind'</span
-                    >,<br />
-                    performance:
-                    <span class="text-emerald-400">'Max Optimization'</span
-                    >,<br />
-                    location:
-                    <span class="text-brand-400 text-brand-cyan"
-                      >'Philippines / Global'</span
-                    >
-                  </div>
-                  <div>};</div>
-                  <div class="pt-2 text-gray-500">// Live readiness status</div>
-                  <div
-                    class="p-3 bg-dark-surface/60 rounded-lg border border-dark-border flex items-center justify-between text-xs"
-                  >
-                    <span class="text-gray-400"
-                      >Engine status:
-                      <span class="text-emerald-400 font-semibold"
-                        >Online &amp; Responsive</span
-                      ></span
-                    >
-                    <span
-                      class="px-2 py-0.5 text-[10px] bg-emerald-500/10 text-emerald-400 rounded-md border border-emerald-500/20"
-                      >Active</span
-                    >
-                  </div>
-                </div>
-
-                <div
-                  class="mt-2 p-4 bg-dark-bg/80 rounded-xl border border-dark-border/80 space-y-2"
-                >
-                  <div
-                    class="flex justify-between items-center text-xs text-gray-400"
-                  >
-                    <span>Interactive Response Benchmark</span>
-                    <span id="heroPing" class="text-brand-cyan font-mono"
-                      >14 ms</span
-                    >
-                  </div>
-                  <div
-                    class="w-full bg-dark-surface h-2 rounded-full overflow-hidden"
-                  >
-                    <div
-                      id="heroProgressBar"
-                      class="bg-gradient-to-r from-brand-cyan via-brand-500 to-brand-purple h-full w-full transition-all duration-500"
-                    ></div>
-                  </div>
-                  <div class="flex justify-between items-center pt-1">
-                    <button
-                      id="heroSimulateBtn"
-                      type="button"
-                      class="text-xs text-brand-cyan hover:text-white font-medium flex items-center focus:outline-none"
-                    >
-                      <i data-lucide="refresh-cw" class="w-3 h-3 mr-1"></i>
-                      Re-test Benchmarks
-                    </button>
-                    <span class="text-[10px] text-gray-500"
-                      >60 FPS Rendered</span
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section id="home" class="world-entrance" aria-labelledby="world-title" data-world-group="home">
+  <div class="world-grid" aria-hidden="true"></div>
+  <div class="world-orbit orbit-one" aria-hidden="true"></div>
+  <div class="world-orbit orbit-two" aria-hidden="true"></div>
+  <div class="world-entrance-inner">
+    <div class="world-copy">
+      <p class="world-eyebrow"><span class="status-mark"></span> INDEPENDENT DIGITAL STUDIO <span class="eyebrow-divider">/</span> PHILIPPINES</p>
+      <h1 id="world-title">A digital studio.<br><span>More than a website.</span></h1>
+      <p class="world-lede">Wensite Studio designs and builds thoughtful websites and interactive digital experiences for businesses, brands, and institutions.</p>
+      <div class="world-menu-wrap">
+        <div class="world-menu-heading"><span>01—04</span> CHOOSE YOUR DESTINATION</div>
+        <nav class="hero-menu world-menu" aria-label="Explore Wensite Studio">
+          <a href="#about" class="hero-menu-link world-destination" data-world-target="about" aria-current="page"><span class="menu-index" aria-hidden="true">01</span><span class="menu-label">Meet the studio</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+          <a href="#work" class="hero-menu-link world-destination" data-world-target="projects"><span class="menu-index" aria-hidden="true">02</span><span class="menu-label">Explore selected work</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+          <a href="#services" class="hero-menu-link world-destination" data-world-target="services"><span class="menu-index" aria-hidden="true">03</span><span class="menu-label">Studio capabilities</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+          <a href="#contact" class="hero-menu-link world-destination" data-world-target="contact"><span class="menu-index" aria-hidden="true">04</span><span class="menu-label">Start a conversation</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+        <p class="world-hint"><span class="keycap">↑</span><span class="keycap">↓</span> navigate <span class="hint-dot">·</span> <span class="keycap">↵</span> select <span class="hint-dot">·</span> or tap a destination</p>
+      </div>
+      <div class="world-proofline"><span>DESIGN WITH INTENT</span><i></i><span>BUILT FOR THE REAL WORLD</span><i></i><span>RESPONSIVE BY DEFAULT</span></div>
+    </div>
+    <div class="world-visual" aria-label="Abstract map of the Wensite Studio digital world">
+      <div class="world-visual-top"><span>WS / WORLD MAP</span><span>EST. INDEPENDENT</span></div>
+      <div class="world-visual-core">
+        <div class="world-ring ring-a"></div><div class="world-ring ring-b"></div><div class="world-ring ring-c"></div>
+        <div class="world-crosshair crosshair-h"></div><div class="world-crosshair crosshair-v"></div>
+        <div class="world-core-mark"><span>W</span><i></i></div>
+        <span class="world-node node-a"><i></i> DESIGN</span>
+        <span class="world-node node-b"><i></i> DEVELOPMENT</span>
+        <span class="world-node node-c"><i></i> EXPERIENCE</span>
+      </div>
+      <div class="world-visual-bottom"><span>INTERACTIVE STUDIO ENVIRONMENT</span><span class="world-coordinate">14° 50' N / 121° 00' E</span></div>
+    </div>
+  </div>
+</section>
 
       <!-- SERVICES / CAPABILITIES SECTION -->
       <section
@@ -1592,6 +1424,9 @@
     </main>
 
     <!-- FOOTER -->
+
+    <button class="world-return" id="worldReturn" type="button" hidden><span aria-hidden="true">←</span><span>Back to world</span><kbd>ESC</kbd></button>
+    <div class="world-screen-status" id="worldScreenStatus" aria-live="polite" aria-atomic="true"></div>
     <footer class="bg-dark-bg border-t border-dark-border py-12 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
