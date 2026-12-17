@@ -117,6 +117,13 @@
     });
 
     let touchStartY = null;
+    let suppressNextClick = false;
+    menu.addEventListener("click", (event) => {
+      if (!suppressNextClick) return;
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
     menu.addEventListener("touchstart", (event) => {
       if (event.touches.length === 1) touchStartY = event.touches[0].clientY;
     }, { passive: true });
@@ -125,6 +132,8 @@
       const deltaY = touchStartY - event.changedTouches[0].clientY;
       touchStartY = null;
       if (Math.abs(deltaY) < 36) return;
+      suppressNextClick = true;
+      window.setTimeout(() => { suppressNextClick = false; }, 500);
       const focusedIndex = links.indexOf(document.activeElement);
       const currentIndex = focusedIndex < 0 ? links.findIndex((link) => link.getAttribute("aria-current") === "page") : focusedIndex;
       const direction = deltaY > 0 ? 1 : -1;
@@ -133,7 +142,10 @@
     }, { passive: true });
 
     returnButton?.addEventListener("click", () => navigate("home"));
-    document.querySelectorAll('#navbar a[href="#contact"]').forEach((link) => link.addEventListener("click", (event) => { event.preventDefault(); navigate("contact"); }));
+    document.querySelectorAll('#navbar a[href^="#"]').forEach((link) => link.addEventListener("click", (event) => {
+      event.preventDefault();
+      navigate(routeForHash(link.getAttribute("href")));
+    }));
 
     document.addEventListener("keydown", (event) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
