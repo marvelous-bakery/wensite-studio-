@@ -9,6 +9,7 @@
   --world-violet: #a987ff;
 }
 html { background: var(--world-bg); }
+#world-main { padding-top: 76px !important; }
 body { background: var(--world-bg) !important; color: #eef3ff; }
 #navbar {
   height: 76px;
@@ -155,6 +156,7 @@ body { background: var(--world-bg) !important; color: #eef3ff; }
   .world-copy h1 { font-size: clamp(2.7rem, 6.2vw, 4.4rem); }
 }
 @media (max-width: 700px) {
+  #world-main { padding-top: 64px !important; }
   #navbar { height: 64px; }
   #navbar .h-20 { height: 64px; min-height: 64px; }
   #navbar .hidden.md\:flex { display: none !important; }
