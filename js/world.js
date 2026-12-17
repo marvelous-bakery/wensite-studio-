@@ -117,6 +117,7 @@
     });
 
     returnButton?.addEventListener("click", () => navigate("home"));
+    document.querySelectorAll('#navbar a[href="#contact"]').forEach((link) => link.addEventListener("click", (event) => { event.preventDefault(); navigate("contact"); }));
 
     document.addEventListener("keydown", (event) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
