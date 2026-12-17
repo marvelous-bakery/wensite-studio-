@@ -116,6 +116,22 @@
       });
     });
 
+    let touchStartY = null;
+    menu.addEventListener("touchstart", (event) => {
+      if (event.touches.length === 1) touchStartY = event.touches[0].clientY;
+    }, { passive: true });
+    menu.addEventListener("touchend", (event) => {
+      if (touchStartY === null || !event.changedTouches.length) return;
+      const deltaY = touchStartY - event.changedTouches[0].clientY;
+      touchStartY = null;
+      if (Math.abs(deltaY) < 36) return;
+      const focusedIndex = links.indexOf(document.activeElement);
+      const currentIndex = focusedIndex < 0 ? links.findIndex((link) => link.getAttribute("aria-current") === "page") : focusedIndex;
+      const direction = deltaY > 0 ? 1 : -1;
+      const nextIndex = ((Math.max(0, currentIndex) + direction + links.length) % links.length);
+      links[nextIndex].focus({ preventScroll: true });
+    }, { passive: true });
+
     returnButton?.addEventListener("click", () => navigate("home"));
     document.querySelectorAll('#navbar a[href="#contact"]').forEach((link) => link.addEventListener("click", (event) => { event.preventDefault(); navigate("contact"); }));
 
@@ -131,10 +147,12 @@
       }
       if (activeScreen === "home" && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
         const focusedIndex = links.indexOf(document.activeElement);
-        if (focusedIndex === -1) {
-          event.preventDefault();
-          (event.key === "ArrowDown" ? links[0] : links[links.length - 1]).focus({ preventScroll: true });
-        }
+        const direction = event.key === "ArrowDown" ? 1 : -1;
+        const nextIndex = focusedIndex === -1
+          ? (direction === 1 ? 0 : links.length - 1)
+          : (focusedIndex + direction + links.length) % links.length;
+        event.preventDefault();
+        links[nextIndex].focus({ preventScroll: true });
       }
       if (activeScreen === "home" && event.key === "Enter" && !links.includes(document.activeElement)) {
         event.preventDefault();
