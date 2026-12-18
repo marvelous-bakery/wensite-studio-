@@ -65,7 +65,9 @@ html { background: var(--studio-bg); }
 body { color: var(--studio-text); background-color: var(--studio-bg); }
 
 /* Remap only semantic dark utilities. Preserve brand gradients and text-clipped spans. */
-.light .text-white,.light .dark-toggle-text { color: var(--studio-text) !important; }
+.light .text-white,.light .dark-toggle-text,
+.light .text-dark-bg { color: var(--studio-text) !important; }
+.light .hover\\:text-white:hover { color: var(--studio-text) !important; }
 .light .text-gray-100,.light .text-gray-200,.light .text-gray-300,.light .text-gray-400 { color: var(--studio-text-muted) !important; }
 .light .text-gray-500,.light .placeholder-gray-500::placeholder { color: var(--studio-text-subtle) !important; }
 .light .text-brand-cyan,.light .text-brand-400 { color: var(--studio-cyan-text) !important; }
