@@ -20,6 +20,57 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let activeScreen = "home";
     let transitionToken = 0;
+    const gsap = window.gsap;
+    const canAnimate = !reducedMotion && !!gsap;
+    let activeTimeline = null;
+
+    const animateScreenContent = (screen) => {
+      if (!canAnimate) return;
+      const visibleSections = screens[screen].sections
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const targets = visibleSections.flatMap((section) => {
+        const intro = section.querySelector(".world-destination-intro");
+        const content = section.querySelector(".max-w-7xl");
+        if (screen === "home") {
+          return Array.from(section.querySelectorAll(".world-copy > *, .world-visual"));
+        }
+        return [intro, ...(content ? Array.from(content.children).filter((node) => node !== intro) : [])].filter(Boolean);
+      });
+      if (targets.length) {
+        gsap.fromTo(targets,
+          { autoAlpha: 0, y: 18 },
+          { autoAlpha: 1, y: 0, duration: 0.62, stagger: 0.075, ease: "power3.out", clearProps: "transform,opacity,visibility" }
+        );
+      }
+    };
+
+    const animateEntrance = () => {
+      if (!canAnimate) return;
+      const intro = document.querySelectorAll(".world-eyebrow, .world-copy h1, .world-lede, .world-menu-heading, .world-destination, .world-hint, .world-proofline");
+      gsap.fromTo(intro,
+        { autoAlpha: 0, y: 22 },
+        { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.065, ease: "power3.out", clearProps: "transform,opacity,visibility" }
+      );
+      gsap.fromTo(".world-visual",
+        { autoAlpha: 0, x: 34, scale: 0.96 },
+        { autoAlpha: 1, x: 0, scale: 1, duration: 1.05, delay: 0.2, ease: "power3.out", clearProps: "transform,opacity,visibility" }
+      );
+      gsap.to(".world-ring", {
+        rotation: 360,
+        duration: 48,
+        repeat: -1,
+        ease: "none",
+        transformOrigin: "50% 50%"
+      });
+      gsap.to(".world-core-mark", {
+        boxShadow: "0 0 82px rgba(67,140,255,.24), inset 0 0 42px rgba(85,223,255,.12)",
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    };
 
     Object.entries(screens).forEach(([key, screen]) => {
       screen.sections.forEach((id) => {
@@ -87,18 +138,26 @@
         const hash = screen === "home" ? "#top" : "#" + screens[screen].sections[0];
         history.pushState({ worldScreen: screen }, "", hash);
       }
-      if (reducedMotion || !transition) {
+      if (!canAnimate || !transition) {
         renderScreen(screen, options.focus !== false);
         return;
       }
-      transition.classList.add("is-active");
-      window.setTimeout(() => {
-        if (token !== transitionToken) return;
-        renderScreen(screen, options.focus !== false);
-        window.setTimeout(() => {
-          if (token === transitionToken) transition.classList.remove("is-active");
-        }, 90);
-      }, 145);
+      if (activeTimeline) activeTimeline.kill();
+      gsap.set(transition, { transition: "none", opacity: 1, clipPath: "inset(0% 0% 100% 0%)" });
+      activeTimeline = gsap.timeline({
+        onComplete: () => {
+          gsap.set(transition, { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" });
+          activeTimeline = null;
+        }
+      });
+      activeTimeline
+        .to(transition, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3, ease: "steps(8)" })
+        .add(() => {
+          if (token !== transitionToken) return;
+          renderScreen(screen, options.focus !== false);
+          animateScreenContent(screen);
+        })
+        .to(transition, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.34, ease: "steps(8)" }, "+=0.08");
     };
 
     links.forEach((link) => {
@@ -187,6 +246,8 @@
     renderScreen(initial, false);
     // Keep the menu's initial selection visible before the first keyboard action.
     if (initial === "home") links[0].setAttribute("aria-current", "page");
+    if (initial === "home") animateEntrance();
+    else animateScreenContent(initial);
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
