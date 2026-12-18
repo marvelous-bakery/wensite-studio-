@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +9,19 @@
       content="Digital Studio creating modern, responsive websites and web applications for businesses, luxury brands, and educational institutions."
     />
 
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let theme = "dark";
+        try {
+          const saved = localStorage.getItem("wensite-studio-theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch (_) {}
+        root.dataset.theme = theme;
+        root.classList.toggle("light", theme === "light");
+        root.classList.toggle("dark", theme === "dark");
+      })();
+    </script>
     <script src="js/index.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
     <script src="js/world.js" defer></script>
@@ -53,10 +66,10 @@
                 purple: "#b17aff",
               },
               dark: {
-                bg: "#050817",
-                card: "#0c1228",
-                border: "#252c50",
-                surface: "#111b38",
+                bg: "rgb(var(--studio-bg-rgb) / <alpha-value>)",
+                card: "rgb(var(--studio-surface-rgb) / <alpha-value>)",
+                border: "rgb(var(--studio-border-rgb) / <alpha-value>)",
+                surface: "rgb(var(--studio-surface-raised-rgb) / <alpha-value>)",
               },
             },
             animation: {
@@ -78,7 +91,7 @@
   </head>
 
   <body
-    class="bg-dark-bg text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 dark"
+    class="bg-dark-bg text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300"
     id="top"
   >
     <!-- HEADER / NAVIGATION -->
@@ -177,7 +190,7 @@
             <button
               id="themeToggleBtn"
               type="button"
-              aria-label="Toggle Theme"
+              aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false"
               class="p-2.5 text-gray-400 hover:text-white bg-dark-card hover:bg-dark-surface border border-dark-border rounded-xl transition-all duration-200"
             >
               <i
@@ -202,7 +215,7 @@
             <button
               id="themeToggleBtnMobile"
               type="button"
-              aria-label="Toggle Theme Mobile"
+              aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false"
               class="p-2 text-gray-400 hover:text-white bg-dark-card border border-dark-border rounded-lg"
             >
               <i

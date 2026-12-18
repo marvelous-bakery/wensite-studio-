@@ -66,7 +66,7 @@
           transformOrigin: "50% 50%"
         }),
         gsap.to(".world-core-mark", {
-          boxShadow: "0 0 82px rgba(67,140,255,.24), inset 0 0 42px rgba(85,223,255,.12)",
+          "--core-glow-intensity": 0.27,
           duration: 2.8,
           repeat: -1,
           yoyo: true,
