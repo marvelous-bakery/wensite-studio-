@@ -10,18 +10,45 @@ document.addEventListener("DOMContentLoaded", () => {
   initStudioMenuNavigation();
 });
 
-/* --- Theme Toggle Switcher --- */
+/* --- Persistent document-wide theme controller --- */
+const THEME_STORAGE_KEY = "wensite-studio-theme";
+const themeRoot = document.documentElement;
 const themeToggleBtns = [
   document.getElementById("themeToggleBtn"),
   document.getElementById("themeToggleBtnMobile"),
-];
+].filter(Boolean);
 
-themeToggleBtns.forEach((btn) => {
-  if (btn) {
-    btn.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-      document.body.classList.toggle("dark");
-    });
+function getActiveTheme() {
+  return themeRoot.dataset.theme === "light" ? "light" : "dark";
+}
+
+function applyTheme(theme, { persist = true } = {}) {
+  const nextTheme = theme === "light" ? "light" : "dark";
+  const isLight = nextTheme === "light";
+  themeRoot.dataset.theme = nextTheme;
+  themeRoot.classList.toggle("light", isLight);
+  themeRoot.classList.toggle("dark", !isLight);
+
+  themeToggleBtns.forEach((button) => {
+    const label = isLight ? "Switch to dark mode" : "Switch to light mode";
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+    button.setAttribute("aria-pressed", String(isLight));
+  });
+
+  if (persist) {
+    try { window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme); }
+    catch (_) { /* Theme switching remains active for this page without storage. */ }
+  }
+}
+
+applyTheme(getActiveTheme(), { persist: false });
+themeToggleBtns.forEach((button) => {
+  button.addEventListener("click", () => applyTheme(getActiveTheme() === "dark" ? "light" : "dark"));
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === THEME_STORAGE_KEY && (event.newValue === "light" || event.newValue === "dark")) {
+    applyTheme(event.newValue, { persist: false });
   }
 });
 
