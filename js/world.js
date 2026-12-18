@@ -23,6 +23,7 @@
     const gsap = window.gsap;
     const canAnimate = !reducedMotion && !!gsap;
     let activeTimeline = null;
+    let ambientAnimations = [];
 
     const animateScreenContent = (screen) => {
       if (!canAnimate) return;
@@ -56,20 +57,22 @@
         { autoAlpha: 0, x: 34, scale: 0.96 },
         { autoAlpha: 1, x: 0, scale: 1, duration: 1.05, delay: 0.2, ease: "power3.out", clearProps: "transform,opacity,visibility" }
       );
-      gsap.to(".world-ring", {
-        rotation: 360,
-        duration: 48,
-        repeat: -1,
-        ease: "none",
-        transformOrigin: "50% 50%"
-      });
-      gsap.to(".world-core-mark", {
-        boxShadow: "0 0 82px rgba(67,140,255,.24), inset 0 0 42px rgba(85,223,255,.12)",
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
-      });
+      ambientAnimations = [
+        gsap.to(".world-ring", {
+          rotation: 360,
+          duration: 48,
+          repeat: -1,
+          ease: "none",
+          transformOrigin: "50% 50%"
+        }),
+        gsap.to(".world-core-mark", {
+          boxShadow: "0 0 82px rgba(67,140,255,.24), inset 0 0 42px rgba(85,223,255,.12)",
+          duration: 2.8,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut"
+        })
+      ];
     };
 
     Object.entries(screens).forEach(([key, screen]) => {
@@ -126,6 +129,7 @@
         const selected = links.find((link) => link.getAttribute("aria-current") === "page") || links[0];
         selected?.focus({ preventScroll: true });
       }
+      ambientAnimations.forEach((animation) => screen === "home" ? animation.play() : animation.pause());
       if (screen !== "home") window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
       else window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     };
