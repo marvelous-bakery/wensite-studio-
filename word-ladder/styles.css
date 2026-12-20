@@ -171,5 +171,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .method-card h3 { margin-top: 11px; }
   .footer { flex-direction: column; }
 }
-@media (max-width: 370px) { .fields { grid-template-columns: 1fr; } .field input { height: 48px; } .path-list { grid-template-columns: repeat(2,minmax(0,1fr)); } .empty-word { padding: 9px 8px; font-size: 11px; } }
+@media (max-width: 370px) { .topbar { gap: 7px; } .brand-name { font-size: 10px; } .back-link { min-height: 38px; padding: 0 8px; font-size: 9px; } .fields { grid-template-columns: 1fr; } .field input { height: 48px; } .path-list { grid-template-columns: repeat(2,minmax(0,1fr)); } .empty-word { padding: 9px 8px; font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
