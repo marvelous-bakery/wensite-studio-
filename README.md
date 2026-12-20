@@ -27,3 +27,7 @@ Add the values to Production and Preview if needed, then redeploy. Until these v
 ## Featured project
 
 [Marvelous Bakery](https://marvelousbakery.pages.dev/)
+
+## Interactive tools
+
+- [Word Ladder Lab](word-ladder/) — a shortest-path word ladder solver built with length-partitioned SCOWL dictionaries, wildcard indexing, and bidirectional breadth-first search. It loads only the word-length category required by the puzzle.

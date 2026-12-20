@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Find the shortest English word ladder with length-partitioned dictionaries, wildcard indexing, and bidirectional breadth-first search.">
+  <title>Word Ladder Lab — Wensite Studio</title>
+  <link rel="icon" href="../assets/logo.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="solver.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#solver">Skip to the solver</a>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="Wensite Studio home">
+        <span class="brand-mark">W.</span>
+        <span class="brand-name">Wensite <strong>Studio</strong></span>
+      </a>
+      <a class="back-link" href="../#work"><span aria-hidden="true">←</span> Back to the studio</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="pulse-dot"></span> WENSITE STUDIO <span class="eyebrow-slash">/</span> ALGORITHM LAB 01</p>
+        <h1 id="page-title">One letter.<br><span>Shortest path.</span></h1>
+        <p class="hero-copy">Turn one English word into another, changing exactly one letter at a time. The solver searches for the shortest valid ladder instead of guessing combinations.</p>
+        <div class="hero-tags" aria-label="Algorithm features">
+          <span>Length-partitioned dictionary</span>
+          <span>Wildcard pattern index</span>
+          <span>Bidirectional BFS</span>
+        </div>
+      </section>
+
+      <section class="workspace" id="solver" aria-label="Word ladder solver">
+        <section class="panel input-panel" aria-labelledby="input-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">01 / DEFINE THE ROUTE</p>
+              <h2 id="input-title">Choose your words</h2>
+            </div>
+            <span class="panel-index">INPUT</span>
+          </div>
+
+          <form id="solverForm" novalidate>
+            <div class="fields">
+              <div class="field">
+                <label for="startWord">STARTING WORD</label>
+                <input id="startWord" name="startWord" type="text" value="SMALL" maxlength="12" minlength="2" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="wordRule">
+              </div>
+              <div class="field">
+                <label for="targetWord">TARGET WORD</label>
+                <input id="targetWord" name="targetWord" type="text" value="LARGE" maxlength="12" minlength="2" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="wordRule">
+              </div>
+            </div>
+
+            <div class="field-actions">
+              <button class="text-button" id="swapButton" type="button"><span aria-hidden="true">↕</span> Swap words</button>
+              <span class="field-note">2–12 letters</span>
+            </div>
+
+            <button class="primary-button" id="solveButton" type="submit">
+              <span>Find the shortest ladder</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="secondary-button" id="sampleButton" type="button">Try WHITE → BLACK</button>
+            <p class="word-rule" id="wordRule">Both words must have the same number of letters. The letters themselves can be completely different.</p>
+          </form>
+
+          <div class="status-line" id="statusLine" role="status" aria-live="polite" data-state="neutral">
+            <span class="status-mark" aria-hidden="true"></span>
+            <span id="statusText">Ready. Enter two words to begin.</span>
+          </div>
+
+          <div class="engine-summary">
+            <div class="engine-summary-icon" aria-hidden="true">⌘</div>
+            <div>
+              <strong>Search engine</strong>
+              <span>Bidirectional breadth-first search</span>
+            </div>
+            <span class="engine-live"><i></i> LOCAL</span>
+          </div>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">02 / SHORTEST ROUTE</p>
+              <h2 id="result-title">Your word ladder</h2>
+            </div>
+            <span class="panel-index">OUTPUT</span>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration" aria-hidden="true">
+              <span class="empty-word">WORD</span>
+              <span class="empty-connector">···</span>
+              <span class="empty-word empty-word-accent">PATH</span>
+            </div>
+            <h3>The route will appear here.</h3>
+            <p>We will load only the dictionary category matching your word length, build its index, and search from both ends.</p>
+            <div class="empty-meta"><span>01</span> DICTIONARY <i></i> <span>02</span> SEARCH <i></i> <span>03</span> PATH</div>
+          </div>
+
+          <div class="results-content" id="resultsContent" hidden>
+            <div class="result-summary">
+              <div>
+                <span class="result-label" id="resultLabel">SHORTEST LADDER FOUND</span>
+                <p class="result-headline" id="resultHeadline">12 <span>letter changes</span></p>
+                <p class="result-subline" id="resultSubline">13 words from SMALL to LARGE</p>
+              </div>
+              <span class="result-check" id="resultCheck" aria-hidden="true">✓</span>
+            </div>
+
+            <ol class="path-list" id="pathList" aria-label="Word ladder, in order"></ol>
+
+            <div class="metrics-grid" id="metricsGrid" aria-label="Search performance"></div>
+
+            <div class="compare-block">
+              <button class="compare-button" id="compareButton" type="button" aria-expanded="false">
+                <span>Compare with standard BFS</span>
+                <span aria-hidden="true">＋</span>
+              </button>
+              <div class="comparison-panel" id="comparisonPanel" hidden>
+                <p class="comparison-title">SAME DICTIONARY · SAME WILDCARD INDEX</p>
+                <div class="comparison-grid" id="comparisonGrid"></div>
+                <p class="comparison-note" id="comparisonNote"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="method-section" aria-labelledby="method-title">
+        <div class="method-heading">
+          <p class="section-kicker">03 / UNDER THE HOOD</p>
+          <h2 id="method-title">Search less. Connect sooner.</h2>
+          <p>The dictionary is prepared around the exact word length, then the search engine works with indexed neighbors instead of testing every possible letter replacement.</p>
+        </div>
+        <div class="method-grid">
+          <article class="method-card">
+            <span class="method-number">01</span>
+            <h3>Length buckets</h3>
+            <p>Words are stored in separate files for lengths 2 through 12. A five-letter puzzle never downloads the twelve-letter list.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-number">02</span>
+            <h3>Wildcard index</h3>
+            <p>Each word is indexed by patterns such as <code>W*ITE</code>. Matching patterns reveal one-letter neighbors without scanning the full dictionary.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-number">03</span>
+            <h3>Two-sided BFS</h3>
+            <p>The solver searches from the start and target, expands the smaller frontier, and merges repeated discoveries through visited maps.</p>
+          </article>
+        </div>
+
+        <details class="dictionary-details">
+          <summary>About the dictionary and shortest-path guarantee</summary>
+          <div class="details-body">
+            <p>The bundled word list is based on SCOWL (Spell Checker Oriented Word Lists), packaged by the <a href="https://github.com/neopass/wordlist" target="_blank" rel="noopener noreferrer">neopass/wordlist</a> project. It contains 80,677 unique alphabetic entries from 2 to 12 letters after filtering and deduplication. The source notices are included in <code>DICTIONARY-LICENSE.txt</code>.</p>
+            <p>Every move has equal cost: one letter change. Breadth-first search therefore returns a shortest path within this dictionary. A missing route means no path was found in the bundled word list; it does not prove that no route exists in every English dictionary.</p>
+            <p>Words must have the same length, but they do not need to share any letters. The dictionary is loaded locally from this site, and only the required length category is requested.</p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>WENSITE STUDIO <i></i> ALGORITHM LAB</span>
+      <a href="../#work">Return to selected work <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</body>
+</html>
