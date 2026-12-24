@@ -33,11 +33,7 @@ html[data-theme="light"] .bg-dark-bg,
 html[data-theme="light"] .bg-dark-card,
 html[data-theme="light"] .bg-dark-surface,
 html[data-theme="light"] [class*="bg-dark-"],
-html[data-theme="light"] [class*="from-brand-900"],
-html[data-theme="light"] [class*="from-brand-cyan"],
-html[data-theme="light"] [class*="via-dark-card"],
-html[data-theme="light"] [class*="to-dark-card"],
-html[data-theme="light"] [class*="to-brand-purple"] {
+/* Gradient backgrounds are styled by their own light-theme rules; do not flatten text or CTA gradients. */ {
   background-color: #ffffff !important;
   background-image: none !important;
   border-color: #e2e8f0 !important;
