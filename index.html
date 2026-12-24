@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -76,7 +76,7 @@
   </head>
 
   <body
-    class="bg-dark-bg text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 dark"
+    class="bg-dark-bg text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300"
     id="top"
   >
     <!-- HEADER / NAVIGATION -->
@@ -86,7 +86,7 @@
     >
     
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-20 gap-3">
+        <div class="studio-nav-row flex items-center justify-between h-20 gap-3">
           <!-- Brand Logo -->
           <a
             href="#top"
@@ -140,7 +140,7 @@
 
           <!-- Desktop Navigation Links -->
           <nav
-            class="hidden lg:flex flex-1 items-center justify-center gap-1 lg:gap-2"
+            class="studio-desktop-nav hidden xl:flex flex-1 items-center justify-end gap-1 lg:gap-2"
             aria-label="Main Navigation"
           >
             <a
@@ -171,7 +171,7 @@
           </nav>
 
           <!-- Actions & Theme Toggle -->
-          <div class="hidden md:flex items-center shrink-0 space-x-4">
+          <div class="studio-desktop-actions hidden xl:flex items-center shrink-0 space-x-4">
             <button
               id="themeToggleBtn"
               type="button"
@@ -196,7 +196,7 @@
           </div>
 
           <!-- Mobile Menu Toggle Button -->
-          <div class="flex items-center space-x-3 md:hidden">
+          <div class="studio-mobile-actions flex items-center space-x-3 xl:hidden">
             <button
               id="themeToggleBtnMobile"
               type="button"
@@ -230,7 +230,7 @@
       <!-- Mobile Drawer Navigation -->
       <div
         id="mobileMenu"
-        class="hidden md:hidden border-b border-dark-border bg-dark-bg/95 backdrop-blur-xl px-4 pt-2 pb-6 space-y-2"
+        class="studio-mobile-menu hidden xl:hidden border-b border-dark-border bg-dark-bg/95 backdrop-blur-xl px-4 pt-2 pb-6 space-y-2"
       >
         <a
           href="#services"
