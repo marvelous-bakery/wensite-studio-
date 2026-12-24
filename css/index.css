@@ -1051,3 +1051,11 @@ body.light { background-image: none !important; }
     transform: none !important;
   }
 }
+
+
+/* Shared site typography: Clash for interface, Stardom for display. */
+@font-face{font-family:"Clash Grotesk";src:url("https://cdn.jsdelivr.net/gh/marvelous-bakery/dayflow@main/assets/fonts/clash-grotesk/ClashGrotesk-Variable.woff2") format("woff2");font-style:normal;font-weight:200 700;font-display:swap}
+@font-face{font-family:"Stardom";src:url("https://cdn.jsdelivr.net/gh/marvelous-bakery/dayflow@main/assets/fonts/stardom/Stardom-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+
+body{font-family:"Clash Grotesk",Inter,sans-serif}
+body h1,body h2,body h3{font-family:"Stardom","Clash Grotesk",sans-serif}
