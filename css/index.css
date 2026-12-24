@@ -1153,3 +1153,30 @@ html[data-theme] [class*="border-dark-border"] { border-color: var(--studio-bord
   #navbar .studio-desktop-actions { display: flex; }
   #navbar .studio-mobile-actions { display: none; }
 }
+
+
+/* Mobile/tablet: hard-hide desktop link row so it cannot sit behind the brand. */
+@media (max-width: 1599px) {
+  #navbar nav[aria-label="Main Navigation"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  #navbar .studio-desktop-actions {
+    display: none !important;
+  }
+  #navbar .studio-mobile-actions {
+    display: flex !important;
+    visibility: visible !important;
+  }
+}
+/* Only reveal the full link row on genuinely wide desktop screens. */
+@media (min-width: 1600px) {
+  #navbar nav[aria-label="Main Navigation"] {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  #navbar .studio-desktop-actions { display: flex !important; }
+  #navbar .studio-mobile-actions { display: none !important; }
+}
