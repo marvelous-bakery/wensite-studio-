@@ -16,11 +16,25 @@ const themeToggleBtns = [
   document.getElementById("themeToggleBtnMobile"),
 ];
 
+const initialTheme = document.documentElement.dataset.theme || "dark";
+document.documentElement.dataset.theme = initialTheme;
+document.documentElement.classList.toggle("dark", initialTheme === "dark");
+document.documentElement.classList.toggle("light", initialTheme === "light");
+document.body.classList.toggle("dark", initialTheme === "dark");
+document.body.classList.toggle("light", initialTheme === "light");
+
 themeToggleBtns.forEach((btn) => {
   if (btn) {
+    btn.setAttribute("aria-pressed", String(initialTheme === "dark"));
     btn.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-      document.body.classList.toggle("dark");
+      const root = document.documentElement;
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = nextTheme;
+      root.classList.toggle("dark", nextTheme === "dark");
+      root.classList.toggle("light", nextTheme === "light");
+      document.body.classList.toggle("dark", nextTheme === "dark");
+      document.body.classList.toggle("light", nextTheme === "light");
+      themeToggleBtns.forEach((toggle) => toggle?.setAttribute("aria-pressed", String(nextTheme === "dark")));
     });
   }
 });
