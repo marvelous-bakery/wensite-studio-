@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Gloria Hallelujah";
-  src: url("../assets/fonts/GloriaHallelujah-Regular.ttf") format("truetype");
+  font-family: "Lily Script One";
+  src: url("../assets/fonts/LilyScriptOne-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -81,17 +81,17 @@ body { background: var(--world-bg) !important; color: #eef3ff; }
 }
 .world-copy h1 span {
   display: inline-block;
-  font-family: "Gloria Hallelujah", "Comic Sans MS", cursive;
-  font-size: .78em;
+  font-family: "Lily Script One", cursive;
+  font-size: .86em;
   font-weight: 400;
   line-height: 1.35;
-  letter-spacing: -.055em;
+  letter-spacing: 0;
   color: transparent;
   background: linear-gradient(100deg, #65e4ff 2%, #6f9cff 56%, #b59aff 100%);
   background-clip: text;
   -webkit-background-clip: text;
   padding: .02em .04em .12em 0;
-  transform: rotate(-1.2deg);
+  transform: rotate(-1deg);
 }
 .world-lede { max-width: 53ch; margin: 1.5rem 0 2rem; color: #a5b1ca; font-size: clamp(.98rem, 1.2vw, 1.13rem); line-height: 1.75; }
 .world-menu-wrap { max-width: 550px; }
