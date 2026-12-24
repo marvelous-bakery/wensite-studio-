@@ -1142,3 +1142,14 @@ html[data-theme] [class*="border-dark-border"] { border-color: var(--studio-bord
   #navbar .studio-nav-row > a:first-child > span { font-size: 1rem; }
   #navbar .studio-mobile-actions { gap: 0.45rem; }
 }
+
+
+/* Keep the compact navigation on until the full desktop header has room. */
+#navbar .studio-desktop-nav,
+#navbar .studio-desktop-actions { display: none; }
+#navbar .studio-mobile-actions { display: flex; }
+@media (min-width: 1600px) {
+  #navbar .studio-desktop-nav { display: flex; }
+  #navbar .studio-desktop-actions { display: flex; }
+  #navbar .studio-mobile-actions { display: none; }
+}
